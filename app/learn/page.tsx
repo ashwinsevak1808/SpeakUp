@@ -94,7 +94,7 @@ export default function Dashboard() {
   const byDay = upcoming.reduce<Record<string, SessionView[]>>((m, s) => { (m[dayKey(s.start)] ||= []).push(s); return m; }, {});
 
   return (
-    <div className="nx-page">
+    <div className="nx-page max-lg:!gap-4">
       <OnboardingDialog />
 
       {/* ---------- page head ---------- */}
@@ -104,7 +104,7 @@ export default function Dashboard() {
           <h1 className="nx-pagehead__title">{greet}, {user.name.split(" ")[0]}</h1>
           <p className="nx-pagehead__desc">{summary}</p>
         </div>
-        <div className="nx-pagehead__actions">
+        <div className="nx-pagehead__actions max-lg:!hidden">
           <LinkButton href="/learn/live" variant="secondary" icon={CalendarDays}>Class schedule</LinkButton>
           {cur && (paywall ? <Button onClick={() => setDialog(cur.week)} icon={Lock}>Unlock to continue</Button> : <LinkButton href={nodeHref(cur)} icon={Play}>{ctaLabel}</LinkButton>)}
         </div>
@@ -119,8 +119,15 @@ export default function Dashboard() {
         </Link>
       )}
 
+      {/* ---------- phones: one compact stats strip instead of four cards ---------- */}
+      <div className="grid grid-cols-3 divide-x divide-[var(--border)] rounded-2xl bg-white py-3 shadow-[inset_0_0_0_1px_var(--border)] lg:hidden">
+        {[{ icon: Flame, v: streak, l: "day streak" }, { icon: Zap, v: progress.xp.toLocaleString("en-IN"), l: "points" }, { icon: TaskDone, v: `${Math.round(pct)}%`, l: "of course" }].map((x) => (
+          <div key={x.l} className="flex flex-col items-center gap-0.5"><span className="flex items-center gap-1.5 text-[18px] font-bold text-[var(--text-primary)]"><x.icon className="h-[18px] w-[18px] text-[var(--accent)]" /><span className="ty-mono">{x.v}</span></span><span className="ty-label ty-muted">{x.l}</span></div>
+        ))}
+      </div>
+
       {/* ---------- KPI row ---------- */}
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+      <div className="hidden grid-cols-2 gap-3 sm:gap-4 lg:grid xl:grid-cols-4">
         <StatCard label="Progress" icon={TaskDone} value={`${Math.round(pct)}%`} meter={{ pct, label: `${done} / ${total} steps` }} delta={lessonsDone ? { label: `${lessonsDone} ${lessonsDone === 1 ? "lesson" : "lessons"}`, good: true } : undefined} />
         <StatCard label="Day streak" icon={Flame} value={streak} of={streak === 1 ? "day" : "days"} meter={{ pct: (activeThisWeek / 7) * 100, label: `${activeThisWeek} / 7 this week` }} delta={streak >= 3 ? { label: "On a roll", good: true } : undefined} />
         <StatCard label="Points" icon={Zap} value={progress.xp.toLocaleString("en-IN")} note={stars ? `${stars} checkpoint ${stars === 1 ? "star" : "stars"} earned` : "Earn 50 points for every lesson you finish"} />
@@ -157,7 +164,7 @@ export default function Dashboard() {
                           <div className={cn("h-1 rounded-full", d ? "bg-[var(--accent)]" : c ? "bg-[var(--accent-soft)]" : "bg-[var(--surface-sunken)]")} />
                           <div className="mt-2 flex items-center gap-1.5">
                             <span className={cn("grid size-5 shrink-0 place-items-center rounded-full text-[10.5px] font-semibold", d ? "bg-[var(--accent)] text-white" : c ? "bg-[var(--accent-subtle)] text-[var(--accent-text)] ring-1 ring-[var(--accent-muted)]" : "text-[var(--text-subtle)] ring-1 ring-[var(--border)]")}>{d ? <Check className="h-3 w-3" strokeWidth={3} /> : n + 1}</span>
-                            <span className={cn("ty-label truncate", c ? "ty-600 ty-accent" : d ? "ty-muted" : "ty-subtle")}>{s}</span>
+                            <span className={cn("ty-label truncate", c ? "ty-600 ty-accent max-sm:hidden" : d ? "ty-muted max-sm:hidden" : "ty-subtle max-sm:hidden")}>{s}</span>
                           </div>
                         </li>
                       );
@@ -166,8 +173,8 @@ export default function Dashboard() {
                 )}
 
                 <div className="nx-dash-h mt-5 flex flex-wrap items-center gap-3 pt-4">
-                  {paywall && cur ? <Button onClick={() => setDialog(cur.week)} icon={Lock}>Unlock to continue</Button> : <LinkButton href={nodeHref(cur)} icon={Play}>{ctaLabel}</LinkButton>}
-                  <LinkButton href="/learn/path" variant="tertiary">View my path</LinkButton>
+                  {paywall && cur ? <Button onClick={() => setDialog(cur.week)} icon={Lock} className="max-lg:h-[52px] max-lg:w-full max-lg:justify-center max-lg:text-[16px]">Unlock to continue</Button> : <LinkButton href={nodeHref(cur)} icon={Play} className="max-lg:h-[52px] max-lg:w-full max-lg:justify-center max-lg:text-[16px]">{ctaLabel}</LinkButton>}
+                  <span className="max-lg:hidden"><LinkButton href="/learn/path" variant="tertiary">View my path</LinkButton></span>
                   <span className="ty-note ty-subtle ml-auto hidden md:inline">Tip: press <kbd className="rounded border border-[var(--border)] bg-white px-1">⌘K</kbd> to jump to any lesson</span>
                 </div>
               </>
@@ -177,7 +184,7 @@ export default function Dashboard() {
           </section>
 
           {/* up next queue */}
-          <section aria-label="Up next" className="nx-card overflow-hidden">
+          <section aria-label="Up next" className="nx-card overflow-hidden max-lg:hidden">
             <div className="flex flex-wrap items-start justify-between gap-3 px-5 pt-5">
               <div><h2 className="ty-head ty-ink">Up next</h2><p className="ty-note ty-muted mt-0.5">Lessons, classes and goals waiting for you, in order.</p></div>
               <Link href="/learn/path" className="ty-body ty-500 ty-accent inline-flex items-center gap-1 hover:underline">Full path<ArrowRight className="h-3.5 w-3.5" /></Link>
@@ -219,7 +226,7 @@ export default function Dashboard() {
           </section>
 
           {/* path */}
-          <Panel title="Your path" desc={`${course.publishedWeeks} of ${course.totalWeeks} weeks published · ${done} of ${total} steps done`} action={<Link href="/learn/path" className="ty-body ty-500 ty-accent inline-flex items-center gap-1 hover:underline">Open<ArrowRight className="h-3.5 w-3.5" /></Link>}>
+          <Panel className="max-lg:hidden" title="Your path" desc={`${course.publishedWeeks} of ${course.totalWeeks} weeks published · ${done} of ${total} steps done`} action={<Link href="/learn/path" className="ty-body ty-500 ty-accent inline-flex items-center gap-1 hover:underline">Open<ArrowRight className="h-3.5 w-3.5" /></Link>}>
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
               {course.weeks.filter((w) => !w.comingSoon).slice(0, 4).map((w) => {
                 const wp = weekProgress(course, progress, w.n); const full = wp.total > 0 && wp.done === wp.total; const locked = !weekOpen(user, w.n);
@@ -240,7 +247,7 @@ export default function Dashboard() {
           </Panel>
 
           {/* milestones */}
-          <Panel title="Milestones" desc={`${earned.length} of ${MILESTONES.length} earned`}>
+          <Panel className="max-lg:hidden" title="Milestones" desc={`${earned.length} of ${MILESTONES.length} earned`}>
             <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {MILESTONES.map((m) => {
                 const ok = m.earned(course, progress); const I = BADGE_ICON[m.id] ?? Medal;
@@ -258,7 +265,7 @@ export default function Dashboard() {
         {/* ================= aside ================= */}
         <aside aria-label="Summary" className="flex min-w-0 flex-col gap-4 xl:sticky xl:top-20">
           {/* live class */}
-          <section aria-label="Live class" className={cn("nx-card p-5", live && "shadow-[0_0_0_1px_var(--border-accent),0_1px_2px_rgba(17,17,31,.04)]")}>
+          <section aria-label="Live class" className={cn("nx-card p-5 max-lg:hidden", live && "shadow-[0_0_0_1px_var(--border-accent),0_1px_2px_rgba(17,17,31,.04)]")}>
             {live ? (
               <>
                 <div className="flex items-center gap-2"><LiveBadge /><span className="ty-note ty-500 text-[var(--accent-text)]">Happening now</span></div>
@@ -299,7 +306,7 @@ export default function Dashboard() {
                 </span>
               ))}
             </div>
-            <dl className="nx-facts mt-3">
+            <dl className="nx-facts mt-3 max-lg:!hidden">
               <Link href="/learn/path"><dt>Lessons finished</dt><dd>{lessonsDone}</dd></Link>
               <Link href="/learn/path"><dt>Checkpoint stars</dt><dd>{stars}</dd></Link>
               <div><dt>Milestones</dt><dd>{earned.length} / {MILESTONES.length}</dd></div>
@@ -309,7 +316,7 @@ export default function Dashboard() {
           </section>
 
           {/* next 7 days */}
-          <section aria-label="Next 7 days" className="nx-card p-5">
+          <section aria-label="Next 7 days" className="nx-card p-5 max-lg:hidden">
             <div className="flex items-center justify-between"><h2 className="ty-subject ty-ink">Next 7 days</h2><span className="ty-note ty-subtle">{upcoming.length} {upcoming.length === 1 ? "session" : "sessions"}</span></div>
             {Object.keys(byDay).length ? (
               <div className="mt-2 flex flex-col gap-2">
@@ -335,7 +342,7 @@ export default function Dashboard() {
           </section>
 
           {/* private session */}
-          <section aria-label="Private session" className="nx-card p-5">
+          <section aria-label="Private session" className="nx-card p-5 max-lg:hidden">
             <div className="flex items-center justify-between"><h2 className="ty-subject ty-ink">Private session</h2><span className="ty-note ty-mono ty-subtle">₹{PRIVATE_PRICE} · {PRIVATE_MINUTES} min</span></div>
             {mine ? (
               <div className="mt-3 rounded-[var(--radius-md)] bg-[var(--surface-subtle)] p-3 shadow-[inset_0_0_0_1px_var(--border)]">
@@ -357,7 +364,7 @@ export default function Dashboard() {
           </section>
 
           {/* tip */}
-          <section aria-label="Tip of the day" className="nx-card p-5">
+          <section aria-label="Tip of the day" className="nx-card p-5 max-lg:hidden">
             <div className="flex items-center gap-2"><Lightbulb className="h-4 w-4 text-[var(--accent)]" /><span className="ty-label ty-caps ty-subtle">Tip of the day</span></div>
             <div className="ty-subject ty-ink mt-2">{tip.title}</div>
             <p className="ty-body ty-muted mt-1">{tip.text}</p>
@@ -365,7 +372,7 @@ export default function Dashboard() {
           </section>
 
           {!enrolled && (
-            <section aria-label="Enrol" className="nx-glass p-5">
+            <section aria-label="Enrol" className="nx-glass p-5 max-lg:hidden">
               <Award className="h-5 w-5 text-[var(--accent)]" />
               <div className="ty-head ty-ink mt-2">{freePeriod() ? `Free until ${FREE_UNTIL_LABEL}` : "Go further"}</div>
               <p className="ty-body ty-muted mt-1">{freePeriod() ? "Every lesson, test and grammar topic is free. Add live classes with our trainers and your certificate:" : `Get live classes, every chapter for ${PLAN.months} months and your Certificate of Completion.`}</p>

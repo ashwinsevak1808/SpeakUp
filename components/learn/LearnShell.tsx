@@ -49,6 +49,23 @@ const GROUPS: { label: string; items: NavItem[] }[] = [
   ] },
 ];
 const ALL = [...GROUPS.flatMap((g) => g.items), { href: "/learn/settings", label: "Settings", icon: Settings }];
+/** Phones: four tabs in the bottom bar, everything else in the "More" sheet. */
+const TABS: NavItem[] = [
+  { href: "/learn", label: "Home", icon: LayoutDashboard },
+  { href: "/learn/path", label: "Path", icon: Map },
+  { href: "/learn/review", label: "Review", icon: RotateCcw, badge: "review" },
+  { href: "/learn/live", label: "Live", icon: Video, badge: "live" },
+];
+const MORE: NavItem[] = [
+  { href: "/learn/grammar", label: "Grammar", icon: PenLine },
+  { href: "/learn/library", label: "Library", icon: BookOpen },
+  { href: "/learn/tips", label: "Speaking tips", icon: Lightbulb },
+  { href: "/learn/private", label: "Private sessions", icon: UserRound },
+  { href: "/learn/certificate", label: "Certificate", icon: Award },
+  { href: "/learn/settings", label: "Settings", icon: Settings },
+];
+/** Lessons and checkpoints open full screen on phones: no tab bar, just ✕ and a progress bar. */
+const isFocus = (p: string) => /^\/learn\/(lesson|checkpoint)\//.test(p);
 const isActive = (href: string, p: string) => href === "/learn" ? p === "/learn" : href === "/learn/path" ? ["/learn/path", "/learn/lesson", "/learn/checkpoint"].some((x) => p.startsWith(x)) : p.startsWith(href);
 
 export function LearnShell({ children }: { children: React.ReactNode }) {
@@ -88,13 +105,13 @@ function Frame({ children, onLeave }: { children: React.ReactNode; onLeave: () =
   const { user, progress } = useAuth();
   const { sessions, now } = useLive();
   const pathname = usePathname();
-  const [drawer, setDrawer] = useState(false);
+  const [more, setMore] = useState(false);
   const [rail, setRail] = useState(false);
   const [enrol, setEnrol] = useState(false);
   const [palette, setPalette] = useState(false);
   const [prev, setPrev] = useState(pathname);
-  if (prev !== pathname) { setPrev(pathname); setDrawer(false); setPalette(false); }
-  useEffect(() => { document.body.style.overflow = drawer ? "hidden" : ""; }, [drawer]);
+  if (prev !== pathname) { setPrev(pathname); setMore(false); setPalette(false); }
+  useEffect(() => { document.body.style.overflow = more ? "hidden" : ""; }, [more]);
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPalette((p) => !p); } };
     document.addEventListener("keydown", k);
@@ -106,6 +123,7 @@ function Frame({ children, onLeave }: { children: React.ReactNode; onLeave: () =
   const streak = streakOf(progress.days);
   const page = ALL.find((n) => isActive(n.href, pathname));
   const sub = pathname.startsWith("/learn/lesson") ? "Lesson" : pathname.startsWith("/learn/checkpoint") ? "Checkpoint" : null;
+  const focus = isFocus(pathname);
 
   const sidebar = (collapsed: boolean) => (
     <div className="flex h-full flex-col">
@@ -163,22 +181,15 @@ function Frame({ children, onLeave }: { children: React.ReactNode; onLeave: () =
     <div className="app-theme flex min-h-screen print:block print:bg-white">
       <aside className={cn("sticky top-0 hidden h-screen shrink-0 border-r border-[var(--border)] bg-white transition-[width] duration-200 lg:block print:!hidden", rail ? "w-[64px]" : "w-[248px]")}>{sidebar(rail)}</aside>
 
-      {drawer && (
-        <div className="fixed inset-0 z-50 lg:hidden print:hidden">
-          <button aria-label="Close menu" onClick={() => setDrawer(false)} className="absolute inset-0 bg-[rgba(17,17,31,.32)]" />
-          <aside className="nx-pop absolute inset-y-0 left-0 w-[272px] max-w-[85vw] bg-white shadow-xl">
-            <button onClick={() => setDrawer(false)} aria-label="Close menu" className="absolute right-2 top-3 grid size-8 place-items-center rounded-md text-[var(--text-muted)] hover:bg-[var(--surface-hover)]"><X className="h-4 w-4" /></button>
-            {sidebar(false)}
-          </aside>
-        </div>
-      )}
+      {more && <MoreSheet onClose={() => setMore(false)} onSearch={() => { setMore(false); setPalette(true); }} onEnrol={() => { setMore(false); setEnrol(true); }} onLeave={onLeave} />}
 
-      <div className="ws-main-wash flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b border-[var(--border)] bg-[color-mix(in_srgb,#fff_82%,transparent)] px-3 backdrop-blur-xl sm:px-5 print:!hidden">
-          <button onClick={() => setDrawer(true)} aria-label="Open menu" aria-expanded={drawer} className="grid size-8 place-items-center rounded-md text-[var(--text-muted)] hover:bg-[var(--surface-hover)] lg:hidden"><Menu className="h-[18px] w-[18px]" /></button>
+      <div className={cn("ws-main-wash flex min-w-0 flex-1 flex-col", focus && "max-lg:![background:#fff]")}>
+        <header className={cn("sticky top-0 z-30 flex h-[calc(56px+env(safe-area-inset-top))] shrink-0 items-center gap-2 border-b border-[var(--border)] bg-[color-mix(in_srgb,#fff_82%,transparent)] px-4 pt-[env(safe-area-inset-top)] backdrop-blur-xl sm:px-5 print:!hidden", focus && "max-lg:hidden")}>
+          <Link href="/learn" aria-label="SpeakEasy home" className="lg:hidden"><BrandMark className="size-8" /></Link>
+          <span className="truncate text-[17px] font-semibold tracking-[-0.01em] text-[var(--text-primary)] lg:hidden">{page && page.href !== "/learn" ? page.label : "SpeakEasy"}</span>
           <button onClick={() => setRail((r) => !r)} aria-label={rail ? "Expand sidebar" : "Collapse sidebar"} className="hidden size-8 place-items-center rounded-md text-[var(--text-muted)] hover:bg-[var(--surface-hover)] lg:grid"><SidebarToggle className="h-[18px] w-[18px]" /></button>
-          <span aria-hidden className="mx-1 hidden h-5 w-px bg-[var(--border)] sm:block" />
-          <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1 text-[13px]">
+          <span aria-hidden className="mx-1 hidden h-5 w-px bg-[var(--border)] lg:block" />
+          <nav aria-label="Breadcrumb" className="hidden min-w-0 items-center gap-1 text-[13px] lg:flex">
             <Link href="/learn" className="hidden shrink-0 text-[var(--text-muted)] hover:text-[var(--text-primary)] sm:inline">SpeakEasy</Link>
             {page && <><ChevronRight className="hidden h-3.5 w-3.5 shrink-0 text-[var(--text-subtle)] sm:block" />{sub ? <Link href={page.href} className="truncate text-[var(--text-muted)] hover:text-[var(--text-primary)]">{page.label}</Link> : <span className="truncate font-medium text-[var(--text-primary)]">{page.label}</span>}</>}
             {sub && <><ChevronRight className="h-3.5 w-3.5 shrink-0 text-[var(--text-subtle)]" /><span className="truncate font-medium text-[var(--text-primary)]">{sub}</span></>}
@@ -187,18 +198,94 @@ function Frame({ children, onLeave }: { children: React.ReactNode; onLeave: () =
           <button onClick={() => setPalette(true)} className="ml-auto hidden h-8 w-[260px] items-center gap-2 whitespace-nowrap rounded-[var(--radius-md)] bg-white px-2.5 text-[13px] text-[var(--text-subtle)] shadow-[inset_0_0_0_1px_var(--border)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--border-strong)] md:flex">
             <Search className="h-4 w-4" />Search lessons and pages<kbd className="ty-label ml-auto rounded border border-[var(--border)] bg-[var(--surface-subtle)] px-1.5 font-sans">⌘K</kbd>
           </button>
-          <button onClick={() => setPalette(true)} aria-label="Search" className="ml-auto grid size-8 place-items-center rounded-md text-[var(--text-muted)] hover:bg-[var(--surface-hover)] md:hidden"><Search className="h-[18px] w-[18px]" /></button>
+          <span aria-hidden className="ml-auto md:hidden" />
 
-          {live.length > 0 && <Link href="/learn/live" className="flex items-center gap-2 rounded-full bg-[var(--accent-subtle)] py-1 pl-1 pr-3 text-[12px] font-semibold text-[var(--accent-text)]"><LiveBadge />Class is live<span className="hidden sm:inline"> · join</span></Link>}
+          {live.length > 0 && <Link href="/learn/live" className="flex items-center gap-2 rounded-full bg-[var(--accent-subtle)] py-1 pl-1 pr-3 text-[12px] font-semibold text-[var(--accent-text)]"><LiveBadge /><span className="hidden sm:inline">Class is live · join</span></Link>}
+          <span className="flex h-8 items-center gap-1 rounded-full px-2 text-[14px] font-bold text-[var(--text-primary)] sm:hidden" title="Days in a row you studied" aria-label={`${streak} day streak`}><Flame className={cn("h-5 w-5", streak ? "text-[var(--accent)]" : "text-[var(--text-subtle)]")} /><span className="ty-mono">{streak}</span></span>
           <span className="hidden h-8 items-center gap-1.5 rounded-full px-2.5 text-[12px] font-semibold text-[var(--text-secondary)] shadow-[inset_0_0_0_1px_var(--border)] sm:flex" title="Days in a row you studied"><Flame className={cn("h-4 w-4", streak ? "text-[var(--accent)]" : "text-[var(--text-subtle)]")} /><span className="ty-mono">{streak}</span><span className="font-medium text-[var(--text-muted)]">day streak</span></span>
           <Notifications />
         </header>
 
-        <main id="main" className="mx-auto w-full max-w-[1240px] flex-1 px-4 py-6 sm:px-6 lg:px-8 print:p-0">{children}</main>
+        <main id="main" className={cn("mx-auto w-full max-w-[1240px] flex-1 px-4 py-6 sm:px-6 lg:px-8 print:p-0", focus ? "focus-mode max-lg:pb-[calc(110px+env(safe-area-inset-bottom))] max-lg:pt-0" : "max-lg:pb-[calc(96px+env(safe-area-inset-bottom))]")}>{children}</main>
       </div>
+
+      {!focus && <BottomNav onMore={() => setMore(true)} moreOpen={more} live={live.length > 0} review={progress.missed.length} />}
 
       {palette && <Palette onClose={() => setPalette(false)} />}
       {enrol && <EnrolDialog userId={user.id} onClose={() => setEnrol(false)} />}
+    </div>
+  );
+}
+
+/* ---------- phones: bottom tab bar ---------- */
+function BottomNav({ onMore, moreOpen, live, review }: { onMore: () => void; moreOpen: boolean; live: boolean; review: number }) {
+  const pathname = usePathname();
+  const onMorePage = MORE.some((m) => pathname.startsWith(m.href));
+  const item = (on: boolean, Icon: IconType, label: string, dot?: React.ReactNode) => (
+    <>
+      <span className={cn("relative grid h-8 w-14 place-items-center rounded-full transition-colors", on ? "bg-[var(--accent-subtle)] text-[var(--accent-text)]" : "text-[var(--text-muted)]")}>
+        <Icon className="h-[22px] w-[22px]" strokeWidth={on ? 2.2 : 1.8} />{dot}
+      </span>
+      <span className={cn("text-[11.5px] leading-none", on ? "font-bold text-[var(--accent-text)]" : "font-semibold text-[var(--text-muted)]")}>{label}</span>
+    </>
+  );
+  return (
+    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border)] bg-[color-mix(in_srgb,#fff_94%,transparent)] pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden print:hidden">
+      <ul className="mx-auto grid max-w-lg grid-cols-5">
+        {TABS.map((t) => {
+          const on = !moreOpen && isActive(t.href, pathname);
+          const dot = t.badge === "review" && review > 0 ? <span className="absolute -right-0.5 -top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[var(--accent)] px-1 text-[10.5px] font-bold text-white ring-2 ring-white">{review > 99 ? "99+" : review}</span>
+            : t.badge === "live" && live ? <span className="absolute right-2.5 top-0.5 size-2.5 rounded-full bg-red-500 ring-2 ring-white" /> : null;
+          return (
+            <li key={t.href}>
+              <Link href={t.href} aria-current={on ? "page" : undefined} className="flex h-16 flex-col items-center justify-center gap-1 active:scale-95 transition-transform">{item(on, t.icon, t.label, dot)}</Link>
+            </li>
+          );
+        })}
+        <li>
+          <button onClick={onMore} aria-expanded={moreOpen} aria-haspopup="dialog" className="flex h-16 w-full flex-col items-center justify-center gap-1 active:scale-95 transition-transform">{item(moreOpen || onMorePage, Menu, "More")}</button>
+        </li>
+      </ul>
+    </nav>
+  );
+}
+
+/* ---------- phones: "More" bottom sheet (everything that is not a tab) ---------- */
+function MoreSheet({ onClose, onSearch, onEnrol, onLeave }: { onClose: () => void; onSearch: () => void; onEnrol: () => void; onLeave: () => void }) {
+  const { user, profile } = useAuth();
+  const pathname = usePathname();
+  useEffect(() => { const k = (e: KeyboardEvent) => e.key === "Escape" && onClose(); document.addEventListener("keydown", k); return () => document.removeEventListener("keydown", k); }, [onClose]);
+  if (!user) return null;
+  const tile = "flex min-h-[84px] flex-col items-center justify-center gap-2 rounded-2xl bg-[var(--surface-subtle)] px-2 py-3 text-center text-[13px] font-semibold text-[var(--text-primary)] shadow-[inset_0_0_0_1px_var(--border)] active:scale-[.97] transition-transform";
+  return (
+    <div role="dialog" aria-modal="true" aria-label="More" className="fixed inset-0 z-50 lg:hidden print:hidden">
+      <button aria-label="Close" onClick={onClose} className="absolute inset-0 bg-[rgba(17,17,31,.38)]" />
+      <div className="nx-pop absolute inset-x-0 bottom-0 max-h-[88vh] overflow-y-auto rounded-t-3xl bg-white px-4 pb-[calc(16px+env(safe-area-inset-bottom))] pt-2 shadow-2xl">
+        <div aria-hidden className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-[var(--border-strong)]" />
+        <div className="flex items-center gap-3 px-1 pb-4">
+          <Avatar name={user.name} photo={profile.photo} avatar={profile.avatar} size={44} />
+          <div className="min-w-0 flex-1"><div className="truncate text-[16px] font-semibold text-[var(--text-primary)]">{user.name}</div><div className="ty-note ty-muted truncate">{user.enrolled ? PLAN.name : "Free plan"}</div></div>
+          <button onClick={onClose} aria-label="Close" className="grid size-10 place-items-center rounded-full text-[var(--text-muted)] active:bg-[var(--surface-hover)]"><X className="h-5 w-5" /></button>
+        </div>
+        <ul className="grid grid-cols-3 gap-2.5">
+          {MORE.map((m) => {
+            const on = pathname.startsWith(m.href);
+            return <li key={m.href}><Link href={m.href} onClick={onClose} aria-current={on ? "page" : undefined} className={cn(tile, on && "bg-[var(--accent-subtle)] text-[var(--accent-text)] shadow-[inset_0_0_0_1px_var(--border-accent)]")}><m.icon className="h-6 w-6 text-[var(--accent)]" />{m.label}</Link></li>;
+          })}
+        </ul>
+        {!user.enrolled && (
+          <div className="nx-glass mt-4 p-4">
+            <div className="ty-subject ty-ink">{freePeriod() ? "Everything is free for now" : "Get the full plan"}</div>
+            <p className="ty-note ty-muted mt-1">{freePeriod() ? `All lessons are free until ${FREE_UNTIL_LABEL}. Live classes and the certificate come with the plan.` : "Live classes, every chapter and your certificate."}</p>
+            <button onClick={onEnrol} className={btn("primary", "md", "mt-3 w-full")}>{`See the plan · ₹${PLAN.price.toLocaleString("en-IN")}`}</button>
+          </div>
+        )}
+        <div className="mt-4 divide-y divide-[var(--border)] overflow-hidden rounded-2xl shadow-[inset_0_0_0_1px_var(--border)]">
+          <button onClick={onSearch} className="flex h-14 w-full items-center gap-3 px-4 text-left text-[15px] font-medium text-[var(--text-primary)] active:bg-[var(--surface-hover)]"><Search className="h-5 w-5 text-[var(--text-muted)]" />Search lessons</button>
+          <Link href="/contact" className="flex h-14 items-center gap-3 px-4 text-[15px] font-medium text-[var(--text-primary)] active:bg-[var(--surface-hover)]"><Help className="h-5 w-5 text-[var(--text-muted)]" />Help and support</Link>
+          <button onClick={onLeave} className="flex h-14 w-full items-center gap-3 px-4 text-left text-[15px] font-medium text-red-700 active:bg-red-50"><LogOut className="h-5 w-5" />Log out</button>
+        </div>
+      </div>
     </div>
   );
 }

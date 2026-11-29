@@ -14,6 +14,7 @@ import { Badge, Button, EmptyState, LinkButton, PageTitle, btn } from "./ui";
 import { KindIcon } from "./kinds";
 import { cn } from "@/lib/utils";
 import { opener, weekOpen } from "@/lib/access";
+import { FocusBar } from "./FocusBar";
 
 const STEPS = [
   { label: "Warm-up", icon: Sun, hint: "One useful phrase to start" },
@@ -72,15 +73,17 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
   const S = STEPS[step];
 
   return (
-    <div className="nx-page">
-      <PageTitle eyebrow={<>Day {lesson.day} · Week {week.n}: {week.title} · {lesson.minutes} min</>} title={lesson.title} text={`Goal: ${lesson.goal}`}>
+    <div className="nx-page max-lg:!gap-3">
+      <FocusBar value={step === 4 ? 5 : step} total={5} label={`${Math.min(step + 1, 5)}/5`} />
+      <div className="hidden lg:block"><PageTitle eyebrow={<>Day {lesson.day} · Week {week.n}: {week.title} · {lesson.minutes} min</>} title={lesson.title} text={`Goal: ${lesson.goal}`}>
         <LinkButton href="/learn/path" variant="tertiary" icon={ArrowLeft}>My path</LinkButton>
-      </PageTitle>
+      </PageTitle></div>
 
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_300px]">
-        <section aria-label="Lesson" className="nx-card min-w-0 overflow-hidden">
+        <section aria-label="Lesson" className="nx-card min-w-0 overflow-clip">
           {/* step header + tabs */}
           <div className="px-5 pt-5 sm:px-7">
+            <p className="ty-note ty-muted mb-3 truncate lg:hidden">Day {lesson.day} · {lesson.title}</p>
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
                 <span className="grid size-8 place-items-center rounded-[var(--radius-md)] bg-[var(--accent-subtle)] text-[var(--accent-text)]"><S.icon className="h-4 w-4" /></span>
@@ -88,7 +91,7 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
               </div>
               {done && <Badge tone="success"><Check className="h-3 w-3" strokeWidth={2.5} />Completed</Badge>}
             </div>
-            <ol aria-label="Lesson steps" className="-mx-1 mt-4 flex gap-1 overflow-x-auto border-b border-[var(--border)]">
+            <ol aria-label="Lesson steps" className="-mx-1 mt-4 hidden gap-1 overflow-x-auto border-b border-[var(--border)] lg:flex">
               {STEPS.map((s, n) => {
                 const complete = n < reached || (done && n === 4);
                 const active = n === step;
@@ -117,7 +120,7 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
                 <p className="mt-5 text-[15px] leading-relaxed text-[var(--text-secondary)]">{lesson.warm.meaning}</p>
                 <div className="mt-4 rounded-[var(--radius-lg)] bg-[var(--surface-subtle)] p-4 shadow-[inset_0_0_0_1px_var(--border)]"><div className="ty-label ty-caps ty-subtle">Example</div><p className="mt-1 text-[15px] text-[var(--text-primary)]">{lesson.warm.example}</p></div>
                 <p className="ty-note ty-muted mt-4">Say the phrase aloud three times before you continue.</p>
-                <div className="nx-dash-h mt-6 pt-5"><Button size="lg" onClick={() => go(1)}>Start learning <ArrowRight className="h-4 w-4" /></Button></div>
+                <div className="nx-dash-h m-cta mt-6 pt-5"><Button size="lg" onClick={() => go(1)}>Start learning <ArrowRight className="h-4 w-4" /></Button></div>
               </div>
             )}
 
@@ -176,7 +179,7 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
                   )}
 
                   {c.tip && <p className="ty-body mt-5 flex gap-2.5 rounded-[var(--radius-lg)] bg-[var(--surface-subtle)] p-3.5 text-[var(--text-primary)] shadow-[inset_0_0_0_1px_var(--border)]"><Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" /><span><b className="font-semibold">Tip:</b> <Mark text={c.tip} /></span></p>}
-                  <div className="nx-dash-h mt-7 flex items-center justify-between pt-5">
+                  <div className="nx-dash-h m-cta mt-7 flex items-center justify-between pt-5">
                     <button onClick={() => (card > 0 ? setCard(card - 1) : go(0))} className={btn("ghost", "md")}><ArrowLeft className="h-4 w-4" />Back</button>
                     <span className="ty-note ty-subtle hidden sm:inline">Card {card + 1} of {lesson.learn.length}</span>
                     <Button size="lg" onClick={() => (card + 1 < lesson.learn.length ? setCard(card + 1) : go(2))}>{card + 1 < lesson.learn.length ? "Next" : "Let's try it"} <ArrowRight className="h-4 w-4" /></Button>
@@ -206,7 +209,7 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
                     </div>
                   </fieldset>
                 )}
-                <div className="nx-dash-h mt-6 flex flex-wrap items-center gap-3 pt-5">
+                <div className="nx-dash-h m-cta mt-6 flex flex-wrap items-center gap-3 pt-5">
                   <Button size="lg" onClick={finish} disabled={!canFinish}>Finish lesson <Check className="h-4 w-4" /></Button>
                   {!canFinish && <p className="ty-note ty-muted">Speak your answer. You can finish when it is complete.</p>}
                 </div>
@@ -229,7 +232,7 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
                   <div className="ty-label ty-caps ty-subtle mb-2">What you learned</div>
                   <ul className="space-y-2">{lesson.recap.map((r) => <li key={r} className="flex gap-2.5 text-[14px] text-[var(--text-primary)]"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" strokeWidth={2.5} />{r}</li>)}</ul>
                 </div>
-                <div className="mt-7 flex flex-wrap justify-center gap-3">
+                <div className="m-cta mt-7 flex flex-wrap justify-center gap-3">
                   {next && <LinkButton href={nodeHref(next)} size="lg">{next.kind === "lesson" ? `Next: ${next.lesson.title}` : `Next: ${next.title}`}<ArrowRight className="h-4 w-4" /></LinkButton>}
                   <LinkButton href="/learn/path" variant="secondary" size="lg">Back to my path</LinkButton>
                 </div>
@@ -239,7 +242,7 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
         </section>
 
         {/* aside */}
-        <aside aria-label="About this lesson" className="flex min-w-0 flex-col gap-4 xl:sticky xl:top-20">
+        <aside aria-label="About this lesson" className="hidden min-w-0 flex-col gap-4 lg:flex xl:sticky xl:top-20">
           <section className="nx-card p-5">
             <div className="flex items-center gap-3"><KindIcon kind={lesson.kind} tone="accent" /><div><div className="ty-subject ty-ink">{lesson.kind} lesson</div><div className="ty-note ty-muted">Day {lesson.day} of your path</div></div></div>
             <dl className="nx-facts mt-3">

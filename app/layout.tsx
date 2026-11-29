@@ -25,9 +25,11 @@ export const metadata: Metadata = {
     images: [{ url: "/images/og-image.png", width: 1200, height: 630, alt: "SpeakEasy: learn English online" }],
   },
   twitter: { card: "summary_large_image" },
+  // Installed from the home screen it opens full screen, like an app.
+  appleWebApp: { capable: true, title: "SpeakEasy", statusBarStyle: "default" },
 };
 
-export const viewport: Viewport = { themeColor: "#124a31" };
+export const viewport: Viewport = { themeColor: "#124a31", viewportFit: "cover" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const jsonLd = {

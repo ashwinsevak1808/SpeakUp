@@ -170,6 +170,25 @@
 .nx-card { position: relative; background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
 .nx-glass { position: relative; overflow: hidden; border: 1px solid var(--border-accent); border-radius: 12px; background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--accent-subtle) 85%, transparent) 0%, transparent 60%), var(--surface); }
 .nx-dash-h { background: linear-gradient(90deg, var(--border) 4px, transparent 4px) 0 0 / 8px 1px repeat-x; }
+/* Phones: the main action of a lesson step sticks to the bottom of the screen, full width, like a native app. */
+@media (max-width: 1023.98px) {
+  .m-cta {
+    position: sticky; bottom: calc(64px + env(safe-area-inset-bottom)); z-index: 10; display: flex; gap: 10px; align-items: center; /* above the tab bar */
+    margin: 24px -20px 0; padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+    background: var(--surface); border-top: 1px solid var(--border);
+  }
+  .m-cta > .btn-lg { flex: 1; justify-content: center; min-height: 52px; font-size: 16px; }
+  .m-cta > .btn-ghost { flex: 0 0 auto; }
+  .m-cta { flex-wrap: wrap; }
+  .m-cta > p { order: -1; width: 100%; margin: 0; text-align: center; }
+}
+@media (min-width: 640px) and (max-width: 1023.98px) { .m-cta { margin-inline: -28px; padding-inline: 28px; } }
+/* Phones, lesson/checkpoint "focus mode": no card frame, and the main button pinned to the bottom edge (like a native learning app). */
+@media (max-width: 1023.98px) {
+  .focus-mode .nx-card { box-shadow: none; background: transparent; border-radius: 0; margin-inline: -16px; }
+  .focus-mode .m-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; margin: 0; padding-inline: 20px; box-shadow: 0 -6px 16px rgba(17, 17, 31, .05); }
+}
+@media (min-width: 640px) and (max-width: 1023.98px) { .focus-mode .nx-card { margin-inline: -24px; } }
 
 /* ---- "This week" facts (wss-aside__facts) ---- */
 .nx-facts { display: flex; flex-direction: column; margin: 0; }

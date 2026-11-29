@@ -15,8 +15,9 @@ const LABEL = { choose: "Pick the best answer", type: "Fill the gap", order: "Bu
  * offer a hint, and let the student try again. Nothing is scored here; we only count how many
  * were right on the first try so the caller can show encouragement (e.g. checkpoint stars).
  */
-export function ItemRunner({ items, onFinish, finishLabel = "Continue" }: { items: Item[]; onFinish: (r: { firstTry: number; total: number; missed: string[] }) => void; finishLabel?: string }) {
+export function ItemRunner({ items, onFinish, finishLabel = "Continue", onStep }: { items: Item[]; onFinish: (r: { firstTry: number; total: number; missed: string[] }) => void; finishLabel?: string; /** Tells the page which exercise is showing (for its progress bar). */ onStep?: (index: number) => void }) {
   const [i, setI] = useState(0);
+  useEffect(() => { onStep?.(i); }, [i, onStep]);
   const [firstTry, setFirstTry] = useState(0);
   const [missed, setMissed] = useState<string[]>([]);
   const item = items[i];
@@ -155,7 +156,7 @@ export function ItemRunner({ items, onFinish, finishLabel = "Continue" }: { item
         </div>
       )}
       {done && (
-        <div className="nx-dash-h mt-6 pt-5">
+        <div className="nx-dash-h m-cta mt-6 pt-5">
           <button ref={nextRef} onClick={next} className={btn("primary", "lg")}>
             {i + 1 >= items.length ? finishLabel : "Continue"} <ArrowRight className="h-4 w-4" />
           </button>

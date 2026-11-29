@@ -10,6 +10,7 @@ import { Button, LinkButton, PageTitle, btn } from "./ui";
 import { Gate, nodeHref } from "./LessonPlayer";
 import { cn } from "@/lib/utils";
 import { opener } from "@/lib/access";
+import { FocusBar } from "./FocusBar";
 
 export function CheckpointPlayer({ checkpointId }: { checkpointId: string }) {
   const { user, progress } = useAuth();
@@ -18,6 +19,7 @@ export function CheckpointPlayer({ checkpointId }: { checkpointId: string }) {
   const [phase, setPhase] = useState<"intro" | "run" | "result">("intro");
   const [result, setResult] = useState({ firstTry: 0, total: 0, stars: 0 });
   const [dialog, setDialog] = useState(false);
+  const [at, setAt] = useState(0);
   if (!user) return null;
   if (!cp || cp.week.comingSoon) return <Gate icon={Lock} title="Checkpoint not found" text="It may have been moved by your trainers." />;
 
@@ -41,22 +43,23 @@ export function CheckpointPlayer({ checkpointId }: { checkpointId: string }) {
   }
 
   return (
-    <div className="nx-page">
-      <PageTitle eyebrow={`Week ${cp.week.n} checkpoint · ${cp.items.length} exercises · about 8 minutes`} title={cp.title} text="A relaxed review of the week. Wrong answers are explained, and you try again.">
+    <div className="nx-page max-lg:!gap-3">
+      <FocusBar value={phase === "result" ? cp.items.length : phase === "run" ? at : 0} total={cp.items.length} label={phase === "run" ? `${at + 1}/${cp.items.length}` : undefined} />
+      <div className="hidden lg:block"><PageTitle eyebrow={`Week ${cp.week.n} checkpoint · ${cp.items.length} exercises · about 8 minutes`} title={cp.title} text="A relaxed review of the week. Wrong answers are explained, and you try again.">
         <LinkButton href="/learn/path" variant="tertiary" icon={ArrowLeft}>My path</LinkButton>
-      </PageTitle>
+      </PageTitle></div>
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_300px]">
-        <section aria-label="Checkpoint" className="nx-card min-w-0 px-5 py-6 sm:px-7 sm:py-7">
+        <section aria-label="Checkpoint" className="nx-card min-w-0 overflow-clip px-5 py-6 sm:px-7 sm:py-7">
           {phase === "intro" && (
             <div className="py-4 text-center">
               <span className="mx-auto grid size-14 place-items-center rounded-full bg-[var(--accent-subtle)] text-[var(--accent)]"><Flag className="h-7 w-7" /></span>
               <h2 className="mt-4 text-[22px] font-semibold tracking-[-0.02em] text-[var(--text-primary)]">Let&apos;s look back at your week</h2>
               <p className="ty-body ty-muted mx-auto mt-2 max-w-lg">You cannot fail: if something is wrong, we explain it and you try again. At the end you earn up to 3 stars for how many you got right first time.</p>
               {done && <p className="ty-note ty-subtle mt-2">You have already completed this, so practise again freely.</p>}
-              <button onClick={() => setPhase("run")} className={btn("primary", "lg", "mt-6")}>Start checkpoint <ArrowRight className="h-4 w-4" /></button>
+              <div className="m-cta mt-6 justify-center"><button onClick={() => setPhase("run")} className={btn("primary", "lg")}>Start checkpoint <ArrowRight className="h-4 w-4" /></button></div>
             </div>
           )}
-          {phase === "run" && <ItemRunner items={cp.items} finishLabel="See my stars" onFinish={finish} />}
+          {phase === "run" && <ItemRunner items={cp.items} finishLabel="See my stars" onFinish={finish} onStep={setAt} />}
           {phase === "result" && (
             <div className="py-2 text-center">
               <div className="mb-3 flex justify-center gap-2" aria-label={`${result.stars} of 3 stars`}>
@@ -65,14 +68,14 @@ export function CheckpointPlayer({ checkpointId }: { checkpointId: string }) {
               <h2 className="text-[24px] font-semibold tracking-[-0.02em] text-[var(--text-primary)]">Checkpoint complete</h2>
               <p className="ty-subject ty-accent mt-1">{result.firstTry} of {result.total} right first time</p>
               <p className="ty-body ty-muted mx-auto mt-2 max-w-md">{result.stars === 3 ? "Excellent. You really know this week." : result.stars === 2 ? "Very good. A quick look back at the lessons will make it even stronger." : "Good effort. Revisit this week's lessons any time; repetition is how it sticks."}</p>
-              <div className="mt-7 flex flex-wrap justify-center gap-3">
+              <div className="m-cta mt-7 flex flex-wrap justify-center gap-3">
                 {next && <LinkButton href={nodeHref(next)} size="lg">{next.kind === "lesson" ? `Next: ${next.lesson.title}` : `Next: ${next.title}`}<ArrowRight className="h-4 w-4" /></LinkButton>}
                 <LinkButton href="/learn/path" variant="secondary" size="lg">Back to my path</LinkButton>
               </div>
             </div>
           )}
         </section>
-        <aside aria-label="About this checkpoint" className="flex min-w-0 flex-col gap-4 xl:sticky xl:top-20">
+        <aside aria-label="About this checkpoint" className="hidden min-w-0 flex-col gap-4 lg:flex xl:sticky xl:top-20">
           <section className="nx-card p-5">
             <div className="ty-subject ty-ink">How stars work</div>
             <dl className="nx-facts mt-2">
