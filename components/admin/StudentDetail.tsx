@@ -109,7 +109,7 @@ export function StudentDetail({ params }: { params: Promise<{ id: string }> }) {
         <div className="min-w-0 flex-1">
           <PageTitle title={s.name} eyebrow={<span className="flex flex-wrap items-center gap-2"><StatusBadge status={s.status} />{s.role !== "student" && <Badge tone="accent">{s.role === "owner" ? "Owner" : "Trainer"}</Badge>}<span>Joined {fmtDay(s.createdAt)}</span></span>} text={`${s.email}${s.phone ? ` · ${s.phone}` : ""}`}>
             <a href={`mailto:${s.email}`} className={btn("secondary", "md")}>Email</a>
-            {s.phone && <a href={waLink(s.phone, `Hi ${s.name.split(" ")[0]}, this is SpeakUp.`)} target="_blank" rel="noopener" className={btn("secondary", "md")}>WhatsApp</a>}
+            {s.phone && <a href={waLink(s.phone, `Hi ${s.name.split(" ")[0]}, this is SpeakEasy.`)} target="_blank" rel="noopener" className={btn("secondary", "md")}>WhatsApp</a>}
             {s.role === "student" && (s.enrolled
               ? <button onClick={() => confirm(`Remove ${s.name}'s enrolment? They go back to the free preview.`) && update({ enrolled: false }, "Enrolment removed.")} className={btn("ghost", "md")}>Remove enrolment</button>
               : <button onClick={() => update({ enrolled: true, plan: s.plan ?? PLAN.name }, `${s.name} is enrolled.`)} className={btn("primary", "md")}><Check className="h-4 w-4" />Enrol now</button>)}

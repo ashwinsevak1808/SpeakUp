@@ -4,9 +4,9 @@ import { PLAN } from "@/lib/learn-data";
 import { WEEK_PRICE } from "@/lib/access";
 import { LegalPage } from "@/components/LegalPage";
 
-export const metadata: Metadata = { title: "Refund & Cancellation Policy", description: "When SpeakUp payments can be cancelled or refunded, and how long refunds take." };
+export const metadata: Metadata = { title: "Refund & Cancellation Policy", description: "When SpeakEasy payments can be cancelled or refunded, and how long refunds take." };
 
-/* EDIT: these are SpeakUp's refund rules. Change the numbers here if your policy changes. */
+/* EDIT: these are SpeakEasy's refund rules. Change the numbers here if your policy changes. */
 const PLAN_REFUND_DAYS = 7;
 const PLAN_REFUND_MAX_CLASSES = 2;
 const rs = (n: number) => `₹${n.toLocaleString("en-IN")}`;
@@ -14,7 +14,7 @@ const rs = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 export default function RefundPolicy() {
   return (
     <LegalPage eyebrow="Legal" title="Refund & Cancellation Policy" updated="28 November 2026"
-      intro="We want you to be happy with SpeakUp. This page explains when you can cancel and get your money back, and how long it takes.">
+      intro="We want you to be happy with SpeakEasy. This page explains when you can cancel and get your money back, and how long it takes.">
       <h2>1. Full plan ({PLAN.name}, {rs(PLAN.price)})</h2>
       <ul>
         <li>You can ask for a <strong>full refund within {PLAN_REFUND_DAYS} days</strong> of your payment, as long as you have attended no more than {PLAN_REFUND_MAX_CLASSES} live classes.</li>

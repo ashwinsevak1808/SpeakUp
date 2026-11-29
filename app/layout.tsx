@@ -11,18 +11,18 @@ const brand = Nunito({ variable: "--font-brand", weight: ["800", "900"], subsets
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} | Learn Spoken English Online`,
+    default: `SpeakEasy English | Learn Spoken English Online`,
     template: `%s | ${SITE.name}`,
   },
-  description: "Learn English with SpeakUp: daily 15-minute lessons, every grammar topic and live online classes with skilled trainers. Register for free.",
-  keywords: ["spoken English classes", "English speaking course", "communication skills", "public speaking", "interview preparation", "learn English online", "English grammar course"],
+  description: "Learn English with SpeakEasy: daily 15-minute lessons, every grammar topic and live online classes with skilled trainers. Register for free.",
+  keywords: ["SpeakEasy English", "spoken English classes", "English speaking course", "communication skills", "public speaking", "interview preparation", "learn English online", "English grammar course"],
   openGraph: {
     type: "website",
     siteName: SITE.name,
-    title: `${SITE.name} | Learn Spoken English Online`,
+    title: `SpeakEasy English | Learn Spoken English Online`,
     description: SITE.tagline,
     locale: "en_IN",
-    images: [{ url: "/images/og-image.png", width: 1200, height: 630, alt: "SpeakUp: learn English online" }],
+    images: [{ url: "/images/og-image.png", width: 1200, height: 630, alt: "SpeakEasy: learn English online" }],
   },
   twitter: { card: "summary_large_image" },
 };

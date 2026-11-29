@@ -3,26 +3,37 @@ import Link from "next/link";
 import { SITE } from "@/lib/data";
 import { LegalPage } from "@/components/LegalPage";
 
-export const metadata: Metadata = { title: "Privacy Policy", description: "How SpeakUp collects, uses and protects your personal data." };
+export const metadata: Metadata = { title: "Privacy Policy", description: "How SpeakEasy collects, uses and protects your personal data." };
 
 export default function Privacy() {
   return (
-    <LegalPage eyebrow="Legal" title="Privacy Policy" updated="28 November 2026"
+    <LegalPage eyebrow="Legal" title="Privacy Policy" updated="29 November 2026"
       intro={`This policy explains what personal data ${SITE.legalName} collects when you use our website and online English course, why we collect it, and the choices you have.`}>
-      <p>{SITE.legalName} (&ldquo;SpeakUp&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) runs the website {SITE.url.replace(/^https?:\/\//, "")} and the SpeakUp learning app. We handle your personal data in line with India&rsquo;s Digital Personal Data Protection Act, 2023 and the Information Technology Act, 2000 and its rules. By creating an account or using our services, you agree to this policy.</p>
+      <p>{SITE.legalName} (&ldquo;SpeakEasy&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) runs the website {SITE.url.replace(/^https?:\/\//, "")} and the SpeakEasy learning app. We handle your personal data in line with India&rsquo;s Digital Personal Data Protection Act, 2023 and the Information Technology Act, 2000 and its rules. By creating an account or using our services, you agree to this policy.</p>
+
+      <h2>At a glance</h2>
+      <ul>
+        <li>We collect only what we need to run your course: your name, email, optional phone number, your learning progress and what you buy.</li>
+        <li>We <strong>do not</strong> record your voice, see your card or UPI details, show you ads or sell your data.</li>
+        <li>You can ask us to show, correct or delete your data at any time by writing to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</li>
+      </ul>
 
       <h2>1. What we collect</h2>
       <h3>Information you give us</h3>
       <ul>
-        <li><strong>Account details:</strong> your name, email address and password (stored only in encrypted, hashed form). Optionally, your phone number.</li>
+        <li><strong>Account details:</strong> your name and email address, and a password if you choose to set one (stored only in hashed form; we can never read it). Optionally, your phone number.</li>
+        <li><strong>Sign-in codes:</strong> when you log in with an email code, we email you a one-time code. It works only once and expires after a short time.</li>
         <li><strong>Learning preferences:</strong> your level, goal, chosen voice and reading speed, and a profile photo or avatar if you add one.</li>
-        <li><strong>Messages and forms:</strong> what you send us through the contact form, level test, free e-book form or WhatsApp.</li>
+        <li><strong>Messages and forms:</strong> what you send us through the contact form, demo request, level test, free e-book form, email or WhatsApp. This is usually your name, phone number, email and your message or answers.</li>
+        <li><strong>Enrolment requests:</strong> the plan you ask for and any note you add.</li>
       </ul>
       <h3>Information created while you learn</h3>
       <ul>
         <li><strong>Progress:</strong> lessons and tests completed, answers you got wrong (for your review list), points, streak days and certificates.</li>
         <li><strong>Classes:</strong> the live classes and private sessions you book.</li>
         <li><strong>Notes by trainers:</strong> short notes our trainers may write about your progress, to teach you better.</li>
+        <li><strong>Certificates:</strong> your certificate shows your name, the plan and the date it was issued. Anyone who has your certificate ID can check these three details on our <Link href="/verify">verification page</Link>, so employers can confirm it is genuine.</li>
+        <li><strong>Activity:</strong> the date you joined and the last time you used the app, so our trainers can see who may need help.</li>
       </ul>
       <h3>Payments</h3>
       <p>Payments are processed by <strong>Razorpay</strong>. We never see or store your card number, UPI PIN, bank password or CVV. We keep only what we need to confirm and support your purchase: the amount, what it was for, the date, its status and the Razorpay order and payment IDs.</p>
@@ -30,6 +41,8 @@ export default function Privacy() {
       <p>When you practise speaking, your browser&rsquo;s built-in speech recognition turns your voice into text on your device so the app can check it. <strong>We do not record or store your voice.</strong> Depending on your browser, the browser maker (for example Google or Apple) may process the audio to recognise it, under their own privacy policy.</p>
       <h3>Technical information</h3>
       <p>We use essential cookies and similar storage to keep you logged in and to remember simple settings. Our hosting providers may log technical data such as IP address, browser type and the time of a request, to keep the service secure and working. We do not use advertising cookies and we do not sell your data.</p>
+      <h3>What we do not collect</h3>
+      <p>We do not ask for or store Aadhaar, PAN or other ID numbers, your precise location, your contacts, recordings of your voice or camera, or your card, UPI or bank details.</p>
 
       <h2>2. Why we use it</h2>
       <ul>
@@ -49,7 +62,8 @@ export default function Privacy() {
         <li><strong>Vercel</strong>: website hosting.</li>
         <li><strong>Razorpay</strong>: payment processing.</li>
         <li><strong>Google Meet</strong>: live online classes (when you join a class, Google&rsquo;s terms apply).</li>
-        <li><strong>Our email provider</strong>: to send sign-in codes and service emails.</li>
+        <li><strong>Our email delivery provider</strong>: to send sign-in codes and service emails (only your email address and the message).</li>
+        <li><strong>Cloudflare and Google (Gmail)</strong>: emails you send to {SITE.email} are forwarded by Cloudflare to our team mailbox on Gmail.</li>
         <li><strong>Our trainers</strong>: they see your name, contact details and progress to teach you.</li>
       </ul>
       <p>We may also disclose data when the law requires it, for example to a court or government authority. We never sell or rent your personal data.</p>
@@ -77,7 +91,7 @@ export default function Privacy() {
       <p>Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. We will reply within 30 days. If you are not satisfied, you may complain to the Data Protection Board of India.</p>
 
       <h2>7. Children</h2>
-      <p>SpeakUp is meant for learners aged 18 and over. If you are under 18, a parent or legal guardian must create the account or give consent, and we will not knowingly track or target advertising at children.</p>
+      <p>SpeakEasy is meant for learners aged 18 and over. If you are under 18, a parent or legal guardian must create the account or give consent, and we will not knowingly track or target advertising at children.</p>
 
       <h2>8. Grievance officer</h2>
       <p>For any concern about your personal data, contact our grievance officer, <strong>{SITE.grievanceOfficer}</strong>, at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. We acknowledge complaints within 48 hours and resolve them within 30 days.</p>

@@ -19,7 +19,7 @@ const INSIDE = [
 export default function HowItWorks() {
   return (
     <>
-      <PageHero eyebrow="How it works" title="Fluency is a habit, so we build one." text="Four simple steps, all online. Here is exactly how learning with SpeakUp works.">
+      <PageHero eyebrow="How it works" title="Fluency is a habit, so we build one." text="Four simple steps, all online. Here is exactly how learning with SpeakEasy works.">
         <ButtonLink href="/signup" size="lg">Register for free</ButtonLink>
       </PageHero>
 

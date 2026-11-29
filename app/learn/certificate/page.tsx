@@ -118,7 +118,7 @@ export default function Certificate() {
               <div className="mt-10 grid grid-cols-3 items-end gap-4 text-sm">
                 <div className="border-t border-brand-800 pt-2 text-muted">Date<br /><span className="font-semibold text-brand-900">{date}</span></div>
                 <div className="flex justify-center"><Seal /></div>
-                <div className="border-t border-brand-800 pt-2 text-muted">Issued by<br /><span className="font-serif text-lg italic text-brand-900">SpeakUp</span></div>
+                <div className="border-t border-brand-800 pt-2 text-muted">Issued by<br /><span className="font-serif text-lg italic text-brand-900">SpeakEasy</span></div>
               </div>
               <div className="mt-6 text-xs text-muted">Certificate ID <span className="font-mono font-semibold text-brand-900">{id}</span>{issued && <> · Check it at {SITE.url.replace(/^https?:\/\//, "")}/verify?id={id}</>}</div>
               {!issued && <div className="pointer-events-none absolute inset-0 grid place-items-center"><span className="-rotate-12 border-4 border-brand-300/60 px-8 py-2 text-5xl font-extrabold tracking-widest text-brand-300/60">SAMPLE</span></div>}

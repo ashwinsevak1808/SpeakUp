@@ -32,7 +32,7 @@ export function VerifyForm() {
             <div role="status" className="rounded-xl border border-accent-200 bg-accent-50 p-6">
               <p className="text-sm font-semibold uppercase tracking-wider text-accent-700">Valid certificate</p>
               <p className="mt-2 font-display text-2xl font-bold text-brand-900">{r.name}</p>
-              <p className="mt-1 text-ink">completed the <b>{r.plan ?? "SpeakUp course"}</b> on {date}.</p>
+              <p className="mt-1 text-ink">completed the <b>{r.plan ?? "SpeakEasy course"}</b> on {date}.</p>
               <p className="mt-4 font-mono text-sm text-muted">{asked}</p>
             </div>
           ) : (

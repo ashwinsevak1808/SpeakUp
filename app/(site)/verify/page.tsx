@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { VerifyForm } from "./VerifyForm";
 
-export const metadata: Metadata = { title: "Verify a certificate", description: "Check that a SpeakUp Certificate of Completion is genuine." };
+export const metadata: Metadata = { title: "Verify a certificate", description: "Check that a SpeakEasy Certificate of Completion is genuine." };
 
 export default function VerifyPage() {
   return (

@@ -19,7 +19,7 @@ export function Footer() {
             {SOCIALS.length > 0 && <div className="mt-5 flex gap-4 text-sm">{SOCIALS.map(([l, h]) => <a key={l} href={h} target="_blank" rel="noopener noreferrer" className="hover:text-white">{l}</a>)}</div>}
           </div>
           <div>
-            <h3 className="mb-4 font-display text-sm font-semibold uppercase tracking-wider text-white">SpeakUp</h3>
+            <h3 className="mb-4 font-display text-sm font-semibold uppercase tracking-wider text-white">SpeakEasy</h3>
             <ul className="space-y-2.5">{LINKS.map(([h, l]) => <li key={h}><Link href={h} className="transition-colors hover:text-white">{l}</Link></li>)}</ul>
           </div>
           <div>

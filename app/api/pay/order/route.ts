@@ -31,7 +31,7 @@ export async function POST(req: Request) {
   if (a.data !== "ok") return NextResponse.json({ error: "Could not start the payment." }, { status: 500 });
 
   return NextResponse.json({
-    keyId: razorpayKeyId(), orderId, amount: row.amount * 100, currency: "INR", name: "SpeakUp", description: row.description,
+    keyId: razorpayKeyId(), orderId, amount: row.amount * 100, currency: "INR", name: "SpeakEasy", description: row.description,
     prefill: { name: g.me.name, email: g.me.email },
   });
 }

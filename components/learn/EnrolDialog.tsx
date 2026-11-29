@@ -50,7 +50,7 @@ export function EnrolDialog({ onClose, week }: { userId?: string; onClose: () =>
         ) : online === false ? (
           <div className="mt-5 space-y-4">
             <p className="rounded-lg bg-brand-50 p-4 text-sm text-brand-800">Online payment is not available right now. Message us and we will help you join.</p>
-            <a href={WA_LINK(`Hi! I want to join the ${PLAN.name} on SpeakUp (${user?.email ?? ""}).`)} target="_blank" rel="noopener" className="btn-base btn-primary btn-lg w-full">Message us on WhatsApp</a>
+            <a href={WA_LINK(`Hi! I want to join the ${PLAN.name} on SpeakEasy (${user?.email ?? ""}).`)} target="_blank" rel="noopener" className="btn-base btn-primary btn-lg w-full">Message us on WhatsApp</a>
           </div>
         ) : (
           <div className="mt-5 space-y-3">

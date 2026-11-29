@@ -6,7 +6,7 @@ import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icon";
 import { DemoForm } from "@/components/DemoForm";
 
-export const metadata: Metadata = { title: "Contact", description: "Questions about SpeakUp? Call, email or message us on WhatsApp. We are 100% online." };
+export const metadata: Metadata = { title: "Contact", description: "Questions about SpeakEasy? Call, email or message us on WhatsApp. We are 100% online." };
 
 export default function Contact() {
   const info = [

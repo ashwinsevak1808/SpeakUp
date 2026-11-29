@@ -3,7 +3,7 @@ import { Check } from "lucide-react";
 import { PLANS } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
-/** The three ways to learn with SpeakUp. Prices come from lib/learn-data.ts and lib/access.ts. */
+/** The three ways to learn with SpeakEasy. Prices come from lib/learn-data.ts and lib/access.ts. */
 export function PlanCards() {
   return (
     <div className="grid gap-5 lg:grid-cols-3 lg:items-stretch">

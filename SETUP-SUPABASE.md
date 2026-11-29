@@ -1,4 +1,4 @@
-# Running Your English: setup guide
+# Running SpeakEasy English: setup guide
 
 Everything (accounts, progress, classes, bookings, enrolments, payments, certificates, leads, lessons)
 lives in **Supabase**. The website is a Next.js app. Settings go in `.env.local` (see `.env.local.example`).
@@ -24,9 +24,22 @@ These rules are enforced inside the database (row-level security), not only in t
 
 ## Before real students sign up
 
-1. **Emails (required).** Supabase's built-in email only reaches your own team and is heavily rate-limited.
-   - Either set up custom SMTP: Supabase > Authentication > Emails > SMTP settings (Resend, Brevo, Zoho…),
-   - or switch off "Confirm email" (Authentication > Sign In / Providers > Email) for now.
+1. **Emails with Brevo (required).** Sign-up and "forgot password" send a 6-digit code by email. Supabase's
+   built-in email only reaches your own team and is heavily rate-limited, so the codes go out through Brevo.
+   1. **Brevo > Senders, Domains & Dedicated IPs > Domains:** add `speakeasyenglish.co.in` and paste the DNS
+      records it shows into Cloudflare (DNS). Keep ONE SPF record that covers both senders, e.g.
+      `v=spf1 include:_spf.mx.cloudflare.net include:spf.brevo.com ~all`.
+   2. **Brevo > SMTP & API > SMTP:** note the server (`smtp-relay.brevo.com`, port `587`), your SMTP login
+      and create an SMTP key. Keep the key private: it goes only into Supabase, never into the code.
+   3. **Supabase > Authentication > Emails > SMTP Settings:** turn on custom SMTP. Sender email
+      `support@speakeasyenglish.co.in`, sender name `SpeakEasy English`, host, port, username = SMTP login,
+      password = SMTP key.
+   4. **Supabase > Authentication > Rate Limits:** raise "emails sent per hour" (e.g. 100).
+   5. **Supabase > Authentication > Sign In / Providers > Email:** "Confirm email" ON. Email OTP length 6.
+   6. **Supabase > Authentication > Emails > Templates:** paste `supabase/email-templates/confirm-signup.html`
+      into "Confirm signup" and `reset-password.html` into "Reset password" (the subject line is at the top
+      of each file). They show the code (`{{ .Token }}`) and load the logo from `{{ .SiteURL }}/email/logo.png`.
+   7. Test: sign up with a new email, enter the code; then try "Forgot password?".
 2. **Website address.** Supabase > Authentication > URL Configuration: set Site URL to your domain and add
    `https://YOUR-DOMAIN/auth/callback` to Redirect URLs (keep `http://localhost:3000/auth/callback` for testing).
 3. **Database password.** If it was ever shared, reset it (Database settings) and update `SUPABASE_DB_URL`.

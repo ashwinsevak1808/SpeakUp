@@ -7,7 +7,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <div className="hidden flex-col justify-between bg-gradient-to-br from-accent-50 via-white to-accent-100/70 p-12 lg:flex">
         <Logo />
         <div>
-          <h2 className="font-display text-4xl font-bold leading-tight text-brand-900">Learn English with SpeakUp.</h2>
+          <h2 className="font-display text-4xl font-bold leading-tight text-brand-900">Learn English with SpeakEasy.</h2>
           <ul className="mt-8 space-y-3 text-brand-600">
             {["Every lesson free until 28 February 2027", "Grammar practice with instant feedback", "Speaking checks in every lesson", "Live online classes with skilled trainers"].map((t) => (
               <li key={t} className="flex gap-3"><span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500" />{t}</li>

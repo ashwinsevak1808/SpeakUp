@@ -65,7 +65,7 @@ export default function Leads() {
                       <ChevronDown className={cn("h-4 w-4 shrink-0 text-[var(--text-subtle)] transition-transform", open === l.id && "rotate-180")} />
                       <span className="min-w-0"><span className="ty-body ty-500 ty-ink block truncate">{l.name || l.email || l.phone || "No name"}</span><span className="ty-note ty-muted block truncate">{kindLabel(l.kind)} · {ago(l.created_at)}{l.email && l.name ? ` · ${l.email}` : ""}</span></span>
                     </button>
-                    {l.phone && <a href={waLink(l.phone, `Hi ${l.name?.split(" ")[0] ?? ""}! This is SpeakUp. Thanks for getting in touch.`)} target="_blank" rel="noopener" className={btn("ghost", "sm")}>WhatsApp</a>}
+                    {l.phone && <a href={waLink(l.phone, `Hi ${l.name?.split(" ")[0] ?? ""}! This is SpeakEasy. Thanks for getting in touch.`)} target="_blank" rel="noopener" className={btn("ghost", "sm")}>WhatsApp</a>}
                     {l.phone && <a href={`tel:${l.phone}`} className={btn("ghost", "sm", "hidden sm:inline-flex")}>Call</a>}
                     <label><span className="sr-only">Status</span><SelectMenu aria-label="Status" block={false} value={l.status} onChange={(e) => patch(l.id, { status: e.target.value as Status })} className={cn("min-w-[120px]", l.status === "new" && "!shadow-[inset_0_0_0_1.5px_var(--accent)] font-semibold text-[var(--accent-text)]")}>{STATUS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}</SelectMenu></label>
                   </div>

@@ -111,7 +111,7 @@ function Frame({ children, onLeave }: { children: React.ReactNode; onLeave: () =
     <div className="flex h-full flex-col">
       {/* workspace block */}
       <div className={cn("flex h-14 shrink-0 items-center gap-2.5 border-b border-[var(--border)]", collapsed ? "justify-center px-2" : "px-4")}>
-        <Link href="/learn" className="shrink-0" aria-label="SpeakUp dashboard"><BrandMark className="size-8" /></Link>
+        <Link href="/learn" className="shrink-0" aria-label="SpeakEasy dashboard"><BrandMark className="size-8" /></Link>
         {!collapsed && <div className="min-w-0"><div className="truncate"><Wordmark className="text-[17px]" /></div><div className="ty-label ty-subtle -mt-0.5 truncate">{user.enrolled ? PLAN.name : "Free"}</div></div>}
       </div>
 
@@ -179,7 +179,7 @@ function Frame({ children, onLeave }: { children: React.ReactNode; onLeave: () =
           <button onClick={() => setRail((r) => !r)} aria-label={rail ? "Expand sidebar" : "Collapse sidebar"} className="hidden size-8 place-items-center rounded-md text-[var(--text-muted)] hover:bg-[var(--surface-hover)] lg:grid"><SidebarToggle className="h-[18px] w-[18px]" /></button>
           <span aria-hidden className="mx-1 hidden h-5 w-px bg-[var(--border)] sm:block" />
           <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1 text-[13px]">
-            <Link href="/learn" className="hidden shrink-0 text-[var(--text-muted)] hover:text-[var(--text-primary)] sm:inline">SpeakUp</Link>
+            <Link href="/learn" className="hidden shrink-0 text-[var(--text-muted)] hover:text-[var(--text-primary)] sm:inline">SpeakEasy</Link>
             {page && <><ChevronRight className="hidden h-3.5 w-3.5 shrink-0 text-[var(--text-subtle)] sm:block" />{sub ? <Link href={page.href} className="truncate text-[var(--text-muted)] hover:text-[var(--text-primary)]">{page.label}</Link> : <span className="truncate font-medium text-[var(--text-primary)]">{page.label}</span>}</>}
             {sub && <><ChevronRight className="h-3.5 w-3.5 shrink-0 text-[var(--text-subtle)]" /><span className="truncate font-medium text-[var(--text-primary)]">{sub}</span></>}
           </nav>

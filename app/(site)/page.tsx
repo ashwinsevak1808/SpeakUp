@@ -18,7 +18,7 @@ export default function Home() {
           <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
             <Reveal>
               <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-sm font-semibold text-brand-700"><span className="h-2 w-2 rounded-full bg-brand-600" />Free until {FREE_UNTIL_LABEL}</p>
-              <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-brand-900 sm:text-6xl">Learn English with SpeakUp.</h1>
+              <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-brand-900 sm:text-6xl">Learn English with SpeakEasy.</h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
                 Short daily lessons, all the grammar you need, and live online classes with our skilled trainers. Practise speaking every day, wherever you are.
               </p>
@@ -72,7 +72,7 @@ export default function Home() {
 
       {/* ================= WHY ================= */}
       <Section>
-        <SectionHeading eyebrow="Why SpeakUp" title="Less lecture. More speaking." text="English improves when you use it. Every part of SpeakUp gets you speaking, and shows you exactly what to fix." />
+        <SectionHeading eyebrow="Why SpeakEasy" title="Less lecture. More speaking." text="English improves when you use it. Every part of SpeakEasy gets you speaking, and shows you exactly what to fix." />
         <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {WHY.map((w, i) => (
             <Reveal key={w.title} delay={i * 0.06}>

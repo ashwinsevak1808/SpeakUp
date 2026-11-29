@@ -7,24 +7,24 @@ import { FREE_UNTIL_LABEL, WEEK_PRICE, ALWAYS_FREE_WEEKS } from "./access";
 import { PLAN } from "./learn-data";
 
 export const SITE = {
-  name: "SpeakUp",
+  name: "SpeakEasy",
   tagline: "Learn English the practical way: daily lessons you can do anywhere, and live online classes with skilled trainers.",
   phone: "+91 98765 43210", // EDIT
   phoneRaw: "+919876543210", // EDIT
   whatsapp: "919876543210", // EDIT: country code + number, no "+"
-  email: "hello@speakup.in", // EDIT
+  email: "support@speakeasyenglish.co.in", // forwarded to the team Gmail by Cloudflare Email Routing
   instagram: "", // EDIT: full link, or leave empty to hide
   youtube: "",   // EDIT
   linkedin: "",  // EDIT
   hours: "100% online · Learn at your own pace",
   // Legal details shown on the Privacy, Terms, Refund and Delivery pages and the Contact page.
-  legalName: "SpeakUp", // EDIT: your registered business name once registered (e.g. "SpeakUp Learning LLP")
+  legalName: "SpeakEasy English", // EDIT: your registered business name once registered (e.g. "SpeakEasy English LLP")
   address: "", // EDIT: registered business address (Razorpay checks this). Empty hides it.
   grievanceOfficer: "Ashwin Sevak", // EDIT: person who handles privacy complaints (required in India)
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://speak-up-one-omega.vercel.app", // set NEXT_PUBLIC_SITE_URL when you add your own domain
 };
 
-export const WA_LINK = (msg = "Hi! I want to know more about SpeakUp English classes.") =>
+export const WA_LINK = (msg = "Hi! I want to know more about SpeakEasy English classes.") =>
   `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(msg)}`;
 
 export const NAV_MAIN = [
@@ -90,7 +90,7 @@ export const PLANS: PlanCard[] = [
 
 /* ---------------- FAQ ---------------- */
 export const FAQS = [
-  { cat: "Getting Started", q: "Is SpeakUp really free?", a: `Yes. Until ${FREE_UNTIL_LABEL}, every lesson, test and grammar topic is free. You only pay if you want live classes with our trainers and the certificate (₹${PLAN.price.toLocaleString("en-IN")} for ${PLAN.months} months).` },
+  { cat: "Getting Started", q: "Is SpeakEasy really free?", a: `Yes. Until ${FREE_UNTIL_LABEL}, every lesson, test and grammar topic is free. You only pay if you want live classes with our trainers and the certificate (₹${PLAN.price.toLocaleString("en-IN")} for ${PLAN.months} months).` },
   { cat: "Getting Started", q: "I am a complete beginner. Can I join?", a: "Yes. The course starts from the very beginning: introducing yourself, simple sentences and everyday words. Tell us you are a beginner when you register and the path adjusts to you." },
   { cat: "Getting Started", q: "How do I know my level?", a: "Take the free 3-minute Level Test on this website. You can also choose Beginner or Intermediate in your account and change it any time." },
   { cat: "Classes", q: "Are classes online or in person?", a: "Everything is online. Lessons are in your account on any phone or computer, and live classes happen on Google Meet. We do not run offline classes at the moment." },
@@ -101,7 +101,7 @@ export const FAQS = [
   { cat: "Fees", q: "What happens after the free period?", a: `From ${FREE_UNTIL_LABEL}, the first ${ALWAYS_FREE_WEEKS} weeks stay free. You can unlock any other week for ₹${WEEK_PRICE.toLocaleString("en-IN")}, or get everything with the full plan.` },
   { cat: "Fees", q: "How do I pay?", a: "Securely online through Razorpay: UPI, debit or credit card, net banking or wallets. Your access unlocks the moment the payment succeeds." },
   { cat: "Results", q: "Will I get a certificate?", a: "Yes, with the full plan. Finish all 12 weeks and their checkpoints, and your Certificate of Completion is issued with an ID that employers can verify on our website." },
-  { cat: "Results", q: "Is the certificate government approved?", a: "No. It is a SpeakUp Certificate of Completion showing that you finished the course. It is not a government or university qualification." },
+  { cat: "Results", q: "Is the certificate government approved?", a: "No. It is a SpeakEasy Certificate of Completion showing that you finished the course. It is not a government or university qualification." },
 ];
 
 /* ---------------- LEVEL TEST ---------------- */

@@ -170,9 +170,11 @@ function save(patch: Partial<Pick<State, "progress" | "profile">>, now = true) {
 const mine = (id: string) => !!state.user && state.user.id === id;
 
 /* ---------- account actions ---------- */
+/** Login refused because the email was never confirmed: the form sends a fresh code and asks for it. */
+export const NOT_CONFIRMED = "Please confirm your email first. We sent you a new code.";
 const friendly = (m: string) =>
   /invalid login/i.test(m) ? "Email or password is incorrect."
-  : /not confirmed/i.test(m) ? "Please confirm your email first. Open the link we sent to your inbox."
+  : /not confirmed/i.test(m) ? NOT_CONFIRMED
   : /already registered|already exists/i.test(m) ? "An account with this email already exists. Please log in."
   : /rate limit|too many/i.test(m) ? "Too many attempts. Please wait a few minutes and try again."
   : /password/i.test(m) && /(short|least|weak)/i.test(m) ? "Please use a stronger password (at least 8 characters)."
@@ -189,7 +191,7 @@ function withTimeout<T>(p: Promise<T>, ms = 25000): Promise<T> {
 }
 const msgOf = (e: unknown) => friendly(e instanceof Error ? e.message : String(e));
 
-/** Create an account. confirm = true means "check your inbox": the email link finishes sign-up. */
+/** Create an account. confirm = true means "check your inbox": the 6-digit code (or the link) finishes sign-up. */
 export async function signup(name: string, email: string, password: string): Promise<{ error?: string; confirm?: boolean }> {
   let res: Awaited<ReturnType<ReturnType<typeof supabase>["auth"]["signUp"]>>;
   try {
@@ -214,21 +216,26 @@ export async function login(email: string, password: string): Promise<string | n
   } catch (e) { return msgOf(e); }
 }
 
-/** Email code login, step 1: send a one-time code (and a sign-in link) to the email.
- *  New emails get an account automatically when `create` is true. */
-export async function sendLoginCode(email: string, create = true, name?: string): Promise<string | null> {
+/** Sign-up step 2: the 6-digit code from the "confirm your email" message. Confirms the email and signs in. */
+export async function verifySignupCode(email: string, code: string): Promise<string | null> {
   try {
-    const { error } = await withTimeout(supabase().auth.signInWithOtp({
-      email: norm(email),
-      options: { shouldCreateUser: create, data: name?.trim() ? { name: name.trim() } : undefined, emailRedirectTo: `${origin()}/auth/callback?next=/learn` },
-    }));
+    const { data, error } = await withTimeout(supabase().auth.verifyOtp({ email: norm(email), token: code.replace(/\D/g, ""), type: "signup" }));
+    if (error) return friendly(error.message);
+    await withTimeout(load(data.user));
+    return null;
+  } catch (e) { return msgOf(e); }
+}
+/** Send the sign-up code again (also used when someone tries to log in before confirming). */
+export async function resendSignupCode(email: string): Promise<string | null> {
+  try {
+    const { error } = await withTimeout(supabase().auth.resend({ type: "signup", email: norm(email), options: { emailRedirectTo: `${origin()}/auth/callback?next=/learn` } }));
     return error ? friendly(error.message) : null;
   } catch (e) { return msgOf(e); }
 }
-/** Email code login, step 2: check the code and sign in. */
-export async function verifyLoginCode(email: string, code: string): Promise<string | null> {
+/** Forgot password step 2: the code from the reset email. Signs in, so the new password can be saved next. */
+export async function verifyResetCode(email: string, code: string): Promise<string | null> {
   try {
-    const { data, error } = await withTimeout(supabase().auth.verifyOtp({ email: norm(email), token: code.replace(/\D/g, ""), type: "email" }));
+    const { data, error } = await withTimeout(supabase().auth.verifyOtp({ email: norm(email), token: code.replace(/\D/g, ""), type: "recovery" }));
     if (error) return friendly(error.message);
     await withTimeout(load(data.user));
     return null;

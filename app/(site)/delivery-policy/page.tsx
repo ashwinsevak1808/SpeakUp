@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { SITE } from "@/lib/data";
 import { LegalPage } from "@/components/LegalPage";
 
-export const metadata: Metadata = { title: "Delivery Policy", description: "How SpeakUp delivers its online course, live classes and private sessions after payment." };
+export const metadata: Metadata = { title: "Delivery Policy", description: "How SpeakEasy delivers its online course, live classes and private sessions after payment." };
 
 export default function DeliveryPolicy() {
   return (
     <LegalPage eyebrow="Legal" title="Delivery Policy" updated="28 November 2026"
-      intro="SpeakUp is a fully online service. Nothing is shipped to your address. This page explains how and when you receive what you buy.">
+      intro="SpeakEasy is a fully online service. Nothing is shipped to your address. This page explains how and when you receive what you buy.">
       <h2>1. No physical delivery</h2>
-      <p>All SpeakUp products are digital services delivered online through your SpeakUp account. There are no shipping charges and nothing is sent by post or courier.</p>
+      <p>All SpeakEasy products are digital services delivered online through your SpeakEasy account. There are no shipping charges and nothing is sent by post or courier.</p>
 
       <h2>2. When you get access</h2>
       <ul>

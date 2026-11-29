@@ -1,7 +1,7 @@
 /**
  * Email alerts to the team (new lead, enrolment request, payment, booking) through Resend (resend.com, free tier).
  * Set RESEND_API_KEY and ALERT_EMAIL (comma-separated) in .env.local. Optional ALERT_FROM, e.g.
- * "SpeakUp <alerts@speakup.in>" once your domain is verified in Resend.
+ * "SpeakEasy English <alerts@speakeasyenglish.co.in>" once your domain is verified in Resend.
  * Without the key nothing is sent and nothing breaks: everything is still in the admin panel.
  */
 export async function alertTeam(subject: string, lines: (string | null | undefined | false)[], link?: string) {
@@ -13,7 +13,7 @@ export async function alertTeam(subject: string, lines: (string | null | undefin
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: process.env.ALERT_FROM ?? "SpeakUp <onboarding@resend.dev>", to: to.split(",").map((s) => s.trim()), subject: `[SpeakUp] ${subject}`, text: body }),
+      body: JSON.stringify({ from: process.env.ALERT_FROM ?? "SpeakEasy <onboarding@resend.dev>", to: to.split(",").map((s) => s.trim()), subject: `[SpeakEasy] ${subject}`, text: body }),
       signal: AbortSignal.timeout(8000),
     });
     if (!r.ok) console.error("Alert email failed:", r.status, await r.text().catch(() => ""));

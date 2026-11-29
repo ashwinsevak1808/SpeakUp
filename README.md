@@ -1,4 +1,4 @@
-# SpeakUp
+# SpeakEasy
 
 Learn English online: a 12-week guided course (60 daily lessons, 44 grammar topics, weekly checkpoints,
 speaking checks), live online classes with trainers, certificates, and an admin panel for the team.

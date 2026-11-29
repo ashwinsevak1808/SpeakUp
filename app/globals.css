@@ -45,7 +45,7 @@
    ringed by a hairline, one rationed indigo accent, Inter, tabular figures.
    brand-* become Neemo's neutral ink ramp; accent-* becomes the indigo ramp. */
 .app-theme {
-  /* ONE accent: the SpeakUp brand green. EDIT these to re-colour the student and trainer areas. */
+  /* ONE accent: the SpeakEasy brand green. EDIT these to re-colour the student and trainer areas. */
   --canvas: #fafafa;
   --surface: #ffffff;
   --surface-subtle: #fafbfa;

@@ -1,4 +1,4 @@
-/* Speak Up: one-page-at-a-time book sheet. Builds cover/contents and chapter pages. */
+/* SpeakEasy: one-page-at-a-time book sheet. Builds cover/contents and chapter pages. */
 (function () {
   const READY = 20; // chapters 1..READY are written
   const parts = [
@@ -50,11 +50,11 @@
       });
     });
     const book = el("div", "book",
-      `<header class="cover"><div class="eyebrow">An English communication guide for India</div><h1>Speak Up</h1><div class="rule"></div>
+      `<header class="cover"><div class="eyebrow">An English communication guide for India</div><h1>SpeakEasy</h1><div class="rule"></div>
         <p class="tag2">Your Complete Guide to English Communication</p>
         <div class="meta">5 PARTS &nbsp;·&nbsp; 20 CHAPTERS</div><a class="go" href="${link(1)}">Start reading →</a></header>
        <section class="page"><h2 class="ctitle">Contents</h2><div class="orn">❦</div>${toc}</section>
-       <div class="folio">Speak Up · An English communication guide for India</div>`);
+       <div class="folio">SpeakEasy · An English communication guide for India</div>`);
     document.body.append(book);
     return;
   }
@@ -65,7 +65,7 @@
   const mins = Math.max(5, Math.round((src.textContent.match(/\S+/g) || []).length / 190));
 
   const art = el("article", "page");
-  art.innerHTML = `<div class="runhead"><a href="${home}">Speak Up</a><span>${me.part}</span></div>
+  art.innerHTML = `<div class="runhead"><a href="${home}">SpeakEasy</a><span>${me.part}</span></div>
     <div class="opener"><div class="eyebrow">Chapter</div><div class="big">${cur}</div><h1>${me.t}</h1>
     <p class="sub">${me.d}</p><div class="meta">${mins} MIN READ</div><div class="orn">❦</div></div>`;
   const body = el("div", "prose"); body.append(...src.childNodes);
