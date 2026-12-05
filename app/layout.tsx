@@ -37,7 +37,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     "@type": "EducationalOrganization",
     name: SITE.name,
     url: SITE.url,
-    telephone: SITE.phone,
     email: SITE.email,
     areaServed: "IN",
     description: "Online spoken English classes: daily lessons and live online classes.",

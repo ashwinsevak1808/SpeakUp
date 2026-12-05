@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SITE, WA_LINK } from "@/lib/data";
+import { MAIL_LINK, SITE } from "@/lib/data";
 import { Logo } from "./Navbar";
 import { Container } from "./Section";
 import { Year } from "./Year";
@@ -29,11 +29,10 @@ export function Footer() {
           <div>
             <h3 className="mb-4 font-display text-sm font-semibold uppercase tracking-wider text-white">Talk to us</h3>
             <ul className="space-y-3">
-              <li><a href={`tel:${SITE.phoneRaw}`} className="hover:text-white">{SITE.phone}</a></li>
               <li><a href={`mailto:${SITE.email}`} className="hover:text-white">{SITE.email}</a></li>
               <li className="text-sm">{SITE.hours}</li>
             </ul>
-            <a href={WA_LINK()} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex rounded-md bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-500">Chat on WhatsApp</a>
+            <a href={MAIL_LINK()} className="mt-5 inline-flex rounded-md bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-500">Email us</a>
           </div>
         </div>
         <div className="mt-16 flex flex-col items-center justify-between gap-3 border-t border-white/10 py-7 text-sm sm:flex-row">

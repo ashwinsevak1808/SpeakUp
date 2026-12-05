@@ -1,7 +1,7 @@
 /**
  * Email alerts to the team (new lead, enrolment request, payment, booking) through Resend (resend.com, free tier).
  * Set RESEND_API_KEY and ALERT_EMAIL (comma-separated) in .env.local. Optional ALERT_FROM, e.g.
- * "SpeakEasy English <alerts@speakeasyenglish.co.in>" once your domain is verified in Resend.
+ * "SpeakEasy English <alerts@speakeasyenglish.online>" once your domain is verified in Resend.
  * Without the key nothing is sent and nothing breaks: everything is still in the admin panel.
  */
 export async function alertTeam(subject: string, lines: (string | null | undefined | false)[], link?: string) {

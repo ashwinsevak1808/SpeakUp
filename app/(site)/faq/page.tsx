@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { FAQS, SITE, WA_LINK } from "@/lib/data";
+import { FAQS, MAIL_LINK, SITE } from "@/lib/data";
 import { ButtonLink, PageHero, Section } from "@/components/Section";
 import { FaqList } from "@/components/FaqList";
 import { Reveal } from "@/components/Reveal";
@@ -23,11 +23,10 @@ export default function Faq() {
           <div className="flex flex-col items-start justify-between gap-5 rounded-lg bg-brand-50 p-7 sm:flex-row sm:items-center">
             <div>
               <h3 className="font-display text-xl font-semibold text-brand-900">Still have a question?</h3>
-              <p className="text-muted">We reply on WhatsApp within a few hours.</p>
+              <p className="text-muted">Email {SITE.email}. We usually reply within a few hours.</p>
             </div>
             <div className="flex gap-3">
-              <ButtonLink href={WA_LINK()} external>WhatsApp</ButtonLink>
-              <ButtonLink href={`tel:${SITE.phoneRaw}`} external variant="outline">Call us</ButtonLink>
+              <ButtonLink href={MAIL_LINK()} external>Email us</ButtonLink>
             </div>
           </div>
         </Reveal>

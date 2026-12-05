@@ -1,4 +1,4 @@
-import { WA_LINK } from "@/lib/data";
+import { MAIL_LINK } from "@/lib/data";
 import { FREE_UNTIL_LABEL } from "@/lib/access";
 import { Reveal } from "./Reveal";
 import { ButtonLink, Container } from "./Section";
@@ -14,7 +14,7 @@ export function CTA({ title = "Start speaking better English today", text = `Reg
           </div>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <ButtonLink href="/signup" variant="light" size="lg">Register for free</ButtonLink>
-            <ButtonLink href={WA_LINK()} external variant="ghost" size="lg">Ask on WhatsApp</ButtonLink>
+            <ButtonLink href={MAIL_LINK()} external variant="ghost" size="lg">Email us</ButtonLink>
           </div>
         </Reveal>
       </Container>

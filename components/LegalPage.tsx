@@ -16,7 +16,6 @@ export function LegalPage({ eyebrow, title, intro, updated, children }: { eyebro
           <p>{SITE.legalName}{SITE.address ? `, ${SITE.address}` : ""}</p>
           <ul>
             <li>Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-            <li>Phone / WhatsApp: <a href={`tel:${SITE.phoneRaw}`}>{SITE.phone}</a></li>
           </ul>
           <p className="text-sm text-muted">See also: <Link href="/privacy">Privacy Policy</Link> · <Link href="/terms">Terms &amp; Conditions</Link> · <Link href="/refund-policy">Refund &amp; Cancellation</Link> · <Link href="/delivery-policy">Delivery Policy</Link></p>
         </article>

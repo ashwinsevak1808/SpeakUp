@@ -9,10 +9,8 @@ import { PLAN } from "./learn-data";
 export const SITE = {
   name: "SpeakEasy",
   tagline: "Learn English the practical way: daily lessons you can do anywhere, and live online classes with skilled trainers.",
-  phone: "+91 98765 43210", // EDIT
-  phoneRaw: "+919876543210", // EDIT
-  whatsapp: "919876543210", // EDIT: country code + number, no "+"
-  email: "support@speakeasyenglish.co.in", // forwarded to the team Gmail by Cloudflare Email Routing
+  // We are reachable by email only (no phone or WhatsApp). Cloudflare Email Routing forwards it to the team Gmail.
+  email: "support@speakeasyenglish.online",
   instagram: "", // EDIT: full link, or leave empty to hide
   youtube: "",   // EDIT
   linkedin: "",  // EDIT
@@ -24,8 +22,9 @@ export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://speak-up-one-omega.vercel.app", // set NEXT_PUBLIC_SITE_URL when you add your own domain
 };
 
-export const WA_LINK = (msg = "Hi! I want to know more about SpeakEasy English classes.") =>
-  `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(msg)}`;
+/** "Email us" link to support@, with an optional subject and first line. */
+export const MAIL_LINK = (subject = "Question about SpeakEasy English", body = "") =>
+  `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ""}`;
 
 export const NAV_MAIN = [
   { href: "/how-it-works", label: "How It Works" },

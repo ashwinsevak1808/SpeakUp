@@ -182,7 +182,7 @@ export function LeadForm({
               </button>
               {state === "fail" && (
                 <p role="alert" className="mt-3 text-center text-sm font-semibold text-red-600">
-                  Something went wrong. Please try again or message us on WhatsApp.
+                  Something went wrong. Please try again, or email support@speakeasyenglish.online.
                 </p>
               )}
               <p className={cn("mt-3 text-center text-xs", dark ? "text-brand-300" : "text-slate-400")}>We never spam. Your details stay private.</p>

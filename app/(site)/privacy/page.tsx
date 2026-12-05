@@ -24,7 +24,7 @@ export default function Privacy() {
         <li><strong>Account details:</strong> your name and email address, and a password if you choose to set one (stored only in hashed form; we can never read it). Optionally, your phone number.</li>
         <li><strong>Sign-in codes:</strong> when you log in with an email code, we email you a one-time code. It works only once and expires after a short time.</li>
         <li><strong>Learning preferences:</strong> your level, goal, chosen voice and reading speed, and a profile photo or avatar if you add one.</li>
-        <li><strong>Messages and forms:</strong> what you send us through the contact form, demo request, level test, free e-book form, email or WhatsApp. This is usually your name, phone number, email and your message or answers.</li>
+        <li><strong>Messages and forms:</strong> what you send us through the contact form, demo request, level test, free e-book form or email. This is usually your name, phone number, email and your message or answers.</li>
         <li><strong>Enrolment requests:</strong> the plan you ask for and any note you add.</li>
       </ul>
       <h3>Information created while you learn</h3>

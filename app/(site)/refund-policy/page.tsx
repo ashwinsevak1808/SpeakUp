@@ -41,7 +41,7 @@ export default function RefundPolicy() {
       </ul>
 
       <h2>5. How to ask for a refund</h2>
-      <p>Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or message us on WhatsApp at {SITE.phone} with your registered email and the Razorpay payment ID (it is in your payment confirmation). We reply within 2 working days.</p>
+      <p>Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with your registered email and the Razorpay payment ID (it is in your payment confirmation). We reply within 2 working days.</p>
 
       <h2>6. When you get the money</h2>
       <p>Approved refunds are sent back to the <strong>original payment method</strong> (UPI, card, bank or wallet) through Razorpay within <strong>5 to 7 working days</strong>. Your bank may take a few more days to show it. We do not refund in cash or to a different account.</p>

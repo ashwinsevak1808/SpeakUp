@@ -20,7 +20,7 @@ export default function DeliveryPolicy() {
       </ul>
 
       <h2>3. If something does not arrive</h2>
-      <p>If your payment went through but access is not unlocked within <strong>24 hours</strong>, write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or WhatsApp {SITE.phone} with your registered email and Razorpay payment ID. We will unlock it or refund you in full.</p>
+      <p>If your payment went through but access is not unlocked within <strong>24 hours</strong>, write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with your registered email and Razorpay payment ID. We will unlock it or refund you in full.</p>
 
       <h2>4. What you need</h2>
       <p>A phone or computer with a modern browser and an internet connection. For live classes and speaking practice, a microphone (and ideally headphones) helps.</p>

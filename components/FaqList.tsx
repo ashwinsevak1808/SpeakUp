@@ -52,7 +52,7 @@ export function FaqList({ limit, searchable = true }: { limit?: number; searchab
             </div>
           );
         })}
-        {list.length === 0 && <p className="py-10 text-center text-muted">No match found. Ask us on WhatsApp and we will reply within a few hours.</p>}
+        {list.length === 0 && <p className="py-10 text-center text-muted">No match found. Email support@speakeasyenglish.online and we will reply within a few hours.</p>}
       </div>
     </div>
   );

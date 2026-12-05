@@ -22,7 +22,7 @@ export async function POST(req: Request) {
   const data = Object.fromEntries(Object.entries(body).filter(([k]) => !["kind", "name", "email", "phone"].includes(k)).slice(0, 40)
     .map(([k, v]) => [k.slice(0, 60), typeof v === "string" ? v.trim().slice(0, 2000) : v]));
   const { error } = await publicSupabase().from("leads").insert({ kind: kind.slice(0, 60), name: str("name") || null, email: email.toLowerCase() || null, phone: phone || null, data });
-  if (error) { console.error("Lead not saved:", error.message); return NextResponse.json({ ok: false, error: "Could not send. Please try WhatsApp." }, { status: 500 }); }
+  if (error) { console.error("Lead not saved:", error.message); return NextResponse.json({ ok: false, error: "Could not send. Please try again, or email support@speakeasyenglish.online." }, { status: 500 }); }
   await alertTeam(`New lead: ${str("name") || email || phone} (${kind})`, [str("name") && `Name: ${str("name")}`, email && `Email: ${email}`, phone && `Phone: ${phone}`, ...Object.entries(data).map(([k, v]) => `${k}: ${typeof v === "string" ? v : JSON.stringify(v)}`)], "/admin/leads");
   return NextResponse.json({ ok: true });
 }

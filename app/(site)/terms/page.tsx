@@ -55,7 +55,7 @@ export default function Terms() {
         <li>your learning settings and progress: lessons and tests completed, mistakes for your review list, points, streak days and the last time you used the app;</li>
         <li>the classes and sessions you book, your enrolment requests, and notes our trainers write to help you;</li>
         <li>payment records from Razorpay (amount, item, date, status and payment ID; never your card, UPI or bank details);</li>
-        <li>anything you send us through our forms, email or WhatsApp.</li>
+        <li>anything you send us through our forms or by email.</li>
       </ul>
       <p>We use this data only to provide and improve the course, process payments, issue certificates, keep the service secure and contact you about your account. We never sell it or use it for advertising. We do not record your voice. Our <Link href="/privacy">Privacy Policy</Link> explains in full who we share it with, how long we keep it, and how to see, correct or delete it.</p>
 

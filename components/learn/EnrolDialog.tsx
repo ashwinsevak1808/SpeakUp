@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Check, ShieldCheck, X } from "@/components/learn/icons";
 import { refreshMe, useAuth } from "@/lib/auth";
 import { PLAN } from "@/lib/learn-data";
-import { WA_LINK } from "@/lib/data";
+import { MAIL_LINK } from "@/lib/data";
 import { WEEK_PRICE } from "@/lib/access";
 import { fmtDate } from "@/lib/live";
 import { pay, usePaymentsEnabled } from "@/lib/pay";
@@ -50,7 +50,7 @@ export function EnrolDialog({ onClose, week }: { userId?: string; onClose: () =>
         ) : online === false ? (
           <div className="mt-5 space-y-4">
             <p className="rounded-lg bg-brand-50 p-4 text-sm text-brand-800">Online payment is not available right now. Message us and we will help you join.</p>
-            <a href={WA_LINK(`Hi! I want to join the ${PLAN.name} on SpeakEasy (${user?.email ?? ""}).`)} target="_blank" rel="noopener" className="btn-base btn-primary btn-lg w-full">Message us on WhatsApp</a>
+            <a href={MAIL_LINK(`I want to join the ${PLAN.name}`, `Hi! I want to join the ${PLAN.name} on SpeakEasy. My account email: ${user?.email ?? ""}`)} className="btn-base btn-primary btn-lg w-full">Email us to join</a>
           </div>
         ) : (
           <div className="mt-5 space-y-3">

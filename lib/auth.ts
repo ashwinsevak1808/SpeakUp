@@ -178,7 +178,7 @@ const friendly = (m: string) =>
   : /already registered|already exists/i.test(m) ? "An account with this email already exists. Please log in."
   : /rate limit|too many/i.test(m) ? "Too many attempts. Please wait a few minutes and try again."
   : /password/i.test(m) && /(short|least|weak)/i.test(m) ? "Please use a stronger password (at least 8 characters)."
-  : /sending .*(email|magic link)|smtp|email.*(not authorized|address not authorized)/i.test(m) ? "We could not send the email right now. Please try again in a few minutes, or message us on WhatsApp."
+  : /sending .*(email|magic link)|smtp|email.*(not authorized|address not authorized)/i.test(m) ? "We could not send the email right now. Please try again in a few minutes, or email support@speakeasyenglish.online."
   : /token.*(expired|invalid)|otp.*(expired|invalid)|invalid.*(otp|token)/i.test(m) ? "That code is wrong or has expired. Check it, or send a new code."
   : /signups not allowed|signup.*disabled/i.test(m) ? "No account with this email yet. Please create an account first."
   : /fetch|network|timed out|taking too long/i.test(m) ? "The connection is slow. Check your internet and try again."

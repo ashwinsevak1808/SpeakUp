@@ -39,7 +39,7 @@ export default function Ebook() {
               <h2 className="font-display text-2xl font-bold text-brand-900">Send me the sample chapter</h2>
               <p className="mb-6 mt-1 text-muted">Free and instant. No strings attached.</p>
               {/* EDIT: put your PDF at /public/sample-chapter.pdf */}
-              <LeadForm kind="ebook" fields={EBOOK_FIELDS} submitLabel="Download Free Chapter" downloadHref="/sample-chapter.pdf" successText="Your sample chapter is downloading now. Message us on WhatsApp if you have any questions." />
+              <LeadForm kind="ebook" fields={EBOOK_FIELDS} submitLabel="Download Free Chapter" downloadHref="/sample-chapter.pdf" successText="Your sample chapter is downloading now. Questions? Email support@speakeasyenglish.online." />
             </div>
           </Reveal>
         </div>

@@ -26,13 +26,13 @@ These rules are enforced inside the database (row-level security), not only in t
 
 1. **Emails with Brevo (required).** Sign-up and "forgot password" send a 6-digit code by email. Supabase's
    built-in email only reaches your own team and is heavily rate-limited, so the codes go out through Brevo.
-   1. **Brevo > Senders, Domains & Dedicated IPs > Domains:** add `speakeasyenglish.co.in` and paste the DNS
+   1. **Brevo > Senders, Domains & Dedicated IPs > Domains:** add `speakeasyenglish.online` and paste the DNS
       records it shows into Cloudflare (DNS). Keep ONE SPF record that covers both senders, e.g.
       `v=spf1 include:_spf.mx.cloudflare.net include:spf.brevo.com ~all`.
    2. **Brevo > SMTP & API > SMTP:** note the server (`smtp-relay.brevo.com`, port `587`), your SMTP login
       and create an SMTP key. Keep the key private: it goes only into Supabase, never into the code.
    3. **Supabase > Authentication > Emails > SMTP Settings:** turn on custom SMTP. Sender email
-      `support@speakeasyenglish.co.in`, sender name `SpeakEasy English`, host, port, username = SMTP login,
+      `support@speakeasyenglish.online`, sender name `SpeakEasy English`, host, port, username = SMTP login,
       password = SMTP key.
    4. **Supabase > Authentication > Rate Limits:** raise "emails sent per hour" (e.g. 100).
    5. **Supabase > Authentication > Sign In / Providers > Email:** "Confirm email" ON. Email OTP length 6.

@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { SITE, WA_LINK } from "@/lib/data";
+import { MAIL_LINK, SITE } from "@/lib/data";
 import { ButtonLink, PageHero, Section } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icon";
 import { DemoForm } from "@/components/DemoForm";
 
-export const metadata: Metadata = { title: "Contact", description: "Questions about SpeakEasy? Call, email or message us on WhatsApp. We are 100% online." };
+export const metadata: Metadata = { title: "Contact", description: "Questions about SpeakEasy English? Email support@speakeasyenglish.online. We are 100% online." };
 
 export default function Contact() {
   const info = [
-    { icon: "phone", t: "Call us", v: SITE.phone, href: `tel:${SITE.phoneRaw}` },
     { icon: "mail", t: "Email", v: SITE.email, href: `mailto:${SITE.email}` },
     { icon: "clock", t: "How we teach", v: "100% online. Lessons in your account, live classes on Google Meet.", href: undefined },
     ...(SITE.address ? [{ icon: "pin", t: SITE.legalName, v: SITE.address, href: undefined }] : []),
@@ -36,7 +35,7 @@ export default function Contact() {
               })}
             </ul>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href={WA_LINK()} external>Chat on WhatsApp</ButtonLink>
+              <ButtonLink href={MAIL_LINK()} external>Email us</ButtonLink>
               <ButtonLink href="/signup" variant="outline">Register for free</ButtonLink>
             </div>
           </Reveal>
@@ -44,7 +43,7 @@ export default function Contact() {
           <Reveal delay={0.1}>
             <div className="rounded-lg border border-line bg-white p-7 shadow-sm sm:p-9">
               <h2 className="font-display text-2xl font-bold text-brand-900">Send us a message</h2>
-              <p className="mb-6 mt-1 text-muted">Leave your details and we will call or message you back.</p>
+              <p className="mb-6 mt-1 text-muted">Leave your details and we will reply by email.</p>
               <Suspense fallback={<div className="h-96 animate-pulse rounded-md bg-brand-50" />}><DemoForm /></Suspense>
             </div>
           </Reveal>
