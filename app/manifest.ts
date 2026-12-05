@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "SpeakEasy English",
     short_name: "SpeakEasy",
-    description: "Daily 15-minute English lessons and live classes.",
+    description: "Easy English learning: daily lessons and live classes.",
     id: "/learn",
     start_url: "/learn",
     scope: "/",

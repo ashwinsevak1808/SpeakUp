@@ -41,24 +41,12 @@ export const NAV_MORE = [
 ];
 
 /* ---------------- WHAT YOU GET (true facts about the product) ---------------- */
-export const COURSE_FACTS = [
-  { value: "12", label: "weeks in the guided path" },
-  { value: "60", label: "short daily lessons" },
-  { value: "44", label: "grammar topics covered" },
-  { value: "100%", label: "online, learn anywhere" },
-];
 
-export const WHY = [
-  { icon: "discussion", title: "Speaking first", text: "Every lesson ends with you speaking, and the app checks what you said." },
-  { icon: "pen", title: "All the grammar", text: "44 grammar topics, each with a simple rule, examples and the common mistakes to avoid." },
-  { icon: "target", title: "Real-life English", text: "Introductions, phone calls, shopping, emails, meetings and job interviews." },
-  { icon: "chart", title: "See your progress", text: "Streaks, weekly checkpoints, a review list of your mistakes and a certificate." },
-];
 
 /* ---------------- HOW IT WORKS ---------------- */
 export const STEPS = [
   { icon: "pen", title: "Register for free", text: "Create your account in a minute. Tell us your level and your goal, and the course shapes itself around you." },
-  { icon: "book", title: "One lesson a day", text: "Each lesson takes about 15 minutes: a warm-up phrase, a clear rule, practice with instant feedback and a speaking task." },
+  { icon: "book", title: "One lesson a day", text: "A warm-up phrase, a clear rule, practice with instant feedback and a speaking task." },
   { icon: "users", title: "Live online classes", text: "With the full plan, join live classes on Google Meet with our trainers to speak, ask questions and get corrected." },
   { icon: "chart", title: "Finish and get certified", text: "Complete the 12 weeks and their checkpoints to earn your Certificate of Completion (full plan)." },
 ];
@@ -93,7 +81,7 @@ export const FAQS = [
   { cat: "Getting Started", q: "How do I know my level?", a: "Take the free 3-minute Level Test on this website. You can also choose Beginner or Intermediate in your account and change it any time." },
   { cat: "Classes", q: "Are classes online or in person?", a: "Everything is online. Lessons are in your account on any phone or computer, and live classes happen on Google Meet. We do not run offline classes at the moment." },
   { cat: "Classes", q: "What happens in a live class?", a: "You speak. Trainers run practice activities, answer questions and correct your mistakes kindly. Live classes are part of the full plan." },
-  { cat: "Classes", q: "How long does a daily lesson take?", a: "About 15 minutes: a warm-up phrase, a short explanation with examples, practice exercises and a speaking task." },
+  { cat: "Classes", q: "What is in a daily lesson?", a: "A warm-up phrase, a short explanation with examples, practice exercises and a speaking task. Go at your own pace." },
   { cat: "Classes", q: "Does it check my speaking?", a: "Yes. Speaking exercises use your browser's speech recognition to check what you said. Your voice is not recorded or stored." },
   { cat: "Fees", q: "What does the full plan include?", a: `Live online classes, every chapter unlocked for ${PLAN.months} months, and your Certificate of Completion when you finish. One payment of ₹${PLAN.price.toLocaleString("en-IN")}.` },
   { cat: "Fees", q: "What happens after the free period?", a: `From ${FREE_UNTIL_LABEL}, the first ${ALWAYS_FREE_WEEKS} weeks stay free. You can unlock any other week for ₹${WEEK_PRICE.toLocaleString("en-IN")}, or get everything with the full plan.` },

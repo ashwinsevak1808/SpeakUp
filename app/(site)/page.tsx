@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { COURSE_FACTS, FAQS, STEPS, WHY } from "@/lib/data";
+import { STEPS } from "@/lib/data";
 import { FREE_UNTIL_LABEL } from "@/lib/access";
 import { MONTHS, WEEKS } from "@/lib/path-data";
 import { Arrow, ButtonLink, Container, Section, SectionHeading } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icon";
 import { PlanCards } from "@/components/PlanCards";
-import { FaqList } from "@/components/FaqList";
 import { CTA } from "@/components/CTA";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -21,19 +20,14 @@ export default function Home() {
           <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
             <Reveal>
               <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-sm font-semibold text-brand-700"><span className="h-2 w-2 rounded-full bg-brand-600" />Free until {FREE_UNTIL_LABEL}</p>
-              <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-brand-900 sm:text-6xl">Easy English learning, 15 minutes a day.</h1>
+              <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-brand-900 sm:text-6xl">Easy English learning.</h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-                SpeakEasy English makes learning English easy: short daily lessons, all the grammar you need explained simply, and live online classes with our skilled trainers. Practise speaking every day, wherever you are.
+                Short daily lessons, simple grammar and live classes with trainers. Learn at your own pace, on your phone or computer.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <ButtonLink href="/signup" size="lg">Register for free</ButtonLink>
                 <ButtonLink href="/pricing" variant="outline" size="lg">See pricing</ButtonLink>
               </div>
-              <ul className="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-[15px] text-ink">
-                {["100% online", "15 minutes a day", "Speaking checked instantly"].map((t) => (
-                  <li key={t} className="flex items-center gap-2"><Icon name="check" className="h-4 w-4 text-brand-600" strokeWidth={2.5} />{t}</li>
-                ))}
-              </ul>
               <Link href="/level-test" className="mt-8 inline-block text-[15px] font-semibold text-brand-700 underline underline-offset-4 hover:text-brand-800">
                 Not sure of your level? Take the free 3-minute test <Arrow />
               </Link>
@@ -58,34 +52,6 @@ export default function Home() {
           </div>
         </Container>
       </section>
-
-      {/* ================= FACTS (true numbers about the course) ================= */}
-      <section className="border-y border-line bg-brand-50 py-10">
-        <Container>
-          <div className="grid grid-cols-2 gap-y-8 lg:grid-cols-4">
-            {COURSE_FACTS.map((s) => (
-              <div key={s.label} className="px-4 text-center lg:border-line lg:[&:not(:last-child)]:border-r">
-                <div className="font-display text-4xl font-bold text-brand-800">{s.value}</div>
-                <div className="mt-1 text-sm text-muted">{s.label}</div>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* ================= WHY ================= */}
-      <Section>
-        <SectionHeading eyebrow="Why SpeakEasy" title="Less lecture. More speaking." text="English improves when you use it. Every part of SpeakEasy gets you speaking, and shows you exactly what to fix." />
-        <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-          {WHY.map((w, i) => (
-            <Reveal key={w.title} delay={i * 0.06}>
-              <div className="mb-3 grid h-11 w-11 place-items-center rounded-md bg-brand-100 text-brand-700"><Icon name={w.icon} /></div>
-              <h3 className="font-display text-lg font-semibold text-brand-900">{w.title}</h3>
-              <p className="mt-1 text-muted">{w.text}</p>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
 
       {/* ================= HOW IT WORKS ================= */}
       <Section tone="soft">
@@ -123,15 +89,8 @@ export default function Home() {
 
       {/* ================= PRICING ================= */}
       <Section tone="soft" id="pricing">
-        <SectionHeading eyebrow="Pricing" title="Start free. Pay only for live classes." text={`Until ${FREE_UNTIL_LABEL}, every lesson and test is free. The full plan adds live classes with our trainers and your certificate.`} align="center" />
+        <SectionHeading eyebrow="Pricing" title="Start free. Pay only for live classes." text="The full plan adds live classes with our trainers and your certificate." align="center" />
         <PlanCards />
-      </Section>
-
-      {/* ================= FAQ ================= */}
-      <Section>
-        <SectionHeading eyebrow="FAQ" title="Common questions" align="center" />
-        <FaqList limit={5} searchable={false} />
-        <div className="mt-10 text-center"><ButtonLink href="/faq" variant="outline">All {FAQS.length} questions <Arrow /></ButtonLink></div>
       </Section>
 
       <CTA />

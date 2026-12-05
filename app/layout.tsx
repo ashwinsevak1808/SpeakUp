@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     default: "Easy English Learning Online | SpeakEasy English",
     template: `%s | ${SITE.name}`,
   },
-  description: "Easy English learning for India: one 15-minute lesson a day, every grammar topic explained simply, and live spoken English classes with trainers. Start free.",
+  description: "Easy English learning for India: short daily lessons, every grammar topic explained simply, and live spoken English classes with trainers. Start free.",
   applicationName: "SpeakEasy English",
   keywords: ["easy English", "easy English learning", "learn English easily", "learn English online", "spoken English course online", "English speaking course in India", "English for beginners", "SpeakEasy English", "spoken English classes", "English speaking course", "communication skills", "public speaking", "interview preparation", "learn English online", "English grammar course"],
   openGraph: {
@@ -43,13 +43,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "EducationalOrganization", "@id": org, name: SITE.legalName, alternateName: SITE.name, url: SITE.url, logo: `${SITE.url}/icons/icon-512.png`, email: SITE.email, areaServed: "IN",
-        description: "Easy English learning online: daily 15-minute lessons and live spoken English classes." },
+        description: "Easy English learning online: short daily lessons and live spoken English classes." },
       { "@type": "WebSite", "@id": `${SITE.url}/#website`, url: SITE.url, name: SITE.legalName, alternateName: ["SpeakEasy", "Easy English Learning"], inLanguage: "en-IN", publisher: { "@id": org } },
       { "@type": "Course", "@id": `${SITE.url}/courses#course`, name: `${PLAN.name}: Spoken English Course`, url: `${SITE.url}/courses`, inLanguage: "en",
-        description: "A 12-week online spoken English course that makes learning English easy: 15-minute daily lessons, every grammar topic, speaking practice and live classes.",
+        description: "A 12-week online spoken English course that makes learning English easy: short daily lessons, every grammar topic, speaking practice and live classes.",
         provider: { "@id": org }, educationalLevel: "Beginner to Intermediate", isAccessibleForFree: true,
         offers: { "@type": "Offer", category: "Paid", price: PLAN.price, priceCurrency: "INR", url: `${SITE.url}/pricing` },
-        hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", courseWorkload: "PT15M" } },
+        hasCourseInstance: { "@type": "CourseInstance", courseMode: "online" } },
     ],
   };
   return (

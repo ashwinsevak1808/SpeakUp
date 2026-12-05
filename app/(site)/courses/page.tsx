@@ -11,7 +11,7 @@ export default function Course() {
   const lessons = WEEKS.reduce((n, w) => n + w.lessons.length, 0);
   return (
     <>
-      <PageHero eyebrow="The course" title="One clear path to confident English." text={`${WEEKS.length} weeks · ${lessons} daily lessons · ${GRAMMAR_TOPIC_COUNT} grammar topics · a checkpoint every week. Each lesson takes about 15 minutes and ends with you speaking.`}>
+      <PageHero eyebrow="The course" title="One clear path to confident English." text={`${WEEKS.length} weeks · ${lessons} daily lessons · ${GRAMMAR_TOPIC_COUNT} grammar topics · a checkpoint every week. Every lesson ends with you speaking.`}>
         <div className="flex flex-col gap-3 sm:flex-row"><ButtonLink href="/signup" size="lg">Register for free</ButtonLink><ButtonLink href="/level-test" variant="outline" size="lg">Find my level</ButtonLink></div>
       </PageHero>
 

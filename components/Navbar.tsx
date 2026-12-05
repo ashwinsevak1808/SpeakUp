@@ -4,7 +4,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { NAV_MAIN, NAV_MORE, SITE } from "@/lib/data";
-import { FREE_UNTIL_LABEL } from "@/lib/access";
 import { useAuth } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 import { BrandMark, Wordmark } from "@/components/brand/BrandMark";
@@ -51,13 +50,6 @@ export function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-white shadow-[0_1px_0_var(--color-line)]">
-      {/* Announcement banner */}
-      <Link href={authed ? "/learn" : "/signup"} className="block h-9 bg-brand-800 text-[13px] text-white transition-colors hover:bg-brand-900">
-        <span className="mx-auto flex h-full max-w-6xl items-center justify-center gap-2 px-4 text-center">
-          <span className="rounded-full bg-white/15 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider">Free</span>
-          <span className="truncate"><span className="hidden sm:inline">Every lesson and test is free until {FREE_UNTIL_LABEL}. </span><span className="sm:hidden">Free till 28 Feb 2027. </span><b className="underline underline-offset-2">{authed ? "My dashboard" : "Register"}<span className="hidden sm:inline">{authed ? "" : " for free"}</span> →</b></span>
-        </span>
-      </Link>
 
       <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between px-5 sm:px-8">
         <Logo />
@@ -101,7 +93,7 @@ export function Navbar() {
       </div>
 
       {open && (
-        <div className="fixed inset-x-0 bottom-0 top-[104px] z-40 overflow-y-auto bg-white px-5 pb-10 pt-4 lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 top-[68px] z-40 overflow-y-auto bg-white px-5 pb-10 pt-4 lg:hidden">
           <ul className="divide-y divide-line">
             {[...NAV_MAIN, ...NAV_MORE].map((l) => (
               <li key={l.href}>

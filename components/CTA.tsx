@@ -1,9 +1,8 @@
 import { MAIL_LINK } from "@/lib/data";
-import { FREE_UNTIL_LABEL } from "@/lib/access";
 import { Reveal } from "./Reveal";
 import { ButtonLink, Container } from "./Section";
 
-export function CTA({ title = "Start speaking better English today", text = `Register for free. Every lesson, test and grammar topic is free until ${FREE_UNTIL_LABEL}.` }: { title?: string; text?: string }) {
+export function CTA({ title = "Start speaking better English today", text = "Create your free account and start your first lesson today." }: { title?: string; text?: string }) {
   return (
     <section className="bg-brand-800 py-16 text-white sm:py-20">
       <Container>
