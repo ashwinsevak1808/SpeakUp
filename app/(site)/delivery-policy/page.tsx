@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SITE } from "@/lib/data";
 import { LegalPage } from "@/components/LegalPage";
 
-export const metadata: Metadata = { title: "Delivery Policy", description: "How SpeakEasy delivers its online course, live classes and private sessions after payment." };
+export const metadata: Metadata = { alternates: { canonical: "/delivery-policy" }, title: "Delivery Policy", description: "How SpeakEasy delivers its online course, live classes and private sessions after payment." };
 
 export default function DeliveryPolicy() {
   return (

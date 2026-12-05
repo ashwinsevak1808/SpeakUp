@@ -6,7 +6,7 @@ import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icon";
 import { DemoForm } from "@/components/DemoForm";
 
-export const metadata: Metadata = { title: "Contact", description: "Questions about SpeakEasy English? Email support@speakeasyenglish.online. We are 100% online." };
+export const metadata: Metadata = { alternates: { canonical: "/contact" }, title: "Contact", description: "Questions about SpeakEasy English? Email support@speakeasyenglish.online. We are 100% online." };
 
 export default function Contact() {
   const info = [

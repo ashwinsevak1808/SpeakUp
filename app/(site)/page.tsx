@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { COURSE_FACTS, FAQS, STEPS, WHY } from "@/lib/data";
 import { FREE_UNTIL_LABEL } from "@/lib/access";
@@ -9,6 +10,8 @@ import { PlanCards } from "@/components/PlanCards";
 import { FaqList } from "@/components/FaqList";
 import { CTA } from "@/components/CTA";
 
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
 export default function Home() {
   return (
     <>
@@ -18,9 +21,9 @@ export default function Home() {
           <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
             <Reveal>
               <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-sm font-semibold text-brand-700"><span className="h-2 w-2 rounded-full bg-brand-600" />Free until {FREE_UNTIL_LABEL}</p>
-              <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-brand-900 sm:text-6xl">Learn English with SpeakEasy.</h1>
+              <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-brand-900 sm:text-6xl">Easy English learning, 15 minutes a day.</h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-                Short daily lessons, all the grammar you need, and live online classes with our skilled trainers. Practise speaking every day, wherever you are.
+                SpeakEasy English makes learning English easy: short daily lessons, all the grammar you need explained simply, and live online classes with our skilled trainers. Practise speaking every day, wherever you are.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <ButtonLink href="/signup" size="lg">Register for free</ButtonLink>

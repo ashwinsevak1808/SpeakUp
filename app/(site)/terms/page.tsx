@@ -6,7 +6,7 @@ import { FREE_UNTIL_LABEL, WEEK_PRICE } from "@/lib/access";
 import { PRIVATE_PRICE } from "@/lib/live";
 import { LegalPage } from "@/components/LegalPage";
 
-export const metadata: Metadata = { title: "Terms & Conditions", description: "The terms for using the SpeakEasy website, app, live classes and paid plans." };
+export const metadata: Metadata = { alternates: { canonical: "/terms" }, title: "Terms & Conditions", description: "The terms for using the SpeakEasy website, app, live classes and paid plans." };
 
 const rs = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 

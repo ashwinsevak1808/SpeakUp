@@ -5,7 +5,7 @@ import { ButtonLink, PageHero, Section } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
 import { CTA } from "@/components/CTA";
 
-export const metadata: Metadata = { title: "Course and Syllabus", description: "The SpeakEasy 12-week spoken English course: 60 daily lessons, weekly checkpoints and every grammar topic, from first sentences to job interviews." };
+export const metadata: Metadata = { alternates: { canonical: "/courses" }, title: "Course and Syllabus", description: "The SpeakEasy 12-week spoken English course: 60 daily lessons, weekly checkpoints and every grammar topic, from first sentences to job interviews." };
 
 export default function Course() {
   const lessons = WEEKS.reduce((n, w) => n + w.lessons.length, 0);

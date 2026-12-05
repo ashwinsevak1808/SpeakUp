@@ -5,7 +5,7 @@ import { FaqList } from "@/components/FaqList";
 import { Reveal } from "@/components/Reveal";
 import { CTA } from "@/components/CTA";
 
-export const metadata: Metadata = { title: "FAQ", description: "Answers to common questions about our English courses, batches, fees, certificates and corporate training." };
+export const metadata: Metadata = { alternates: { canonical: "/faq" }, title: "FAQ", description: "Answers to common questions about SpeakEasy English: free lessons, live classes, fees, certificates and how easy English learning works." };
 
 export default function Faq() {
   const jsonLd = {

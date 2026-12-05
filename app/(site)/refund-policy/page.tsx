@@ -4,7 +4,7 @@ import { PLAN } from "@/lib/learn-data";
 import { WEEK_PRICE } from "@/lib/access";
 import { LegalPage } from "@/components/LegalPage";
 
-export const metadata: Metadata = { title: "Refund & Cancellation Policy", description: "When SpeakEasy payments can be cancelled or refunded, and how long refunds take." };
+export const metadata: Metadata = { alternates: { canonical: "/refund-policy" }, title: "Refund & Cancellation Policy", description: "When SpeakEasy payments can be cancelled or refunded, and how long refunds take." };
 
 /* EDIT: these are SpeakEasy's refund rules. Change the numbers here if your policy changes. */
 const PLAN_REFUND_DAYS = 7;

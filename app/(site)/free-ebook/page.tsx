@@ -6,7 +6,7 @@ import { Icon } from "@/components/Icon";
 import { LeadForm, EBOOK_FIELDS } from "@/components/LeadForm";
 import { CTA } from "@/components/CTA";
 
-export const metadata: Metadata = { title: "Free E-Book", description: "Download a free sample chapter of our spoken English e-book: useful phrases, common mistakes and a 7-day speaking challenge." };
+export const metadata: Metadata = { alternates: { canonical: "/free-ebook" }, title: "Free E-Book", description: "Download a free sample chapter of our spoken English e-book: useful phrases, common mistakes and a 7-day speaking challenge." };
 
 const INSIDE = [
   { icon: "discussion", t: "10 power phrases", d: "Sound confident in meetings, interviews and everyday chats." },

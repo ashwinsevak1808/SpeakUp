@@ -7,7 +7,7 @@ import { PlanCards } from "@/components/PlanCards";
 import { Icon } from "@/components/Icon";
 import { CTA } from "@/components/CTA";
 
-export const metadata: Metadata = { title: "Pricing", description: `SpeakEasy is free until ${FREE_UNTIL_LABEL}. The full plan with live online classes and a certificate is ₹${PLAN.price.toLocaleString("en-IN")} for ${PLAN.months} months.` };
+export const metadata: Metadata = { alternates: { canonical: "/pricing" }, title: "Pricing", description: `SpeakEasy is free until ${FREE_UNTIL_LABEL}. The full plan with live online classes and a certificate is ₹${PLAN.price.toLocaleString("en-IN")} for ${PLAN.months} months.` };
 
 const yes = <Check className="mx-auto h-5 w-5 text-brand-600" strokeWidth={2.5} aria-label="Included" />;
 const no = <Minus className="mx-auto h-5 w-5 text-brand-300" aria-label="Not included" />;

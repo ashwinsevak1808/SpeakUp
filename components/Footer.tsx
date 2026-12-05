@@ -3,6 +3,7 @@ import { MAIL_LINK, SITE } from "@/lib/data";
 import { Logo } from "./Navbar";
 import { Container } from "./Section";
 import { Year } from "./Year";
+import { CookieSettingsLink } from "./Analytics";
 
 const LINKS = [["/how-it-works", "How It Works"], ["/courses", "Course"], ["/pricing", "Pricing"], ["/about", "About"], ["/faq", "FAQ"]];
 const MORE = [["/level-test", "Free Level Test"], ["/free-ebook", "Free E-Book"], ["/verify", "Verify a Certificate"], ["/contact", "Contact"], ["/login", "Log in"]];
@@ -39,6 +40,7 @@ export function Footer() {
           <p>© <Year /> {SITE.legalName}. All rights reserved.</p>
           <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-5 gap-y-2">
             {[["/privacy", "Privacy"], ["/terms", "Terms"], ["/refund-policy", "Refunds"], ["/delivery-policy", "Delivery"]].map(([h, l]) => <Link key={h} href={h} className="transition-colors hover:text-white">{l}</Link>)}
+            <CookieSettingsLink className="transition-colors hover:text-white" />
           </nav>
         </div>
       </Container>

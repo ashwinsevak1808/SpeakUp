@@ -6,7 +6,7 @@ import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icon";
 import { CTA } from "@/components/CTA";
 
-export const metadata: Metadata = { title: "About SpeakEasy", description: "SpeakEasy helps people across India speak English with confidence through daily online lessons and live classes with skilled trainers." };
+export const metadata: Metadata = { alternates: { canonical: "/about" }, title: "About SpeakEasy", description: "SpeakEasy helps people across India speak English with confidence through daily online lessons and live classes with skilled trainers." };
 
 const VALUES = [
   { icon: "smile", t: "Kindness first", d: "Mistakes are how we learn. Nobody is judged for trying." },

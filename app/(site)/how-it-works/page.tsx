@@ -5,7 +5,7 @@ import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icon";
 import { CTA } from "@/components/CTA";
 
-export const metadata: Metadata = { title: "How It Works", description: "Register free, do one 15-minute lesson a day, join live online classes with our trainers, and earn your certificate." };
+export const metadata: Metadata = { alternates: { canonical: "/how-it-works" }, title: "How It Works", description: "Register free, do one 15-minute lesson a day, join live online classes with our trainers, and earn your certificate." };
 
 const INSIDE = [
   { icon: "chart", t: "Your dashboard", d: "Today's lesson, your streak, points and what is coming next, all in one place." },
