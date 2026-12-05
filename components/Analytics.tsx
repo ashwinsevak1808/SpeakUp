@@ -31,6 +31,8 @@ const snapshot = () => (reopened ? null : read());
 
 export function Analytics() {
   const choice = useSyncExternalStore(subscribe, snapshot, () => undefined); // undefined on the server: render nothing
+  // The off switch only appears when the visitor opens "Cookie settings" from the footer.
+  const fromSettings = useSyncExternalStore(subscribe, () => reopened, () => false);
   const setChoice = (v: string) => { save(v); reopened = false; emit(); };
   if (!ON || choice === undefined) return null;
 
@@ -70,7 +72,7 @@ export function Analytics() {
           </p>
           <div className="mt-3 flex gap-2">
             <button onClick={() => decide("granted")} className="flex-1 rounded-md bg-brand-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-800">OK</button>
-            <button onClick={() => decide("denied")} className="flex-1 rounded-md border border-line px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-brand-50">Turn off</button>
+            {fromSettings && <button onClick={() => decide("denied")} className="flex-1 rounded-md border border-line px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-brand-50">Turn off</button>}
           </div>
         </div>
       )}
