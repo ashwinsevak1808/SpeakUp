@@ -1,7 +1,7 @@
 "use client";
 /**
- * Google Tag Manager (and the analytics tags inside it), loaded only after the visitor accepts analytics
- * cookies (India's DPDP Act expects consent). Ads storage stays denied.
+ * Google Tag Manager (and the analytics tags inside it). Analytics is ON by default (opt-out):
+ * a notice explains it, and "Turn off" (or "Cookie settings" in the footer) stops it. Ads storage stays denied.
  * Container: NEXT_PUBLIC_GTM_ID (defaults to ours). Optional direct GA4: NEXT_PUBLIC_GA_ID.
  * Page views on client-side navigation come from GA4 "enhanced measurement" (browser history events).
  * The footer's "Cookie settings" link fires the `cookie-settings` event to show the banner again.
@@ -36,7 +36,7 @@ export function Analytics() {
 
   const decide = (v: "granted" | "denied") => {
     save(v);
-    // Declining after accepting: tell the tags, stop sending and forget GA's cookies.
+    // Turning analytics off: tell the tags, forget GA's cookies, and reload without any tags.
     if (v === "denied") {
       const w = window as unknown as { dataLayer?: unknown[]; [k: string]: unknown };
       w.dataLayer?.push(["consent", "update", { analytics_storage: "denied" }]);
@@ -44,11 +44,12 @@ export function Analytics() {
       document.cookie.split(";").map((c) => c.split("=")[0].trim()).filter((n) => n.startsWith("_ga")).forEach((n) => { document.cookie = `${n}=; Max-Age=0; path=/; domain=.${location.hostname.replace(/^www\./, "")}`; document.cookie = `${n}=; Max-Age=0; path=/`; });
     }
     setChoice(v);
+    if (v === "denied") location.reload();
   };
 
   return (
     <>
-      {choice === "granted" && (
+      {choice !== "denied" && (
         <>
           <Script id="tags-init" strategy="afterInteractive">{`
             window.dataLayer = window.dataLayer || [];
@@ -65,11 +66,11 @@ export function Analytics() {
       {choice === null && (
         <div role="dialog" aria-label="Cookie choice" className="fixed inset-x-3 bottom-[calc(12px+env(safe-area-inset-bottom))] z-[60] mx-auto max-w-xl rounded-2xl border border-line bg-white p-4 shadow-2xl sm:p-5 print:hidden">
           <p className="text-[15px] leading-relaxed text-ink">
-            We use analytics cookies to see which pages help learners most, so we can make SpeakEasy better. No ads, and we never sell your data. <Link href="/privacy" className="font-semibold text-brand-700 underline underline-offset-2">Privacy Policy</Link>
+            We use analytics cookies to see which pages help learners most. No ads, and we never sell your data. <Link href="/privacy" className="font-semibold text-brand-700 underline underline-offset-2">Privacy Policy</Link>
           </p>
           <div className="mt-3 flex gap-2">
-            <button onClick={() => decide("granted")} className="flex-1 rounded-md bg-brand-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-800">Accept</button>
-            <button onClick={() => decide("denied")} className="flex-1 rounded-md border border-line px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-brand-50">Decline</button>
+            <button onClick={() => decide("granted")} className="flex-1 rounded-md bg-brand-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-800">OK</button>
+            <button onClick={() => decide("denied")} className="flex-1 rounded-md border border-line px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-brand-50">Turn off</button>
           </div>
         </div>
       )}
