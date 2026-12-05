@@ -19,7 +19,7 @@ export const SITE = {
   legalName: "SpeakEasy English", // EDIT: your registered business name once registered (e.g. "SpeakEasy English LLP")
   address: "", // EDIT: registered business address (Razorpay checks this). Empty hides it.
   grievanceOfficer: "Ashwin Sevak", // EDIT: person who handles privacy complaints (required in India)
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://speak-up-one-omega.vercel.app", // set NEXT_PUBLIC_SITE_URL when you add your own domain
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://speakeasyenglish.online",
 };
 
 /** "Email us" link to support@, with an optional subject and first line. */
