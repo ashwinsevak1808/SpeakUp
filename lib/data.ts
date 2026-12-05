@@ -18,7 +18,6 @@ export const SITE = {
   // Legal details shown on the Privacy, Terms, Refund and Delivery pages and the Contact page.
   legalName: "SpeakEasy English", // EDIT: your registered business name once registered (e.g. "SpeakEasy English LLP")
   address: "", // EDIT: registered business address (Razorpay checks this). Empty hides it.
-  grievanceOfficer: "Ashwin Sevak", // EDIT: person who handles privacy complaints (required in India)
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://speakeasyenglish.online",
 };
 

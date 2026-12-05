@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Privacy Policy", description: "How S
 
 export default function Privacy() {
   return (
-    <LegalPage eyebrow="Legal" title="Privacy Policy" updated="29 November 2026"
+    <LegalPage eyebrow="Legal" title="Privacy Policy" updated="5 December 2026"
       intro={`This policy explains what personal data ${SITE.legalName} collects when you use our website and online English course, why we collect it, and the choices you have.`}>
       <p>{SITE.legalName} (&ldquo;SpeakEasy&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) runs the website {SITE.url.replace(/^https?:\/\//, "")} and the SpeakEasy learning app. We handle your personal data in line with India&rsquo;s Digital Personal Data Protection Act, 2023 and the Information Technology Act, 2000 and its rules. By creating an account or using our services, you agree to this policy.</p>
 
@@ -36,9 +36,9 @@ export default function Privacy() {
         <li><strong>Activity:</strong> the date you joined and the last time you used the app, so our trainers can see who may need help.</li>
       </ul>
       <h3>Payments</h3>
-      <p>Payments are processed by <strong>Razorpay</strong>. We never see or store your card number, UPI PIN, bank password or CVV. We keep only what we need to confirm and support your purchase: the amount, what it was for, the date, its status and the Razorpay order and payment IDs.</p>
+      <p>Payments are processed by a secure, RBI-regulated payment gateway. We never see or store your card number, UPI PIN, bank password or CVV. We keep only what we need to confirm and support your purchase: the amount, what it was for, the date, its status and the order and payment reference numbers.</p>
       <h3>Speaking exercises</h3>
-      <p>When you practise speaking, your browser&rsquo;s built-in speech recognition turns your voice into text on your device so the app can check it. <strong>We do not record or store your voice.</strong> Depending on your browser, the browser maker (for example Google or Apple) may process the audio to recognise it, under their own privacy policy.</p>
+      <p>When you practise speaking, your browser&rsquo;s built-in speech recognition turns your voice into text on your device so the app can check it. <strong>We do not record or store your voice.</strong> Depending on your browser, the company that makes your browser may process the audio to recognise it, under its own privacy policy.</p>
       <h3>Technical information</h3>
       <p>We use essential cookies and similar storage to keep you logged in and to remember simple settings. Our hosting providers may log technical data such as IP address, browser type and the time of a request, to keep the service secure and working. We do not use advertising cookies and we do not sell your data.</p>
       <h3>What we do not collect</h3>
@@ -58,12 +58,10 @@ export default function Privacy() {
       <h2>3. Who we share it with</h2>
       <p>We share only what is needed with trusted service providers who process data on our behalf:</p>
       <ul>
-        <li><strong>Supabase</strong>: secure database and sign-in.</li>
-        <li><strong>Vercel</strong>: website hosting.</li>
-        <li><strong>Razorpay</strong>: payment processing.</li>
-        <li><strong>Google Meet</strong>: live online classes (when you join a class, Google&rsquo;s terms apply).</li>
-        <li><strong>Our email delivery provider</strong>: to send sign-in codes and service emails (only your email address and the message).</li>
-        <li><strong>Cloudflare and Google (Gmail)</strong>: emails you send to {SITE.email} are forwarded by Cloudflare to our team mailbox on Gmail.</li>
+        <li><strong>Hosting and database providers</strong>: to run the website and app and keep your account secure.</li>
+        <li><strong>A payment gateway</strong>: to process your payments.</li>
+        <li><strong>A video meeting service</strong>: for live online classes (when you join a class, that service&rsquo;s terms also apply).</li>
+        <li><strong>Email services</strong>: to send sign-in codes and service emails, and to deliver messages you send to {SITE.email}.</li>
         <li><strong>Our trainers</strong>: they see your name, contact details and progress to teach you.</li>
       </ul>
       <p>We may also disclose data when the law requires it, for example to a court or government authority. We never sell or rent your personal data.</p>
@@ -94,7 +92,7 @@ export default function Privacy() {
       <p>SpeakEasy is meant for learners aged 18 and over. If you are under 18, a parent or legal guardian must create the account or give consent, and we will not knowingly track or target advertising at children.</p>
 
       <h2>8. Grievance officer</h2>
-      <p>For any concern about your personal data, contact our grievance officer, <strong>{SITE.grievanceOfficer}</strong>, at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. We acknowledge complaints within 48 hours and resolve them within 30 days.</p>
+      <p>For any concern about your personal data, write to our Grievance Officer at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. We acknowledge complaints within 48 hours and resolve them within 30 days.</p>
 
       <h2>9. Changes to this policy</h2>
       <p>We may update this policy. We will change the date at the top, and for important changes we will tell you by email or in the app. Please also read our <Link href="/terms">Terms &amp; Conditions</Link>.</p>
