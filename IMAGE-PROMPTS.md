@@ -1,63 +1,72 @@
-# Illustration prompts for the home page
+# Photo prompts for the home page
 
-Generate each image, save it as a **PNG** with the exact file name below, and put it in
-`web/public/illustrations/`. The site picks it up on the next build. Until a file exists,
-a plain green icon tile is shown in its place.
+Real-looking photos, not illustrations. Generate each one, save it as a **JPG** with the exact
+file name below, and put it in `web/public/illustrations/`. A `.jpg` automatically replaces the old
+`.png` illustration with the same name. Delete the old `.png` files once all seven photos are in.
 
 ## Shared style (paste this before every prompt)
 
-> Flat vector illustration, clean and friendly, in the style of a modern Indian ed-tech or
-> insurance product page. Colour palette limited to deep green #1f7249, light mint greens
-> (#e1efe6, #c3dfce, #94c6a9), warm neutral greys and natural skin tones. Soft, very light mint
-> background (#f2f8f4) that fades to the edges, no hard border. Simple rounded shapes, gentle
-> shadows, no gradients, no outlines thicker than 2px. Indian people, modern casual clothing.
-> No text, no letters, no logos, no watermarks, no UI words anywhere in the image.
+> Photorealistic candid lifestyle photograph, shot on a full-frame camera with a 35mm lens, natural
+> window daylight, soft shadows, shallow depth of field, true-to-life skin texture and colours.
+> Real Indian people in an ordinary, modern Indian setting (home, college, office in a city like
+> Pune, Mumbai or Bengaluru). Genuine, relaxed expressions, not posed stock-photo smiles. Clean,
+> uncluttered background with warm neutral and soft green tones. Editorial, documentary feel.
+> No text, no letters, no logos, no brand names, no watermarks, no visible screen content with words.
+> Avoid: illustration, cartoon, 3D render, plastic or airbrushed skin, extra fingers, distorted hands,
+> heavy filters, over-saturated colours.
 
-## Images
+## Photos
 
 | File name | Size (ratio) | Where it shows |
 |---|---|---|
-| `hero-learner.png` | 1600 × 1200 (4:3) | Top of the home page, right of the headline |
-| `path-daily.png` | 1600 × 900 (16:9) | "Learn with daily lessons" card |
-| `path-live.png` | 1600 × 900 (16:9) | "Join live classes" card |
-| `who-student.png` | 1000 × 1000 (1:1) | "Students" card |
-| `who-jobseeker.png` | 1000 × 1000 (1:1) | "Job seekers" card |
-| `who-professional.png` | 1000 × 1000 (1:1) | "Working people" card |
-| `who-home.png` | 1000 × 1000 (1:1) | "Anyone starting out" card |
+| `hero-learner.jpg` | 1600 × 1200 (4:3) | Top of the home page, next to the headline |
+| `path-daily.jpg` | 1600 × 900 (16:9) | "Daily lessons" card |
+| `path-live.jpg` | 1600 × 900 (16:9) | "Live classes" card (dark green card) |
+| `who-student.jpg` | 1000 × 1000 (1:1) | "Students" card |
+| `who-jobseeker.jpg` | 1000 × 1000 (1:1) | "Job seekers" card |
+| `who-professional.jpg` | 1000 × 1000 (1:1) | "Working people" card |
+| `who-home.jpg` | 1000 × 1000 (1:1) | "Anyone starting out" card |
 
-### hero-learner.png (4:3)
-A young Indian woman in her early 20s sits at a small desk with a laptop, smiling and speaking
-confidently. Two simple empty speech bubbles float above her, one green, one mint. A phone and a
-cup of tea on the desk, a small potted plant. Calm, hopeful mood. Character on the right half,
-open space on the left.
+The photos are cropped to fill their frame, so keep the person in the middle with some space around them.
 
-### path-daily.png (16:9)
-An Indian young man relaxing on a sofa in the evening, holding a phone and learning. Floating
-around the phone: a simple tick mark in a green circle, a small calendar with one day highlighted,
-and a small flame shape for a daily streak. Relaxed, "learn at your own pace" feeling.
+### hero-learner.jpg (4:3)
+A young Indian woman, about 22, sitting at a wooden desk by a window in the evening, wearing wireless
+earphones, speaking and laughing during a video call on her laptop (screen facing away from the
+camera). A cup of chai and her phone on the desk. Warm golden-hour light from the side. She is on
+the right third of the frame.
 
-### path-live.png (16:9)
-A laptop screen showing a video call grid of four friendly faces: one trainer (a woman in her 30s
-with glasses) larger than the others and three learners of different ages. One learner is speaking
-and has a soft green glow around their tile. Empty speech bubbles, no text. Warm, social, energetic.
+### path-daily.jpg (16:9)
+An Indian man, about 25, sitting relaxed on a sofa at home in the evening, holding his phone with
+both hands and smiling at it as if he just got an answer right. Soft lamp light, a plant and
+cushions behind him, slightly blurred. Calm, "a few minutes a day" feeling.
 
-### who-student.png (1:1)
-A college student, backpack on one shoulder, holding a notebook and raising a hand confidently,
-as if answering in class. Small books and a graduation cap shape in the background.
+### path-live.jpg (16:9)
+Over-the-shoulder shot of a laptop on a table showing a blurred video call with several small
+faces (faces soft and out of focus, no readable text). In the foreground, a woman's hand resting
+near the keyboard and a notebook with a pen. Darker, moody evening light so it works on a dark
+green card.
 
-### who-jobseeker.png (1:1)
-A young man in a neat shirt sitting upright across a table from an interviewer (shown from
-behind), shaking hands. A simple folder on the table. Confident, positive moment.
+### who-student.jpg (1:1)
+An Indian college student, about 19, standing in a bright college corridor with a backpack on one
+shoulder and a notebook in hand, looking at the camera with a confident half-smile. Other students
+blurred in the background.
 
-### who-professional.png (1:1)
-A woman in her 30s in smart office wear presenting to two colleagues in front of a simple chart on
-a screen (chart with bars only, no numbers or words). Calm and confident.
+### who-jobseeker.jpg (1:1)
+A young Indian man, about 24, in a neat light-blue formal shirt, sitting upright at a table in a
+bright office, mid-sentence in an interview, gesturing with one hand. The interviewer is out of
+focus in the foreground, seen from behind.
 
-### who-home.png (1:1)
-A woman in her 40s at a kitchen table with a phone propped against a cup, practising speaking with
-a light smile. An empty speech bubble near the phone. Homely, encouraging, "never too late" feeling.
+### who-professional.jpg (1:1)
+An Indian woman, about 32, in smart office wear, standing in a small meeting room and speaking
+confidently to two colleagues who are listening (slightly blurred). A whiteboard behind her with
+no writing on it.
+
+### who-home.jpg (1:1)
+An Indian woman, about 45, at her kitchen table in the morning, phone propped up against a steel
+tumbler, speaking out loud practising English with a gentle, proud smile. Soft daylight, plants on
+the windowsill.
 
 ## After you generate them
-- Keep every file under ~300 KB (export PNG at the sizes above, or run it through tinypng.com).
-- All seven should look like one set: same palette, same character style. If one looks off,
-  regenerate it with the same shared style paragraph.
+- Export as JPG, quality around 80, and keep each file under ~300 KB (tinypng.com works for JPG too).
+- Check the hands and faces closely. Regenerate any photo with odd fingers, warped faces or fake-looking text.
+- All seven should feel like one photo shoot: same warm daylight and natural colours.
