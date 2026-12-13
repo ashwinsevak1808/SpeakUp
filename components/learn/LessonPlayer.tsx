@@ -138,23 +138,23 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
                     ))}
                   </div>
 
-                  <h2 className="mt-5 text-[21px] font-semibold tracking-[-0.015em] text-[var(--text-primary)]">{c.title}</h2>
-                  <p className="mt-2 text-[15px] leading-relaxed text-[var(--text-secondary)]">{c.text}</p>
+                  <p className="ty-label ty-caps ty-accent mt-6">Card {card + 1} of {lesson.learn.length}</p>
+                  <h2 className="mt-1.5 text-[26px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[var(--text-primary)] sm:text-[30px]">{c.title}</h2>
+                  <p className="mt-3 text-[16.5px] leading-[1.65] text-[var(--text-secondary)]">{c.text}</p>
 
                   {c.rule && (
-                    <div className="mt-4 flex items-start gap-3 rounded-[var(--radius-lg)] border border-[var(--border-accent)] bg-[color-mix(in_srgb,var(--accent-subtle)_60%,#fff)] px-4 py-3">
-                      <span className="ty-label ty-caps ty-accent mt-0.5 shrink-0">Rule</span>
-                      <Mark text={c.rule} className="text-[15px] font-medium text-[var(--text-primary)]" />
+                    <div className="mt-5 rounded-[20px] bg-[#131a16] px-5 py-4 text-white shadow-[0_14px_30px_-18px_rgba(19,26,22,.6)]">
+                      <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/55">The rule</span>
+                      <Mark text={c.rule} tone="invert" className="mt-1 block text-[19px] font-semibold leading-snug" />
                     </div>
                   )}
 
                   {c.examples && (
                     <div className="mt-5">
-                      <div className="ty-label ty-caps ty-subtle mb-2">Examples</div>
-                      <ul className="overflow-hidden rounded-[var(--radius-lg)] shadow-[inset_0_0_0_1px_var(--border)]">
-                        {c.examples.map((e, n) => (
-                          <li key={e} className={cn("flex items-center gap-3 py-2.5 pl-4 pr-2 text-[15px] text-[var(--text-primary)]", n > 0 && "border-t border-[var(--border)]")}>
-                            <span className="size-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+                      <div className="mb-2.5 flex items-center justify-between"><span className="ty-label ty-caps ty-subtle">Examples</span><span className="ty-note ty-subtle">Tap the speaker to listen</span></div>
+                      <ul className="space-y-2">
+                        {c.examples.map((e) => (
+                          <li key={e} className="flex items-center gap-3 rounded-2xl bg-[var(--surface-subtle)] py-3 pl-4 pr-2 text-[16.5px] leading-snug text-[var(--text-primary)] shadow-[inset_0_0_0_1px_var(--border)]">
                             <Mark text={e} className="min-w-0 flex-1" />
                             <SpeakIcon text={speakable(e)} />
                           </li>
@@ -165,20 +165,19 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
 
                   {c.pairs && c.pairs.length > 0 && (
                     <div className="mt-5">
-                      <div className="ty-label ty-caps ty-subtle mb-2">Common mistakes</div>
-                      <ul className="space-y-2">
+                      <div className="ty-label ty-caps ty-subtle mb-2.5">Don&rsquo;t say · Say</div>
+                      <ul className="space-y-3">
                         {c.pairs.map(([wrong, right]) => (
-                          <li key={wrong} className="grid gap-1.5 rounded-[var(--radius-lg)] p-3 shadow-[inset_0_0_0_1px_var(--border)] sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-3">
-                            <span className="flex items-center gap-2 text-[14px] text-[var(--text-subtle)]"><X className="h-3.5 w-3.5 shrink-0" /><span className="line-through decoration-[var(--border-strong)]">{wrong.replace(/\*/g, "")}</span></span>
-                            <ArrowRight className="hidden h-3.5 w-3.5 text-[var(--text-subtle)] sm:block" />
-                            <span className="flex items-center gap-2 text-[14px] text-[var(--text-primary)]"><Check className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" strokeWidth={2.5} /><Mark text={right} className="min-w-0 flex-1" /><SpeakIcon text={speakable(right)} /></span>
+                          <li key={wrong} className="overflow-hidden rounded-2xl shadow-[inset_0_0_0_1px_var(--border)]">
+                            <div className="flex items-center gap-3 px-4 py-3 text-[15.5px] text-[var(--text-subtle)]"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-[var(--surface-sunken)]"><X className="h-3.5 w-3.5" /></span><span className="line-through decoration-[var(--border-strong)] decoration-2">{wrong.replace(/\*/g, "")}</span></div>
+                            <div className="flex items-center gap-3 bg-[var(--accent)] py-3 pl-4 pr-2 text-[16.5px] font-semibold text-white"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-white/20"><Check className="h-3.5 w-3.5" strokeWidth={3} /></span><Mark text={right} tone="invert" className="min-w-0 flex-1" /><SpeakIcon text={speakable(right)} className="text-white/85 hover:bg-white/15 hover:text-white" /></div>
                           </li>
                         ))}
                       </ul>
                     </div>
                   )}
 
-                  {c.tip && <p className="ty-body mt-5 flex gap-2.5 rounded-[var(--radius-lg)] bg-[var(--surface-subtle)] p-3.5 text-[var(--text-primary)] shadow-[inset_0_0_0_1px_var(--border)]"><Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" /><span><b className="font-semibold">Tip:</b> <Mark text={c.tip} /></span></p>}
+                  {c.tip && <p className="mt-5 flex gap-3 rounded-2xl bg-[var(--accent-subtle)] p-4 text-[15.5px] leading-relaxed text-[var(--text-primary)]"><Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-text)]" /><span><b className="font-bold">Tip:</b> <Mark text={c.tip} /></span></p>}
                   <div className="nx-dash-h m-cta mt-7 flex items-center justify-between pt-5">
                     <button onClick={() => (card > 0 ? setCard(card - 1) : go(0))} className={btn("ghost", "md")}><ArrowLeft className="h-4 w-4" />Back</button>
                     <span className="ty-note ty-subtle hidden sm:inline">Card {card + 1} of {lesson.learn.length}</span>
