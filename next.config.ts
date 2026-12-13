@@ -14,7 +14,12 @@ const nextConfig: NextConfig = {
       { source: "/success-stories", destination: "/", permanent: true },
       { source: "/beyond-the-classroom", destination: "/how-it-works", permanent: true },
       { source: "/corporate", destination: "/contact", permanent: true },
-      { source: "/courses/:slug", destination: "/courses", permanent: true },
+      { source: "/courses/:slug", destination: "/", permanent: true },
+      // Removed Dec 2026: prices now live inside the student dashboard.
+      { source: "/courses", destination: "/", permanent: true },
+      { source: "/pricing", destination: "/signup", permanent: true },
+      { source: "/level-test", destination: "/signup", permanent: true },
+      { source: "/verify", destination: "/contact", permanent: true },
     ];
   },
   turbopack: {

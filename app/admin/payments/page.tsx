@@ -65,19 +65,19 @@ export default function Payments() {
           <EmptyState icon={Zap} title="No payments here" text={f === "created" ? "Payments students started but did not finish show here." : "Online payments appear here as soon as they succeed."} />
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] text-[13px]">
+            <table className="m-table w-full text-[13px] lg:min-w-[760px]">
               <thead className="bg-[var(--surface-subtle)]"><tr><Th>Student</Th><Th>For</Th><Th>Amount</Th><Th>Status</Th><Th>When</Th><Th className="text-right">Razorpay</Th></tr></thead>
               <tbody>
                 {list.map((p) => {
                   const s = people.find((x) => x.id === p.user_id);
                   return (
                     <tr key={p.id} className="border-t border-[var(--border)]">
-                      <Td className="max-w-[240px]">{s ? <Person p={s} /> : "Deleted account"}</Td>
-                      <Td className="text-[var(--text-secondary)]">{p.purpose === "enrol" ? "Course fee" : p.sessions?.title ?? "Private session"}{p.note && <div className="ty-note ty-muted">{p.note}</div>}</Td>
-                      <Td className="ty-mono text-[var(--text-primary)]">₹{p.amount.toLocaleString("en-IN")}</Td>
-                      <Td><Badge tone={p.status === "paid" ? "accent" : p.status === "refund_needed" ? "danger" : "neutral"}>{LABEL[p.status]}</Badge></Td>
-                      <Td className="whitespace-nowrap text-[var(--text-muted)]"><span title={fmtDayTime(p.paid_at ?? p.created_at)}>{ago(p.paid_at ?? p.created_at)}</span></Td>
-                      <Td className="text-right">{p.status === "refund_needed" ? <button onClick={() => markRefunded(p)} className={btn("secondary", "sm")}>Mark refunded</button> : <span className="ty-mono ty-note ty-subtle">{p.payment_id ?? "–"}</span>}</Td>
+                      <Td label="Student" className="max-w-[240px]">{s ? <Person p={s} /> : "Deleted account"}</Td>
+                      <Td label="For" className="text-[var(--text-secondary)]">{p.purpose === "enrol" ? "Course fee" : p.sessions?.title ?? "Private session"}{p.note && <div className="ty-note ty-muted">{p.note}</div>}</Td>
+                      <Td label="Amount" className="ty-mono text-[var(--text-primary)]">₹{p.amount.toLocaleString("en-IN")}</Td>
+                      <Td label="Status"><Badge tone={p.status === "paid" ? "accent" : p.status === "refund_needed" ? "danger" : "neutral"}>{LABEL[p.status]}</Badge></Td>
+                      <Td label="When" className="whitespace-nowrap text-[var(--text-muted)]"><span title={fmtDayTime(p.paid_at ?? p.created_at)}>{ago(p.paid_at ?? p.created_at)}</span></Td>
+                      <Td label="Razorpay" className="text-right">{p.status === "refund_needed" ? <button onClick={() => markRefunded(p)} className={btn("secondary", "sm")}>Mark refunded</button> : <span className="ty-mono ty-note ty-subtle">{p.payment_id ?? "–"}</span>}</Td>
                     </tr>
                   );
                 })}

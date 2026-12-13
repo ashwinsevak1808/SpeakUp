@@ -10,7 +10,7 @@ export default function NotFound() {
         <PageHero eyebrow="Error 404" title="This page could not be found." text="The page you are looking for does not exist or has moved.">
           <div className="flex flex-wrap gap-3">
             <ButtonLink href="/">Back to home</ButtonLink>
-            <ButtonLink href="/courses" variant="outline">View courses</ButtonLink>
+            <ButtonLink href="/signup" variant="outline">Register for free</ButtonLink>
           </div>
         </PageHero>
       </main>

@@ -11,7 +11,7 @@ export const SITE = {
   tagline: "Learn English the practical way: daily lessons you can do anywhere, and live online classes with skilled trainers.",
   // We are reachable by email only (no phone or WhatsApp). Cloudflare Email Routing forwards it to the team Gmail.
   email: "support@speakeasyenglish.online",
-  instagram: "", // EDIT: full link, or leave empty to hide
+  instagram: "speakeasy.english_", // EDIT: your Instagram username (or full link); leave empty to hide
   youtube: "",   // EDIT
   linkedin: "",  // EDIT
   hours: "100% online · Learn at your own pace",
@@ -21,22 +21,23 @@ export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://speakeasyenglish.online",
 };
 
+/** Full Instagram profile link, whether SITE.instagram holds a username ("speakeasy.english_", "@name") or a full URL. */
+export const INSTAGRAM_URL = SITE.instagram
+  ? /^https?:\/\//.test(SITE.instagram) ? SITE.instagram : `https://www.instagram.com/${SITE.instagram.replace(/^@/, "").replace(/\/+$/, "")}/`
+  : "";
+
 /** "Email us" link to support@, with an optional subject and first line. */
 export const MAIL_LINK = (subject = "Question about SpeakEasy English", body = "") =>
   `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ""}`;
 
 export const NAV_MAIN = [
   { href: "/how-it-works", label: "How It Works" },
-  { href: "/courses", label: "Course" },
-  { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About" },
   { href: "/faq", label: "FAQ" },
 ];
 
 export const NAV_MORE = [
-  { href: "/level-test", label: "Free Level Test", desc: "Find your English level in 3 minutes" },
   { href: "/free-ebook", label: "Free E-Book", desc: "Download a sample chapter" },
-  { href: "/verify", label: "Verify a Certificate", desc: "For employers and colleges" },
   { href: "/contact", label: "Contact", desc: "Questions? Talk to us" },
 ];
 
@@ -78,7 +79,7 @@ export const PLANS: PlanCard[] = [
 export const FAQS = [
   { cat: "Getting Started", q: "Is SpeakEasy really free?", a: `Yes. Until ${FREE_UNTIL_LABEL}, every lesson, test and grammar topic is free. You only pay if you want live classes with our trainers and the certificate (₹${PLAN.price.toLocaleString("en-IN")} for ${PLAN.months} months).` },
   { cat: "Getting Started", q: "I am a complete beginner. Can I join?", a: "Yes. The course starts from the very beginning: introducing yourself, simple sentences and everyday words. Tell us you are a beginner when you register and the path adjusts to you." },
-  { cat: "Getting Started", q: "How do I know my level?", a: "Take the free 3-minute Level Test on this website. You can also choose Beginner or Intermediate in your account and change it any time." },
+  { cat: "Getting Started", q: "How do I know my level?", a: "When you register, choose Beginner or Intermediate. Not sure? Pick Beginner: the first lessons are quick, and you can change your level in your account any time." },
   { cat: "Classes", q: "Are classes online or in person?", a: "Everything is online. Lessons are in your account on any phone or computer, and live classes happen on Google Meet. We do not run offline classes at the moment." },
   { cat: "Classes", q: "What happens in a live class?", a: "You speak. Trainers run practice activities, answer questions and correct your mistakes kindly. Live classes are part of the full plan." },
   { cat: "Classes", q: "What is in a daily lesson?", a: "A warm-up phrase, a short explanation with examples, practice exercises and a speaking task. Go at your own pace." },

@@ -26,19 +26,19 @@ export default function Enrolments() {
           <EmptyState icon={ShieldCheck} title={f === "pending" ? "No requests waiting" : "Nothing here"} text="When a student presses Enrol in the app, their request appears here." />
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[820px] text-[13px]">
+            <table className="m-table w-full text-[13px] lg:min-w-[820px]">
               <thead className="bg-[var(--surface-subtle)]"><tr><Th>Student</Th><Th>Plan</Th><Th>Amount</Th><Th>Note</Th><Th>Requested</Th><Th className="text-right">Action</Th></tr></thead>
               <tbody>
                 {rows.map((r) => {
                   const p = people.find((x) => x.id === r.user_id);
                   return (
                     <tr key={r.id} className="border-t border-[var(--border)]">
-                      <Td className="max-w-[260px]">{p ? <Person p={p} sub={p.phone ? <a href={waLink(p.phone)} target="_blank" rel="noopener" className="hover:text-[var(--accent-text)]">{p.phone} · WhatsApp</a> : p.email} /> : r.student?.name}</Td>
-                      <Td className="text-[var(--text-secondary)]">{r.plan}</Td>
-                      <Td className="ty-mono text-[var(--text-primary)]">₹{(r.amount ?? 0).toLocaleString("en-IN")}</Td>
-                      <Td className="max-w-[220px] text-[var(--text-secondary)]">{r.student_note ?? <span className="text-[var(--text-subtle)]">–</span>}{r.staff_note && <div className="ty-note ty-muted">Staff: {r.staff_note}</div>}</Td>
-                      <Td className="whitespace-nowrap text-[var(--text-muted)]" ><span title={fmtDayTime(r.created_at)}>{ago(r.created_at)}</span>{r.handled_at && <div className="ty-label ty-subtle">handled {ago(r.handled_at)}</div>}</Td>
-                      <Td className="text-right"><ReqActions req={r} onDone={reload} /></Td>
+                      <Td label="Student" className="max-w-[260px]">{p ? <Person p={p} sub={p.phone ? <a href={waLink(p.phone)} target="_blank" rel="noopener" className="hover:text-[var(--accent-text)]">{p.phone} · WhatsApp</a> : p.email} /> : r.student?.name}</Td>
+                      <Td label="Plan" className="text-[var(--text-secondary)]">{r.plan}</Td>
+                      <Td label="Amount" className="ty-mono text-[var(--text-primary)]">₹{(r.amount ?? 0).toLocaleString("en-IN")}</Td>
+                      <Td label="Note" className="max-w-[220px] text-[var(--text-secondary)]">{r.student_note ?? <span className="text-[var(--text-subtle)]">–</span>}{r.staff_note && <div className="ty-note ty-muted">Staff: {r.staff_note}</div>}</Td>
+                      <Td label="Requested" className="whitespace-nowrap text-[var(--text-muted)]" ><span title={fmtDayTime(r.created_at)}>{ago(r.created_at)}</span>{r.handled_at && <div className="ty-label ty-subtle">handled {ago(r.handled_at)}</div>}</Td>
+                      <Td label="Action" className="text-right"><ReqActions req={r} onDone={reload} /></Td>
                     </tr>
                   );
                 })}

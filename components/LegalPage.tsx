@@ -9,7 +9,7 @@ export function LegalPage({ eyebrow, title, intro, updated, children }: { eyebro
     <>
       <PageHero eyebrow={eyebrow} title={title} text={intro} />
       <Section>
-        <article className="mx-auto max-w-3xl text-[16.5px] leading-relaxed text-ink [&_a]:font-semibold [&_a]:text-brand-700 [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mb-3 [&_h2]:mt-12 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-brand-900 [&_h3]:mb-2 [&_h3]:mt-6 [&_h3]:font-display [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-brand-900 [&_li]:mt-1.5 [&_p]:mt-3 [&_strong]:text-brand-900 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-6">
+        <article className="mx-auto max-w-3xl text-[16.5px] leading-relaxed text-ink [&_a]:font-semibold [&_a]:text-brand-700 [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mb-3 [&_h2]:mt-12 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-extrabold [&_h2]:tracking-tight [&_h2]:text-brand-950 [&_h3]:mb-2 [&_h3]:mt-6 [&_h3]:font-display [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-brand-900 [&_li]:mt-1.5 [&_p]:mt-3 [&_strong]:text-brand-900 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-6">
           <p className="!mt-0 text-sm text-muted">Last updated: {updated}</p>
           {children}
           <h2>Contact us</h2>

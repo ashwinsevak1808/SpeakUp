@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { NAV_MAIN, NAV_MORE, SITE } from "@/lib/data";
-import { useAuth } from "@/lib/auth";
+import { isStaff, useAuth } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 import { BrandMark, Wordmark } from "@/components/brand/BrandMark";
 
@@ -19,8 +19,9 @@ export function Logo({ light }: { light?: boolean }) {
 
 export function Navbar() {
   const pathname = usePathname();
-  const { status } = useAuth();
+  const { status, user } = useAuth();
   const authed = status === "auth";
+  const home = authed && isStaff(user?.role) ? { href: "/admin", label: "Admin panel" } : { href: "/learn", label: "My Dashboard" };
   const [open, setOpen] = useState(false);
   const [more, setMore] = useState(false);
   const [prevPath, setPrevPath] = useState(pathname);
@@ -83,8 +84,8 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           {!authed && <Link href="/login" className="hidden px-3 py-2 text-[15px] font-medium text-ink hover:text-brand-700 sm:inline-block">Log in</Link>}
-          <Link href={authed ? "/learn" : "/signup"} className="hidden rounded-md bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-800 sm:inline-block">
-            {authed ? "My Dashboard" : "Register Free"}
+          <Link href={authed ? home.href : "/signup"} className="hidden rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-800 sm:inline-block">
+            {authed ? home.label : "Register Free"}
           </Link>
           <button onClick={() => setOpen((o) => !o)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} className="grid h-11 w-11 place-items-center text-brand-900 lg:hidden">
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -102,7 +103,7 @@ export function Navbar() {
             ))}
           </ul>
           <div className="mt-6 grid gap-3">
-            <Link href={authed ? "/learn" : "/signup"} className="block rounded-md bg-brand-700 py-3.5 text-center font-semibold text-white">{authed ? "My Dashboard" : "Register for free"}</Link>
+            <Link href={authed ? home.href : "/signup"} className="block rounded-full bg-brand-700 py-3.5 text-center font-semibold text-white">{authed ? home.label : "Register for free"}</Link>
             {!authed && <Link href="/login" className="block rounded-md border border-brand-700 py-3.5 text-center font-semibold text-brand-700">Log in</Link>}
           </div>
         </div>

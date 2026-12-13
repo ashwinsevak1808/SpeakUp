@@ -9,6 +9,7 @@ import { PageTitle } from "@/components/learn/ui";
 import { GOAL_LABEL } from "@/lib/course-core";
 import { fmtDate } from "@/lib/live";
 import { cn } from "@/lib/utils";
+import { ReminderSetting } from "@/components/learn/Reminders";
 
 type Tab = "profile" | "learning" | "voice";
 const TABS: { id: Tab; label: string; icon: typeof Cog }[] = [
@@ -152,6 +153,7 @@ export default function SettingsPage() {
             </div>
             <Section title="Your level" desc="This decides which grammar lessons are in your path."><LevelPicker /></Section>
             <Section title="Your main goal" desc="We mark the lessons that matter most for it."><GoalPicker /></Section>
+            <Section title="Reminders" desc="A nudge on days you have not studied yet."><ReminderSetting /></Section>
           </>
         )}
         {tab === "voice" && <Section title="Voice for listening" desc="Pick the accent you want to hear in the lessons. Tap the speaker to preview."><VoicePicker /></Section>}

@@ -98,7 +98,7 @@ export default function Certificate() {
           </div>
           {course.publishedWeeks < c.weeksNeeded && <p className="mt-4 text-sm text-muted">{c.weeksNeeded - course.publishedWeeks} more weeks are being prepared by your trainers. You can already earn milestones for the weeks that are live.</p>}
           {certErr && <p role="alert" className="mt-4 text-sm text-[var(--danger)]">{certErr}</p>}
-          {issued && <p className="mt-4 text-sm text-muted">Certificate <b className="font-mono text-brand-900">{id}</b> is registered. Employers can check it at <a href={`/verify?id=${id}`} className="font-semibold text-[var(--accent-text)] underline underline-offset-4">/verify?id={id}</a>.</p>}
+          {issued && <p className="mt-4 text-sm text-muted">Certificate <b className="font-mono text-brand-900">{id}</b> is registered. If an employer wants to confirm it, they can email us with this ID.</p>}
         </Card>
       </div>
 
@@ -120,7 +120,7 @@ export default function Certificate() {
                 <div className="flex justify-center"><Seal /></div>
                 <div className="border-t border-brand-800 pt-2 text-muted">Issued by<br /><span className="font-serif text-lg italic text-brand-900">SpeakEasy</span></div>
               </div>
-              <div className="mt-6 text-xs text-muted">Certificate ID <span className="font-mono font-semibold text-brand-900">{id}</span>{issued && <> · Check it at {SITE.url.replace(/^https?:\/\//, "")}/verify?id={id}</>}</div>
+              <div className="mt-6 text-xs text-muted">Certificate ID <span className="font-mono font-semibold text-brand-900">{id}</span></div>
               {!issued && <div className="pointer-events-none absolute inset-0 grid place-items-center"><span className="-rotate-12 border-4 border-brand-300/60 px-8 py-2 text-5xl font-extrabold tracking-widest text-brand-300/60">SAMPLE</span></div>}
             </div>
           </div>

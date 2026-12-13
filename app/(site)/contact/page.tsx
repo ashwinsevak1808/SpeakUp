@@ -24,7 +24,7 @@ export default function Contact() {
               {info.map((i) => {
                 const inner = (
                   <>
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-md bg-brand-100 text-brand-700"><Icon name={i.icon} /></span>
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-700 text-white"><Icon name={i.icon} /></span>
                     <span>
                       <span className="block font-display font-semibold text-brand-900">{i.t}</span>
                       <span className="text-muted">{i.v}</span>
@@ -41,8 +41,8 @@ export default function Contact() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="rounded-lg border border-line bg-white p-7 shadow-sm sm:p-9">
-              <h2 className="font-display text-2xl font-bold text-brand-900">Send us a message</h2>
+            <div className="rounded-[2rem] border-2 border-brand-100 bg-white p-7 sm:p-9">
+              <h2 className="font-display text-3xl font-extrabold tracking-tight text-brand-950">Send us a message</h2>
               <p className="mb-6 mt-1 text-muted">Leave your details and we will reply by email.</p>
               <Suspense fallback={<div className="h-96 animate-pulse rounded-md bg-brand-50" />}><DemoForm /></Suspense>
             </div>

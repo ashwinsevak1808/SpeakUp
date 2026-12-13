@@ -5,14 +5,16 @@
  * active item, plan card, help/settings/account footer), a 56px top bar (sidebar toggle,
  * breadcrumb, ⌘K search, live pill, streak, notifications), and the canvas with a soft wash.
  */
+import { AppStarter } from "@/components/learn/Reminders";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import {
   Award, Bell, BookOpen, CalendarDays, ChevronRight, Flame, Flag, Help, LayoutDashboard, Lightbulb, Play, Lock, LogOut, Map, Menu,
   PenLine, RotateCcw, Search, Settings, SidebarToggle, Unfold, UserRound, Video, X, type IconType,
 } from "@/components/learn/icons";
-import { logout, streakOf, useAuth } from "@/lib/auth";
+import { isStaff, logout, streakOf, useAuth } from "@/lib/auth";
 import { CourseProvider, useCourse } from "@/lib/course";
 import { currentNode, statusOf, MILESTONES } from "@/lib/path-state";
 import { countdown, fmtTime, isPast, startsInMin } from "@/lib/live";
@@ -28,6 +30,7 @@ import { CommandPalette, type PaletteItem } from "@/components/ui/CommandPalette
 import { opener } from "@/lib/access";
 import { FREE_UNTIL_LABEL, freePeriod } from "@/lib/access";
 import { Spinner } from "@/components/ui/Spinner";
+import { TabBar } from "@/components/ui/TabBar";
 import { BrandMark, Wordmark } from "@/components/brand/BrandMark";
 
 type NavItem = { href: string; label: string; icon: IconType; badge?: "live" | "review" };
@@ -74,13 +77,24 @@ export function LearnShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const leaving = useRef(false);
   useEffect(() => { if (status === "anon" && !leaving.current) router.replace(`/login?next=${encodeURIComponent(pathname)}`); }, [status, pathname, router]);
+  // Trainers and the owner are never students: their home is the admin panel.
+  const staff = status === "auth" && isStaff(user?.role);
+  useEffect(() => { if (staff) router.replace("/admin"); }, [staff, router]);
 
-  if (status !== "auth" || !user) {
-    return <div className="app-theme grid min-h-screen place-items-center"><span role="status" className="ty-body ty-muted flex items-center gap-3"><Spinner className="h-5 w-5 text-[var(--accent)]" />Loading your workspace…</span></div>;
+  if (status !== "auth" || !user || staff) {
+    return (
+      <div className="app-theme grid min-h-[100dvh] place-items-center bg-white">
+        <div role="status" className="flex flex-col items-center gap-4">
+          <BrandMark className="se-breathe size-16" />
+          <span className="ty-note ty-muted flex items-center gap-2"><Spinner className="h-4 w-4 text-[var(--accent)]" />Getting your lessons ready…</span>
+        </div>
+      </div>
+    );
   }
   return (
     <CourseProvider>
       <LiveProvider key={`${user.id}:${user.enrolled}`} userId={user.id}>
+        <AppStarter />
         <Frame onLeave={() => { leaving.current = true; logout(); router.push("/"); }}>{children}</Frame>
       </LiveProvider>
     </CourseProvider>
@@ -109,9 +123,15 @@ function Frame({ children, onLeave }: { children: React.ReactNode; onLeave: () =
   const [rail, setRail] = useState(false);
   const [enrol, setEnrol] = useState(false);
   const [palette, setPalette] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [prev, setPrev] = useState(pathname);
   if (prev !== pathname) { setPrev(pathname); setMore(false); setPalette(false); }
   useEffect(() => { document.body.style.overflow = more ? "hidden" : ""; }, [more]);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 8);
+    on(); window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPalette((p) => !p); } };
     document.addEventListener("keydown", k);
@@ -181,12 +201,12 @@ function Frame({ children, onLeave }: { children: React.ReactNode; onLeave: () =
     <div className="app-theme flex min-h-screen print:block print:bg-white">
       <aside className={cn("sticky top-0 hidden h-screen shrink-0 border-r border-[var(--border)] bg-white transition-[width] duration-200 lg:block print:!hidden", rail ? "w-[64px]" : "w-[248px]")}>{sidebar(rail)}</aside>
 
-      {more && <MoreSheet onClose={() => setMore(false)} onSearch={() => { setMore(false); setPalette(true); }} onEnrol={() => { setMore(false); setEnrol(true); }} onLeave={onLeave} />}
+      <AnimatePresence>{more && <MoreSheet key="more" onClose={() => setMore(false)} onSearch={() => { setMore(false); setPalette(true); }} onEnrol={() => { setMore(false); setEnrol(true); }} onLeave={onLeave} />}</AnimatePresence>
 
       <div className={cn("ws-main-wash flex min-w-0 flex-1 flex-col", focus && "max-lg:![background:#fff]")}>
-        <header className={cn("sticky top-0 z-30 flex h-[calc(56px+env(safe-area-inset-top))] shrink-0 items-center gap-2 border-b border-[var(--border)] bg-[color-mix(in_srgb,#fff_82%,transparent)] px-4 pt-[env(safe-area-inset-top)] backdrop-blur-xl sm:px-5 print:!hidden", focus && "max-lg:hidden")}>
-          <Link href="/learn" aria-label="SpeakEasy home" className="lg:hidden"><BrandMark className="size-8" /></Link>
-          <span className="truncate text-[17px] font-semibold tracking-[-0.01em] text-[var(--text-primary)] lg:hidden">{page && page.href !== "/learn" ? page.label : "SpeakEasy"}</span>
+        <header className={cn("sticky top-0 z-30 flex h-[calc(56px+env(safe-area-inset-top))] shrink-0 items-center gap-2 border-b px-4 pt-[env(safe-area-inset-top)] transition-[background-color,border-color,backdrop-filter] duration-300 sm:px-5 lg:border-[var(--border)] lg:bg-[color-mix(in_srgb,#fff_82%,transparent)] lg:backdrop-blur-xl print:!hidden", scrolled ? "border-[var(--border)] bg-[color-mix(in_srgb,#fff_82%,transparent)] backdrop-blur-xl" : "border-transparent bg-transparent", focus && "max-lg:hidden")}>
+          {/* phones: the big title lives in the page; this small one fades in once you scroll (iOS style) */}
+          <span className={cn("truncate text-[17px] font-semibold tracking-[-0.01em] text-[var(--text-primary)] transition-opacity duration-200 lg:hidden", scrolled ? "opacity-100" : "opacity-0")}>{page && page.href !== "/learn" ? page.label : "Home"}</span>
           <button onClick={() => setRail((r) => !r)} aria-label={rail ? "Expand sidebar" : "Collapse sidebar"} className="hidden size-8 place-items-center rounded-md text-[var(--text-muted)] hover:bg-[var(--surface-hover)] lg:grid"><SidebarToggle className="h-[18px] w-[18px]" /></button>
           <span aria-hidden className="mx-1 hidden h-5 w-px bg-[var(--border)] lg:block" />
           <nav aria-label="Breadcrumb" className="hidden min-w-0 items-center gap-1 text-[13px] lg:flex">
@@ -206,7 +226,7 @@ function Frame({ children, onLeave }: { children: React.ReactNode; onLeave: () =
           <Notifications />
         </header>
 
-        <main id="main" className={cn("mx-auto w-full max-w-[1240px] flex-1 px-4 py-6 sm:px-6 lg:px-8 print:p-0", focus ? "focus-mode max-lg:pb-[calc(110px+env(safe-area-inset-bottom))] max-lg:pt-0" : "max-lg:pb-[calc(96px+env(safe-area-inset-bottom))]")}>{children}</main>
+        <main id="main" className={cn("mx-auto w-full max-w-[1240px] flex-1 px-4 py-6 sm:px-6 lg:px-8 print:p-0", focus ? "focus-mode max-lg:pb-[calc(110px+env(safe-area-inset-bottom))] max-lg:pt-0" : "max-lg:pb-[calc(88px+env(safe-area-inset-bottom))] max-lg:pt-1")}>{children}</main>
       </div>
 
       {!focus && <BottomNav onMore={() => setMore(true)} moreOpen={more} live={live.length > 0} review={progress.missed.length} />}
@@ -217,36 +237,15 @@ function Frame({ children, onLeave }: { children: React.ReactNode; onLeave: () =
   );
 }
 
-/* ---------- phones: bottom tab bar ---------- */
+/* ---------- phones: native tab bar ---------- */
 function BottomNav({ onMore, moreOpen, live, review }: { onMore: () => void; moreOpen: boolean; live: boolean; review: number }) {
   const pathname = usePathname();
   const onMorePage = MORE.some((m) => pathname.startsWith(m.href));
-  const item = (on: boolean, Icon: IconType, label: string, dot?: React.ReactNode) => (
-    <>
-      <span className={cn("relative grid h-8 w-14 place-items-center rounded-full transition-colors", on ? "bg-[var(--accent-subtle)] text-[var(--accent-text)]" : "text-[var(--text-muted)]")}>
-        <Icon className="h-[22px] w-[22px]" strokeWidth={on ? 2.2 : 1.8} />{dot}
-      </span>
-      <span className={cn("text-[11.5px] leading-none", on ? "font-bold text-[var(--accent-text)]" : "font-semibold text-[var(--text-muted)]")}>{label}</span>
-    </>
-  );
   return (
-    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border)] bg-[color-mix(in_srgb,#fff_94%,transparent)] pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden print:hidden">
-      <ul className="mx-auto grid max-w-lg grid-cols-5">
-        {TABS.map((t) => {
-          const on = !moreOpen && isActive(t.href, pathname);
-          const dot = t.badge === "review" && review > 0 ? <span className="absolute -right-0.5 -top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[var(--accent)] px-1 text-[10.5px] font-bold text-white ring-2 ring-white">{review > 99 ? "99+" : review}</span>
-            : t.badge === "live" && live ? <span className="absolute right-2.5 top-0.5 size-2.5 rounded-full bg-red-500 ring-2 ring-white" /> : null;
-          return (
-            <li key={t.href}>
-              <Link href={t.href} aria-current={on ? "page" : undefined} className="flex h-16 flex-col items-center justify-center gap-1 active:scale-95 transition-transform">{item(on, t.icon, t.label, dot)}</Link>
-            </li>
-          );
-        })}
-        <li>
-          <button onClick={onMore} aria-expanded={moreOpen} aria-haspopup="dialog" className="flex h-16 w-full flex-col items-center justify-center gap-1 active:scale-95 transition-transform">{item(moreOpen || onMorePage, Menu, "More")}</button>
-        </li>
-      </ul>
-    </nav>
+    <TabBar id="learn-tab" label="Main" tabs={[
+      ...TABS.map((t) => ({ key: t.href, href: t.href, label: t.label, icon: t.icon, on: !moreOpen && isActive(t.href, pathname), count: t.badge === "review" ? review : 0, dot: t.badge === "live" && live })),
+      { key: "more", label: "More", icon: Menu, on: moreOpen || onMorePage, onClick: onMore },
+    ]} />
   );
 }
 
@@ -256,12 +255,17 @@ function MoreSheet({ onClose, onSearch, onEnrol, onLeave }: { onClose: () => voi
   const pathname = usePathname();
   useEffect(() => { const k = (e: KeyboardEvent) => e.key === "Escape" && onClose(); document.addEventListener("keydown", k); return () => document.removeEventListener("keydown", k); }, [onClose]);
   if (!user) return null;
-  const tile = "flex min-h-[84px] flex-col items-center justify-center gap-2 rounded-2xl bg-[var(--surface-subtle)] px-2 py-3 text-center text-[13px] font-semibold text-[var(--text-primary)] shadow-[inset_0_0_0_1px_var(--border)] active:scale-[.97] transition-transform";
+  const tile = "press flex min-h-[88px] flex-col items-center justify-center gap-2 rounded-[20px] bg-[var(--surface-subtle)] px-2 py-3 text-center text-[13px] font-semibold text-[var(--text-primary)] shadow-[inset_0_0_0_1px_var(--border)]";
   return (
     <div role="dialog" aria-modal="true" aria-label="More" className="fixed inset-0 z-50 lg:hidden print:hidden">
-      <button aria-label="Close" onClick={onClose} className="absolute inset-0 bg-[rgba(17,17,31,.38)]" />
-      <div className="nx-pop absolute inset-x-0 bottom-0 max-h-[88vh] overflow-y-auto rounded-t-3xl bg-white px-4 pb-[calc(16px+env(safe-area-inset-bottom))] pt-2 shadow-2xl">
-        <div aria-hidden className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-[var(--border-strong)]" />
+      <motion.button aria-label="Close" onClick={onClose} className="absolute inset-0 bg-[rgba(17,17,31,.42)]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} />
+      <motion.div
+        className="absolute inset-x-0 bottom-0 max-h-[88vh] overflow-y-auto rounded-t-[28px] bg-white px-4 pb-[calc(16px+env(safe-area-inset-bottom))] pt-2 shadow-2xl"
+        initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} transition={{ type: "spring", stiffness: 420, damping: 40 }}
+        drag="y" dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: 0, bottom: 0.6 }}
+        onDragEnd={(_: unknown, i: PanInfo) => { if (i.offset.y > 110 || i.velocity.y > 600) onClose(); }}
+      >
+        <div aria-hidden className="mx-auto mb-3 h-1.5 w-10 cursor-grab rounded-full bg-[var(--border-strong)]" />
         <div className="flex items-center gap-3 px-1 pb-4">
           <Avatar name={user.name} photo={profile.photo} avatar={profile.avatar} size={44} />
           <div className="min-w-0 flex-1"><div className="truncate text-[16px] font-semibold text-[var(--text-primary)]">{user.name}</div><div className="ty-note ty-muted truncate">{user.enrolled ? PLAN.name : "Free plan"}</div></div>
@@ -283,9 +287,9 @@ function MoreSheet({ onClose, onSearch, onEnrol, onLeave }: { onClose: () => voi
         <div className="mt-4 divide-y divide-[var(--border)] overflow-hidden rounded-2xl shadow-[inset_0_0_0_1px_var(--border)]">
           <button onClick={onSearch} className="flex h-14 w-full items-center gap-3 px-4 text-left text-[15px] font-medium text-[var(--text-primary)] active:bg-[var(--surface-hover)]"><Search className="h-5 w-5 text-[var(--text-muted)]" />Search lessons</button>
           <Link href="/contact" className="flex h-14 items-center gap-3 px-4 text-[15px] font-medium text-[var(--text-primary)] active:bg-[var(--surface-hover)]"><Help className="h-5 w-5 text-[var(--text-muted)]" />Help and support</Link>
-          <button onClick={onLeave} className="flex h-14 w-full items-center gap-3 px-4 text-left text-[15px] font-medium text-red-700 active:bg-red-50"><LogOut className="h-5 w-5" />Log out</button>
+          <button onClick={onLeave} className="flex h-14 w-full items-center gap-3 px-4 text-left text-[15px] font-medium text-[var(--text-primary)] active:bg-[var(--surface-hover)]"><LogOut className="h-5 w-5 text-[var(--text-muted)]" />Log out</button>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }

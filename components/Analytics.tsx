@@ -66,7 +66,7 @@ export function Analytics() {
         </>
       )}
       {choice === null && (
-        <div role="dialog" aria-label="Cookie choice" className="fixed inset-x-3 bottom-[calc(12px+env(safe-area-inset-bottom))] z-[60] mx-auto max-w-xl rounded-2xl border border-line bg-white p-4 shadow-2xl sm:p-5 print:hidden">
+        <div role="dialog" aria-label="Cookie choice" className="cookie-note fixed inset-x-3 bottom-[calc(12px+env(safe-area-inset-bottom))] z-[60] mx-auto max-w-xl rounded-2xl border border-line bg-white p-4 shadow-2xl sm:p-5 print:hidden">
           <p className="text-[15px] leading-relaxed text-ink">
             We use analytics cookies to see which pages help learners most. No ads, and we never sell your data. <Link href="/privacy" className="font-semibold text-brand-700 underline underline-offset-2">Privacy Policy</Link>
           </p>

@@ -56,4 +56,5 @@ export function downloadCsv(name: string, rows: (string | number | null | undefi
 
 export const input = "h-9 w-full min-w-0 rounded-[var(--radius-md)] bg-white px-3 text-[13px] text-[var(--text-primary)] shadow-[inset_0_0_0_1px_var(--border)] outline-none placeholder:text-[var(--text-subtle)] focus:shadow-[inset_0_0_0_1.5px_var(--accent)]";
 export const Th = ({ children, className }: { children?: ReactNode; className?: string }) => <th className={cn("ty-label ty-caps ty-subtle px-4 py-2.5 text-left font-medium", className)}>{children}</th>;
-export const Td = ({ children, className }: { children?: ReactNode; className?: string }) => <td className={cn("px-4 py-3 align-middle", className)}>{children}</td>;
+/** label: shown beside the value when the table turns into cards on phones (.m-table). */
+export const Td = ({ children, className, label }: { children?: ReactNode; className?: string; label?: string }) => <td data-label={label} className={cn("px-4 py-3 align-middle", className)}>{children}</td>;

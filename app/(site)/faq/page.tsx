@@ -20,9 +20,9 @@ export default function Faq() {
       <Section>
         <FaqList />
         <Reveal className="mx-auto mt-14 max-w-3xl">
-          <div className="flex flex-col items-start justify-between gap-5 rounded-lg bg-brand-50 p-7 sm:flex-row sm:items-center">
+          <div className="flex flex-col items-start justify-between gap-5 rounded-[2rem] bg-brand-50 p-7 sm:p-9 sm:flex-row sm:items-center">
             <div>
-              <h3 className="font-display text-xl font-semibold text-brand-900">Still have a question?</h3>
+              <h3 className="font-display text-2xl font-extrabold text-brand-950">Still have a question?</h3>
               <p className="text-muted">Email {SITE.email}. We usually reply within a few hours.</p>
             </div>
             <div className="flex gap-3">

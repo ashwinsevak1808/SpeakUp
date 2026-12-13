@@ -17,10 +17,10 @@ export default function Bookings() {
       <PageTitle eyebrow={`${booked.length} booked · ${open.length} open slots`} title="Private bookings" text={`One-to-one sessions students booked (₹${PRIVATE_PRICE} per 30 minutes). Collect payment and share the Meet link from Classes.`} />
       {booked.length === 0 ? <p className="rounded-xl border border-dashed border-line p-8 text-center text-sm text-muted">No upcoming private bookings yet.</p> : (
         <div className="overflow-x-auto nx-card">
-          <table className="w-full min-w-[640px] text-left text-sm">
+          <table className="m-table w-full text-left text-sm lg:min-w-[640px]">
             <thead><tr className="border-b border-line bg-brand-50 text-xs uppercase tracking-wider text-muted">{["When", "Student", "Email", "Trainer", "Meet link"].map((h) => <th key={h} className="px-4 py-3 font-semibold">{h}</th>)}</tr></thead>
             <tbody className="divide-y divide-line">
-              {booked.map((s) => <tr key={s.id}><td className="px-4 py-3 font-semibold text-brand-900">{fmtDate(s.start)} · {fmtTime(s.start)}</td><td className="px-4 py-3">{s.booked!.name}</td><td className="px-4 py-3 text-muted">{s.booked!.email}</td><td className="px-4 py-3">{s.trainer}</td><td className="max-w-[220px] truncate px-4 py-3 text-muted">{s.link || "Add a link on the Schedule page"}</td></tr>)}
+              {booked.map((s) => <tr key={s.id}><td data-label="When" className="px-4 py-3 font-semibold text-brand-900">{fmtDate(s.start)} · {fmtTime(s.start)}</td><td data-label="Student" className="px-4 py-3">{s.booked!.name}</td><td data-label="Email" className="px-4 py-3 text-muted">{s.booked!.email}</td><td data-label="Trainer" className="px-4 py-3">{s.trainer}</td><td data-label="Meet link" className="max-w-[220px] truncate px-4 py-3 text-muted">{s.link || "Add a link on the Schedule page"}</td></tr>)}
             </tbody>
           </table>
         </div>

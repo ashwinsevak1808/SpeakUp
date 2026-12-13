@@ -277,3 +277,52 @@ body {
 
 /* Logo wordmark font (Nunito Black, loaded in app/layout.tsx) */
 .font-brand { font-family: var(--font-brand), ui-rounded, system-ui, sans-serif; }
+
+/* Home page: endless scrolling strip of English fixes. */
+@keyframes se-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.se-marquee { animation: se-marquee 40s linear infinite; }
+.se-marquee:hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .se-marquee { animation: none; } }
+
+/* ============ STUDENT APP ON PHONES: native-app feel ============ */
+.app-theme { -webkit-tap-highlight-color: transparent; }
+.app-theme .press { transition: transform 160ms cubic-bezier(.2, .8, .2, 1); }
+.app-theme .press:active { transform: scale(.96); }
+@media (max-width: 1023.98px) {
+  .app-theme nav a, .app-theme nav button, .app-theme .press { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+}
+/* Installed app: no rubber-band pull on the whole page, so it feels like one solid app. */
+@media (display-mode: standalone) {
+  html:has(.app-theme), body:has(.app-theme) { overscroll-behavior-y: none; }
+}
+@keyframes se-breathe { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.92); opacity: .75; } }
+.se-breathe { animation: se-breathe 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .se-breathe { animation: none; } }
+
+/* Admin tables become labelled cards on phones: add className="m-table" and a label on each cell. */
+@media (max-width: 1023.98px) {
+  .m-table thead { display: none; }
+  .m-table, .m-table tbody, .m-table tr, .m-table td { display: block; width: 100%; }
+  .m-table tr { border: 0 !important; border-top: 1px solid var(--border) !important; padding: 14px 16px; }
+  .m-table tr:first-child { border-top: 0 !important; }
+  .m-table td { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 5px 0 !important; text-align: right !important; max-width: none !important; white-space: normal !important; }
+  .m-table td::before { content: attr(data-label); flex-shrink: 0; font-size: 12px; font-weight: 500; color: var(--text-subtle); text-align: left; }
+  .m-table td:first-child { justify-content: flex-start; text-align: left !important; padding-bottom: 8px !important; font-size: 15px; }
+  .m-table td:first-child::before { content: none; }
+}
+
+/* ============ Phones: one calm, native look for every student and admin screen ============ */
+@media (max-width: 1023.98px) {
+  .app-theme .ws-main-wash { background: #f4f5f4; }
+  .app-theme .nx-card { border-radius: 20px; box-shadow: 0 1px 2px rgba(19, 26, 22, .05), 0 0 0 1px rgba(19, 26, 22, .045); }
+  .app-theme .nx-glass { border: 0; border-radius: 20px; background: var(--surface); box-shadow: 0 1px 2px rgba(19, 26, 22, .05), 0 0 0 1px rgba(19, 26, 22, .045); }
+  .app-theme .nx-page { gap: 16px; }
+  .app-theme .nx-pagehead__title { font-size: 30px; line-height: 36px; font-weight: 800; letter-spacing: -0.03em; }
+  .app-theme .nx-pagehead__eyebrow { font-weight: 600; }
+  .app-theme .nx-pagehead__desc { display: none; }
+}
+
+/* Inside the app on phones the tab bar owns the bottom edge, so the cookie note sits just above it. */
+@media (max-width: 1023.98px) {
+  body:has(.app-theme) .cookie-note { bottom: calc(76px + env(safe-area-inset-bottom)); }
+}

@@ -16,7 +16,7 @@ import { Eye, EyeOff } from "@/components/learn/icons";
 type Mode = "login" | "signup" | "forgot" | "reset";
 const BUSY: Record<Mode, string> = { login: "Logging in…", signup: "Creating your account…", forgot: "Sending the code…", reset: "Saving your password…" };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const inputCls = "w-full rounded-md border px-4 py-3 outline-none transition-colors focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20";
+const inputCls = "w-full rounded-2xl border-2 bg-white px-4 py-3.5 text-base outline-none transition-colors focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20";
 
 export function AuthForm({ mode }: { mode: Mode }) {
   const router = useRouter();
@@ -82,7 +82,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
     );
   }
   if (mode === "reset" && status === "anon") {
-    return <p className="rounded-md bg-brand-50 p-4 text-sm text-brand-800">To choose a new password, first get a code by email. <Link href="/forgot-password" className="font-semibold underline underline-offset-4">Send me a code</Link>.</p>;
+    return <p className="rounded-2xl bg-brand-50 p-4 text-sm text-brand-800">To choose a new password, first get a code by email. <Link href="/forgot-password" className="font-semibold underline underline-offset-4">Send me a code</Link>.</p>;
   }
 
   const field = (name: "name" | "email" | "password", label: string, type: string, auto: string) => (
@@ -97,11 +97,11 @@ export function AuthForm({ mode }: { mode: Mode }) {
           inputMode={name === "email" ? "email" : undefined}
           onChange={(e) => setV({ ...v, [name]: e.target.value })}
           aria-invalid={!!errs[name]} aria-describedby={errs[name] ? `a-${name}-err` : undefined}
-          className={cn(inputCls, name === "password" && "pr-12", errs[name] ? "border-red-600" : "border-brand-300")}
+          className={cn(inputCls, name === "password" && "pr-12", errs[name] ? "border-red-600" : "border-brand-200 hover:border-brand-300")}
         />
         {name === "password" && (
           <button type="button" onClick={() => setShow((x) => !x)} aria-label={show ? "Hide password" : "Show password"} aria-pressed={show} aria-controls={`a-${name}`}
-            className="absolute inset-y-0 right-0 grid w-12 place-items-center rounded-r-md text-[var(--text-subtle,#8c968f)] transition-colors hover:text-brand-800">
+            className="absolute inset-y-0 right-0 grid w-12 place-items-center rounded-r-2xl text-[var(--text-subtle,#8c968f)] transition-colors hover:text-brand-800">
             {show ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
           </button>
         )}
@@ -118,9 +118,9 @@ export function AuthForm({ mode }: { mode: Mode }) {
         {mode !== "reset" && field("email", "Email", "email", "email")}
         {mode !== "forgot" && field("password", mode === "reset" ? "New password" : "Password", "password", mode === "login" ? "current-password" : "new-password")}
       </fieldset>
-      {formErr && <p role="alert" className="rounded-md bg-red-50 p-3 text-sm font-medium text-red-700">{formErr}</p>}
+      {formErr && <p role="alert" className="rounded-2xl bg-red-50 p-3 text-sm font-medium text-red-700">{formErr}</p>}
       {mode === "signup" && <p className="text-xs leading-relaxed text-muted">We will email you a 6-digit code to confirm your email. By creating an account you agree to our <Link href="/terms" target="_blank" className="underline underline-offset-2">Terms</Link> and <Link href="/privacy" target="_blank" className="underline underline-offset-2">Privacy Policy</Link>.</p>}
-      <button disabled={busy || leaving} className="flex w-full items-center justify-center gap-2.5 rounded-md bg-accent-600 py-3 font-semibold text-white transition-colors hover:bg-accent-700 disabled:cursor-wait disabled:opacity-90">
+      <button disabled={busy || leaving} className="flex w-full items-center justify-center gap-2.5 rounded-full bg-brand-700 py-4 text-base font-bold text-white transition-all hover:bg-brand-800 active:scale-[0.99] disabled:cursor-wait disabled:opacity-90">
         {(busy || leaving) && <Spinner />}
         <span aria-live="polite">{leaving ? (mode === "reset" ? "Saved. Opening your dashboard…" : "Opening your dashboard…") : busy ? BUSY[mode] : label}</span>
       </button>
@@ -167,7 +167,7 @@ function CodeStep({ email, purpose, leaving, verify, resend, back }: {
   const working = busy || leaving;
   return (
     <form onSubmit={submit} noValidate aria-busy={working} className="space-y-4">
-      <div className="rounded-md bg-brand-50 text-sm text-brand-800">
+      <div className="rounded-2xl bg-brand-50 p-4 text-sm text-brand-800">
         <p className="font-semibold text-brand-900">Check your email</p>
         <p className="mt-1">We sent a 6-digit code to <b className="break-all">{email}</b>{purpose === "confirm" ? " to confirm your account." : " to reset your password."} It can take a minute. Check Spam and Promotions too.</p>
       </div>
@@ -180,9 +180,9 @@ function CodeStep({ email, purpose, leaving, verify, resend, back }: {
           className={cn(inputCls, "border-brand-300 text-center font-mono text-2xl tracking-[0.5em] placeholder:tracking-[0.5em] placeholder:text-brand-200 disabled:bg-brand-50")}
         />
       </div>
-      {err && <p role="alert" className="rounded-md bg-red-50 p-3 text-sm font-medium text-red-700">{err}</p>}
+      {err && <p role="alert" className="rounded-2xl bg-red-50 p-3 text-sm font-medium text-red-700">{err}</p>}
       {note && <p role="status" className="text-sm font-medium text-brand-700">{note}</p>}
-      <button disabled={working} className="flex w-full items-center justify-center gap-2.5 rounded-md bg-accent-600 py-3 font-semibold text-white transition-colors hover:bg-accent-700 disabled:cursor-wait disabled:opacity-90">
+      <button disabled={working} className="flex w-full items-center justify-center gap-2.5 rounded-full bg-brand-700 py-4 text-base font-bold text-white transition-all hover:bg-brand-800 active:scale-[0.99] disabled:cursor-wait disabled:opacity-90">
         {working && <Spinner />}
         <span aria-live="polite">{leaving ? (purpose === "confirm" ? "Opening your dashboard…" : "Code accepted…") : busy ? "Checking…" : purpose === "confirm" ? "Confirm and start learning" : "Continue"}</span>
       </button>

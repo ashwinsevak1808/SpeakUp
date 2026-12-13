@@ -32,7 +32,7 @@ export default function Privacy() {
         <li><strong>Progress:</strong> lessons and tests completed, answers you got wrong (for your review list), points, streak days and certificates.</li>
         <li><strong>Classes:</strong> the live classes and private sessions you book.</li>
         <li><strong>Notes by trainers:</strong> short notes our trainers may write about your progress, to teach you better.</li>
-        <li><strong>Certificates:</strong> your certificate shows your name, the plan and the date it was issued. Anyone who has your certificate ID can check these three details on our <Link href="/verify">verification page</Link>, so employers can confirm it is genuine.</li>
+        <li><strong>Certificates:</strong> your certificate shows your name, the plan and the date it was issued. If an employer emails us your certificate ID, we can confirm these three details so they know it is genuine.</li>
         <li><strong>Activity:</strong> the date you joined and the last time you used the app, so our trainers can see who may need help.</li>
       </ul>
       <h3>Payments</h3>

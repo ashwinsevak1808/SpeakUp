@@ -21,6 +21,8 @@ import { KIND_LABEL, PRIVATE_MINUTES, PRIVATE_PRICE, countdown, dayKey, fmtDate,
 import { Badge, Button, EmptyState, LinkButton, Panel, Ring, StatCard, Tabs, btn } from "@/components/learn/ui";
 import { EnrolDialog } from "@/components/learn/EnrolDialog";
 import { OnboardingDialog } from "@/components/learn/Preferences";
+import { ReminderCard } from "@/components/learn/Reminders";
+import { MobileHome } from "@/components/learn/MobileHome";
 import { Avatar, LiveBadge, gcalLink, liveNow } from "@/components/learn/live";
 import { useLive } from "@/components/learn/LiveProvider";
 import { nodeHref } from "@/components/learn/LessonPlayer";
@@ -97,8 +99,19 @@ export default function Dashboard() {
     <div className="nx-page max-lg:!gap-4">
       <OnboardingDialog />
 
+      {/* ---------- phones: app-style Home ---------- */}
+      <MobileHome
+        name={user.name} photo={profile.photo} avatar={profile.avatar} greet={greet}
+        dateLabel={now.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })}
+        lesson={cur ? { title: curTitle, isLesson: cur.kind === "lesson", step: stepNow, href: nodeHref(cur), cta: ctaLabel, paywall,
+          meta: cur.kind === "lesson" ? `Day ${cur.lesson.day} · ${cur.lesson.minutes} min` : "Weekly checkpoint" } : null}
+        pct={pct} streak={streak} xp={progress.xp} review={progress.missed.length} week={week}
+        live={live} nextClass={nextClass} canJoin={!!canJoinLive} now={now}
+        onUnlock={() => setDialog(cur ? cur.week : true)}
+      />
+
       {/* ---------- page head ---------- */}
-      <header className="nx-pagehead__row">
+      <header className="nx-pagehead__row max-lg:!hidden">
         <div className="min-w-0">
           <p className="nx-pagehead__eyebrow">{now.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })} · Week {cur?.week ?? course.publishedWeeks} of {course.totalWeeks}</p>
           <h1 className="nx-pagehead__title">{greet}, {user.name.split(" ")[0]}</h1>
@@ -112,19 +125,14 @@ export default function Dashboard() {
 
       {/* small screens: the next live class sits up top (the full card is in the aside on wide screens) */}
       {nextClass && (
-        <Link href="/learn/live" className={cn("nx-card flex items-center gap-3 p-3.5 xl:hidden", live && "shadow-[0_0_0_1px_var(--border-accent)]")}>
+        <Link href="/learn/live" className={cn("nx-card flex items-center gap-3 p-3.5 max-lg:!hidden xl:hidden", live && "shadow-[0_0_0_1px_var(--border-accent)]")}>
           {live ? <LiveBadge /> : <span className="grid size-9 shrink-0 place-items-center rounded-[var(--radius-md)] bg-[var(--accent-subtle)] text-[var(--accent-text)]"><Video className="h-[18px] w-[18px]" /></span>}
           <span className="min-w-0 flex-1"><span className="ty-subject ty-ink block truncate">{nextClass.title}</span><span className="ty-note ty-muted block truncate">{live ? `Happening now · ${live.trainer}` : `${fmtTime(nextClass.start)} · ${countdown(nextClass, now)}`}</span></span>
           <ArrowRight className="h-4 w-4 shrink-0 text-[var(--text-subtle)]" />
         </Link>
       )}
 
-      {/* ---------- phones: one compact stats strip instead of four cards ---------- */}
-      <div className="grid grid-cols-3 divide-x divide-[var(--border)] rounded-2xl bg-white py-3 shadow-[inset_0_0_0_1px_var(--border)] lg:hidden">
-        {[{ icon: Flame, v: streak, l: "day streak" }, { icon: Zap, v: progress.xp.toLocaleString("en-IN"), l: "points" }, { icon: TaskDone, v: `${Math.round(pct)}%`, l: "of course" }].map((x) => (
-          <div key={x.l} className="flex flex-col items-center gap-0.5"><span className="flex items-center gap-1.5 text-[18px] font-bold text-[var(--text-primary)]"><x.icon className="h-[18px] w-[18px] text-[var(--accent)]" /><span className="ty-mono">{x.v}</span></span><span className="ty-label ty-muted">{x.l}</span></div>
-        ))}
-      </div>
+      <div className="empty:hidden max-lg:hidden"><ReminderCard /></div>
 
       {/* ---------- KPI row ---------- */}
       <div className="hidden grid-cols-2 gap-3 sm:gap-4 lg:grid xl:grid-cols-4">
@@ -134,7 +142,7 @@ export default function Dashboard() {
         <StatCard label="To review" icon={RotateCcw} value={progress.missed.length} href="/learn/review" note={progress.missed.length ? "exercises to revisit" : "Nothing to review. Nice."} />
       </div>
 
-      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="grid items-start gap-6 max-lg:hidden xl:grid-cols-[minmax(0,1fr)_320px]">
         {/* ================= main ================= */}
         <div className="flex min-w-0 flex-col gap-6">
           {/* today's lesson */}

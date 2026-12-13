@@ -82,10 +82,30 @@ async function loadNow(u: User) {
   if (!row.last_seen_at || Date.now() - +new Date(row.last_seen_at) > 3600000) sb.from("profiles").update({ last_seen_at: new Date().toISOString() }).eq("id", row.id).then(() => {});
 }
 
+/* ---------- design preview (local development only; never in the live app) ----------
+   Open any /learn page with ?preview on `npm run dev` to see it as a sample student, without signing in.
+   Nothing is saved. process.env.NODE_ENV is fixed at build time, so this code is removed from production. */
+const DEV_PREVIEW = process.env.NODE_ENV === "development";
+function previewOn() {
+  if (!DEV_PREVIEW || typeof window === "undefined") return false;
+  if (new URLSearchParams(window.location.search).has("preview")) sessionStorage.setItem("se-preview", "1");
+  return sessionStorage.getItem("se-preview") === "1";
+}
+function startPreview() {
+  const d = (n: number) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+  set({
+    status: "auth",
+    user: { id: "preview", name: "Priya Sharma", email: "preview@example.com", createdAt: d(10), role: "student", enrolled: false, purchased: false, unlockedWeeks: [], pendingEnrol: null } as Account,
+    progress: { done: ["d01", "d02", "d03"], steps: { d04: 1 }, stars: {}, read: [], days: [d(3), d(2), d(1)], xp: 150, missed: ["d02-1", "d02-3"] },
+    profile: { ...DEFAULT_PROFILE, onboarded: true },
+  });
+}
+
 let started = false;
 function start() {
   if (started || typeof window === "undefined") return;
   started = true;
+  if (previewOn()) { startPreview(); return; }
   const sb = supabase();
   sb.auth.getUser().then(({ data }) => load(data.user));
   sb.auth.onAuthStateChange((event, session) => {
@@ -140,6 +160,7 @@ function flush(): Promise<void> {
   chain = chain.then(async () => {
     if (!dirty || !state.user) return;
     dirty = false;
+    if (state.user.id === "preview") return; // design preview: never saved
     const { error } = await supabase().from("student_data").upsert({ user_id: state.user.id, progress: state.progress, settings: state.profile });
     if (error) { dirty = true; console.warn("Could not save progress yet; will retry.", error.message); timer = setTimeout(flush, 5000); }
   });

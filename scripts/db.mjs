@@ -5,6 +5,7 @@
  *   npm run db:role -- you@mail.com owner   make an account owner / trainer / student
  *   npm run db:status                       list applied migrations and account counts
  *   npm run db:payments                     save the Razorpay secret from .env.local (live or test, by its key id)
+ *   npm run db:push                         save CRON_SECRET from .env.local so the daily reminder job may read who to remind
  */
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
@@ -84,6 +85,14 @@ async function wipe() {
   console.log(`Database cleaned. ${email.trim().toLowerCase()} is the owner and can log in now (email already confirmed).`);
 }
 
+/** Daily reminders: the reminder job sends CRON_SECRET; the database only answers if it matches this saved copy. */
+async function push() {
+  const secret = process.env.CRON_SECRET;
+  if (!secret || secret.length < 24) { console.error("CRON_SECRET (24+ characters) is missing in .env.local."); process.exit(1); }
+  await client.query("insert into private.settings (key, value) values ('cron_secret', $1) on conflict (key) do update set value = excluded.value", [secret]);
+  console.log("Reminder secret saved. Use the same CRON_SECRET in Vercel.");
+}
+
 async function status() {
   const m = await client.query("select name, applied_at from ops.migrations order by name").catch(() => ({ rows: [] }));
   for (const r of m.rows) console.log(`migration ${r.name}  ${r.applied_at.toISOString()}`);
@@ -97,7 +106,8 @@ try {
   else if (cmd === "role") await role();
   else if (cmd === "status") await status();
   else if (cmd === "payments") await payments();
+  else if (cmd === "push") await push();
   else if (cmd === "wipe") await wipe();
-  else { console.error("Commands: migrate | role <email> <owner|trainer|student> | status | payments [off]"); process.exitCode = 1; }
+  else { console.error("Commands: migrate | role <email> <owner|trainer|student> | status | payments [off] | push"); process.exitCode = 1; }
 } catch (e) { console.error(e.message); process.exitCode = 1; }
 finally { await client.end(); }

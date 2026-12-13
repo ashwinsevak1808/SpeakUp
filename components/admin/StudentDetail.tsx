@@ -233,7 +233,7 @@ export function StudentDetail({ params }: { params: Promise<{ id: string }> }) {
             <div className="ty-subject ty-ink">Certificate</div>
             {cert && !cert.revoked ? (
               <>
-                <dl className="nx-facts mt-2"><div><dt>ID</dt><dd className="ty-mono"><a href={`/verify?id=${cert.id}`} target="_blank" rel="noopener" className="hover:text-[var(--accent-text)]">{cert.id}</a></dd></div><div><dt>Issued</dt><dd>{fmtDay(cert.issued_at)}</dd></div></dl>
+                <dl className="nx-facts mt-2"><div><dt>ID</dt><dd className="ty-mono">{cert.id}</dd></div><div><dt>Issued</dt><dd>{fmtDay(cert.issued_at)}</dd></div></dl>
                 <button onClick={revokeCert} className={btn("ghost", "sm", "mt-3")}>Withdraw certificate</button>
               </>
             ) : (

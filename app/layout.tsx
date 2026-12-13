@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "SpeakEasy", statusBarStyle: "default" },
 };
 
-export const viewport: Viewport = { themeColor: "#124a31", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#ffffff", viewportFit: "cover" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const org = `${SITE.url}/#organization`;
@@ -45,10 +45,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       { "@type": "EducationalOrganization", "@id": org, name: SITE.legalName, alternateName: SITE.name, url: SITE.url, logo: `${SITE.url}/icons/icon-512.png`, email: SITE.email, areaServed: "IN",
         description: "Easy English learning online: short daily lessons and live spoken English classes." },
       { "@type": "WebSite", "@id": `${SITE.url}/#website`, url: SITE.url, name: SITE.legalName, alternateName: ["SpeakEasy", "Easy English Learning"], inLanguage: "en-IN", publisher: { "@id": org } },
-      { "@type": "Course", "@id": `${SITE.url}/courses#course`, name: `${PLAN.name}: Spoken English Course`, url: `${SITE.url}/courses`, inLanguage: "en",
+      { "@type": "Course", "@id": `${SITE.url}/#course`, name: `${PLAN.name}: Spoken English Course`, url: SITE.url, inLanguage: "en",
         description: "A 12-week online spoken English course that makes learning English easy: short daily lessons, every grammar topic, speaking practice and live classes.",
         provider: { "@id": org }, educationalLevel: "Beginner to Intermediate", isAccessibleForFree: true,
-        offers: { "@type": "Offer", category: "Paid", price: PLAN.price, priceCurrency: "INR", url: `${SITE.url}/pricing` },
+        offers: { "@type": "Offer", category: "Paid", price: PLAN.price, priceCurrency: "INR", url: `${SITE.url}/signup` },
         hasCourseInstance: { "@type": "CourseInstance", courseMode: "online" } },
     ],
   };

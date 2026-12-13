@@ -2,7 +2,8 @@
 /** My path, in the dashboard layout: page head · main column of week cards with lesson rows · summary aside. */
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ArrowRight, Check, Lock, Medal, Play, Star, Target } from "@/components/learn/icons";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, Check, ChevronRight, Lock, Medal, Play, Star, Target } from "@/components/learn/icons";
 import { useAuth } from "@/lib/auth";
 import { useCourse } from "@/lib/course";
 import { GOAL_LABEL, weekDone, type Node } from "@/lib/course-core";
@@ -30,6 +31,7 @@ export default function PathPage() {
   const [dialog, setDialog] = useState<boolean | number>(false);
   const setUnlockWeek = (w: number) => setDialog(w);
   const [filter, setFilter] = useState<KindKey | "All">("All");
+  const [openWeeks, setOpenWeeks] = useState<Set<number> | null>(null);
   const counts = useMemo(() => { const c: Record<string, number> = {}; course.sequence.forEach((n) => { const k = kindOf(n); c[k] = (c[k] || 0) + 1; }); return c; }, [course]);
   if (!user) return null;
 
@@ -42,13 +44,18 @@ export default function PathPage() {
   const lessonsDone = course.sequence.filter((n) => n.kind === "lesson" && progress.done.includes(n.id)).length;
   const weeksDone = course.weeks.filter((w) => !w.comingSoon && weekDone(course, progress, w.n)).length;
   const comingSoon = course.weeks.filter((w) => w.comingSoon);
+  // Only the week you're on starts open; tap a week to open or close it. A filter opens them all.
+  const opened = openWeeks ?? new Set([current?.week ?? 1]);
+  const isOpen = (n: number) => filter !== "All" || opened.has(n);
+  const toggle = (n: number) => setOpenWeeks(() => { const s = new Set(opened); if (s.has(n)) s.delete(n); else s.add(n); return s; });
 
   const action = (n: Node, st: Status) => {
-    if (st === "done") return <Link href={nodeHref(n)} className={btn("tertiary", "sm")}>Review</Link>;
+    if (st === "done") return <Link href={nodeHref(n)} className={cn(btn("tertiary", "sm"), "max-sm:hidden!")}>Review</Link>;
     if (st === "current") return <Link href={nodeHref(n)} className={btn("primary", "sm")}><Play className="h-3.5 w-3.5" />{first ? "Start" : "Continue"}</Link>;
     if (st === "paywall") return <button onClick={() => setDialog(n.week)} className={btn("tertiary", "sm")}><Lock className="h-3.5 w-3.5" />Unlock</button>;
     return <Lock className="h-4 w-4 text-[var(--text-subtle)]" aria-label="Locked" />;
   };
+  const tappable = (st: Status) => st === "done" || st === "current";
 
   return (
     <div className="nx-page">
@@ -62,7 +69,11 @@ export default function PathPage() {
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_300px]">
         {/* ================= main ================= */}
         <div className="flex min-w-0 flex-col gap-6">
-          <div className="nx-card px-5">
+          <div className="nx-card flex items-center gap-4 p-4 lg:hidden">
+            <Ring value={pct} size={52} stroke={5}><span className="ty-mono text-[12px] font-bold text-[var(--text-primary)]">{pct}%</span></Ring>
+            <div className="min-w-0 flex-1"><div className="text-[15px] font-bold text-[var(--text-primary)]">{lessonsDone} lessons done</div><div className="text-[13px] text-[var(--text-muted)]">{weeksDone} of {course.publishedWeeks} weeks · {stars} stars</div></div>
+          </div>
+          <div className="nx-card px-5 max-lg:overflow-x-auto">
             <Tabs label="Filter lessons by type" value={filter} onChange={setFilter} className="pt-2"
               tabs={[{ id: "All" as const, label: "All", count: course.sequence.length }, ...KIND_ORDER.filter((k) => counts[k]).map((k) => ({ id: k, label: k === "Checkpoint" ? "Checkpoints" : k, count: counts[k] }))]} />
           </div>
@@ -87,10 +98,11 @@ export default function PathPage() {
                   if (nodes.length === 0 && opt.length === 0) return null;
                   return (
                     <article key={w.n} id={`week-${w.n}`} className={cn("nx-card scroll-mt-20 overflow-hidden", isCur && "shadow-[0_0_0_1px_var(--border-accent),0_1px_2px_rgba(19,26,22,.04)]")}>
-                      <header className="flex flex-wrap items-center gap-3 px-5 py-4">
-                        <span className={cn("ty-mono grid size-9 shrink-0 place-items-center rounded-[var(--radius-md)] text-[14px] font-semibold", complete ? "bg-[var(--accent)] text-white" : isCur ? "bg-[var(--accent-subtle)] text-[var(--accent-text)]" : "bg-[var(--surface-sunken)] text-[var(--text-muted)]")}>{complete ? <Check className="h-4 w-4" strokeWidth={2.5} /> : w.n}</span>
-                        <div className="min-w-0 flex-1"><h2 className="ty-head ty-ink">Week {w.n}: {w.title}</h2><p className="ty-note ty-muted">{w.theme}</p></div>
-                        <div className="flex items-center gap-3">
+                      <header className="relative flex flex-wrap items-center gap-3 px-5 py-4">
+                        {filter === "All" && <button type="button" onClick={() => toggle(w.n)} aria-expanded={isOpen(w.n)} aria-controls={`week-${w.n}-list`} aria-label={`Week ${w.n}: ${w.title}. ${isOpen(w.n) ? "Hide" : "Show"} lessons`} className="absolute inset-0 rounded-t-[inherit] active:bg-[var(--surface-hover)]" />}
+                        <span className={cn("pointer-events-none relative ty-mono grid size-9 shrink-0 place-items-center rounded-[var(--radius-md)] text-[14px] font-semibold", complete ? "bg-[var(--accent)] text-white" : isCur ? "bg-[var(--accent-subtle)] text-[var(--accent-text)]" : "bg-[var(--surface-sunken)] text-[var(--text-muted)]")}>{complete ? <Check className="h-4 w-4" strokeWidth={2.5} /> : w.n}</span>
+                        <div className="pointer-events-none relative min-w-0 flex-1"><h2 className="ty-head ty-ink">Week {w.n}: {w.title}</h2><p className="ty-note ty-muted">{w.theme}<span className="sm:hidden"> · {wp.done}/{wp.total} done</span></p></div>
+                        <div className="relative flex items-center gap-3 max-sm:hidden">
                           {complete ? <Badge tone="success"><Check className="h-3 w-3" strokeWidth={2.5} />Complete</Badge>
                             : paywall ? <button onClick={() => setUnlockWeek(w.n)} className={btn("secondary", "sm")}><Lock className="h-3.5 w-3.5" />Unlock week</button>
                             : !user.enrolled && w.n <= ALWAYS_FREE_WEEKS ? <Badge tone="accent">Always free</Badge>
@@ -98,7 +110,12 @@ export default function PathPage() {
                             : isCur ? <Badge tone="accent">In progress</Badge> : null}
                           <div className="hidden w-24 sm:block"><div className="ty-label ty-mono ty-subtle mb-1 text-right">{wp.done}/{wp.total}</div><Meter pct={(wp.done / Math.max(1, wp.total)) * 100} className="!h-1.5" /></div>
                         </div>
+                        {paywall && !complete && <button onClick={() => setUnlockWeek(w.n)} className="relative grid size-9 place-items-center rounded-full bg-[var(--surface-sunken)] text-[var(--text-secondary)] sm:hidden" aria-label={`Unlock week ${w.n}`}><Lock className="h-4 w-4" /></button>}
+                        {filter === "All" && <ChevronRight aria-hidden className={cn("pointer-events-none relative h-5 w-5 shrink-0 text-[var(--text-subtle)] transition-transform duration-300", isOpen(w.n) && "rotate-90")} />}
                       </header>
+                      <AnimatePresence initial={false}>
+                      {isOpen(w.n) && (
+                      <motion.div id={`week-${w.n}-list`} key="list" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease: [0.2, 0.8, 0.2, 1] }} className="overflow-hidden">
                       <ol>
                         {nodes.map((n) => {
                           const st = statusOf(course, n, progress, opener(user));
@@ -106,6 +123,7 @@ export default function PathPage() {
                           return (
                             <li key={n.id} className={cn("relative flex items-center gap-3 border-t border-[var(--border)] px-5 py-3 transition-colors sm:gap-4", on ? "bg-[color-mix(in_srgb,var(--accent-subtle)_55%,#fff)]" : "hover:bg-[var(--surface-subtle)]", (st === "locked" || st === "paywall") && "opacity-75")}>
                               {on && <span aria-hidden className="absolute inset-y-0 left-0 w-[3px] bg-[var(--accent)]" />}
+                              {tappable(st) && <Link href={nodeHref(n)} aria-hidden tabIndex={-1} className="absolute inset-0 active:bg-[var(--surface-hover)] sm:hidden" />}
                               <StatusDot st={st} />
                               <KindIcon kind={kindOf(n)} tone={on ? "accent" : "neutral"} className="hidden sm:grid" />
                               <div className="min-w-0 flex-1">
@@ -119,7 +137,8 @@ export default function PathPage() {
                                     : <span className="inline-flex items-center gap-1">Earn up to 3 stars{progress.stars[n.id] ? <> · you have {progress.stars[n.id]}<Star className="h-3 w-3 text-[var(--accent)]" /></> : null}</span>}
                                 </div>
                               </div>
-                              <div className="shrink-0">{action(n, st)}</div>
+                              <div className="relative shrink-0">{action(n, st)}</div>
+                              {st === "done" && <ChevronRight aria-hidden className="h-4 w-4 shrink-0 text-[var(--text-subtle)] sm:hidden" />}
                             </li>
                           );
                         })}
@@ -139,6 +158,9 @@ export default function PathPage() {
                           {complete && <Badge tone="success" className="ml-auto !h-5">Earned</Badge>}
                         </footer>
                       )}
+                      </motion.div>
+                      )}
+                      </AnimatePresence>
                     </article>
                   );
                 })}
@@ -162,7 +184,7 @@ export default function PathPage() {
         </div>
 
         {/* ================= aside ================= */}
-        <aside aria-label="Path summary" className="flex min-w-0 flex-col gap-4 xl:sticky xl:top-20">
+        <aside aria-label="Path summary" className="flex min-w-0 flex-col gap-4 max-lg:hidden xl:sticky xl:top-20">
           <section className="nx-card p-5">
             <div className="flex items-center gap-4">
               <Ring value={pct} size={76} stroke={7}><div className="ty-mono text-[15px] font-semibold text-[var(--text-primary)]">{pct}%</div></Ring>

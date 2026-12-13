@@ -29,11 +29,13 @@ export default function ReviewPage() {
           {phase === "intro" && (items.length === 0 ? (
             <EmptyState icon={Check} title="Nothing to review" text="As you do lessons, any exercise you miss first time will appear here for a quick revisit." action={<LinkButton href="/learn/path">Continue my path <ArrowRight className="h-4 w-4" /></LinkButton>} />
           ) : (
-            <div className="py-6 text-center">
-              <span className="mx-auto grid size-14 place-items-center rounded-full bg-[var(--accent-subtle)] text-[var(--accent)]"><RotateCcw className="h-7 w-7" /></span>
-              <h2 className="mt-4 text-[22px] font-semibold tracking-[-0.02em] text-[var(--text-primary)]">{progress.missed.length} to revisit</h2>
-              <p className="ty-body ty-muted mx-auto mt-2 max-w-md">A short round of {items.length}. Get them right and they leave your list.</p>
-              <button onClick={() => { setFrozen(items); setPhase("run"); }} className={btn("primary", "lg", "mt-6")}>Start review <ArrowRight className="h-4 w-4" /></button>
+            <div className="py-2 text-center sm:py-6">
+              <span className="mx-auto grid size-14 place-items-center rounded-full bg-[var(--surface-sunken)] text-[var(--text-secondary)]"><RotateCcw className="h-7 w-7" /></span>
+              <div className="ty-mono mt-4 text-[56px] font-extrabold leading-none tracking-[-0.04em] text-[var(--text-primary)]">{progress.missed.length}</div>
+              <h2 className="mt-1 text-[17px] font-semibold text-[var(--text-secondary)]">{progress.missed.length === 1 ? "exercise" : "exercises"} to revisit</h2>
+              <div className="mt-4 flex flex-wrap justify-center gap-2">{Object.entries(byKind).map(([k, n]) => <span key={k} className="rounded-full bg-[var(--surface-sunken)] px-3 py-1 text-[13px] font-medium text-[var(--text-secondary)]">{k} · {n}</span>)}</div>
+              <p className="ty-body ty-muted mx-auto mt-4 max-w-md">A short round of {items.length}. Get them right and they leave your list.</p>
+              <button onClick={() => { setFrozen(items); setPhase("run"); }} className={btn("primary", "lg", "mt-6 max-sm:h-[54px] max-sm:w-full max-sm:rounded-2xl max-sm:text-[16px]")}>Start review <ArrowRight className="h-4 w-4" /></button>
             </div>
           ))}
           {phase === "run" && <ItemRunner items={frozen} finishLabel="Finish review" onFinish={(r) => { const mastered = frozen.map((i) => i.id).filter((id) => !r.missed.includes(id)); updateMissed(user.id, [], mastered); setLeft(r.missed.length); setPhase("done"); }} />}
@@ -44,7 +46,7 @@ export default function ReviewPage() {
 
         <aside aria-label="How review works" className="flex min-w-0 flex-col gap-4 xl:sticky xl:top-20">
           {items.length > 0 && (
-            <section className="nx-card p-5">
+            <section className="nx-card p-5 max-lg:hidden">
               <div className="ty-subject ty-ink">On your list</div>
               <dl className="nx-facts mt-2">{Object.entries(byKind).map(([k, n]) => <div key={k}><dt>{k}</dt><dd>{n}</dd></div>)}</dl>
             </section>
@@ -53,7 +55,7 @@ export default function ReviewPage() {
             <div className="ty-subject ty-ink">How review works</div>
             <ol className="mt-3 space-y-3">
               {[["You miss one", "Any exercise you get wrong in a lesson is saved here."], ["Try it again", "A short round of up to 10, whenever you like."], ["It sticks", "Get it right and it leaves your list for good."]].map(([t, d], n) => (
-                <li key={t} className="flex gap-3"><span className="ty-label ty-mono grid size-6 shrink-0 place-items-center rounded-full bg-[var(--accent-subtle)] text-[var(--accent-text)]">{n + 1}</span><span><span className="ty-body ty-500 ty-ink block">{t}</span><span className="ty-note ty-muted block">{d}</span></span></li>
+                <li key={t} className="flex gap-3"><span className="ty-label ty-mono grid size-6 shrink-0 place-items-center rounded-full bg-[var(--surface-sunken)] text-[var(--text-secondary)]">{n + 1}</span><span><span className="ty-body ty-500 ty-ink block">{t}</span><span className="ty-note ty-muted block max-sm:hidden">{d}</span></span></li>
               ))}
             </ol>
           </section>

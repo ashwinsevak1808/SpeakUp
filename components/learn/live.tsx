@@ -127,3 +127,32 @@ export function Calendar({ sessions, now, selected, onSelect }: { sessions: Sess
 
 export const EmptyDay = () => <div className="ty-body ty-muted rounded-[var(--radius-lg)] border border-dashed border-[var(--border-strong)] p-8 text-center">No sessions on this day.</div>;
 export const ViewAll = ({ href, children }: { href: string; children: React.ReactNode }) => <a href={href} className="ty-body ty-500 ty-accent inline-flex items-center gap-1.5 hover:underline">{children}<ArrowRight className="h-4 w-4" /></a>;
+
+/* ---------------- phone: a swipeable strip of the next two weeks ---------------- */
+export function DayStrip({ sessions, now, selected, onSelect, days = 14 }: { sessions: SessionView[]; now: Date; selected: string; onSelect: (key: string) => void; days?: number }) {
+  const todayKey = dayKey(now.toISOString());
+  const count = useMemo(() => {
+    const map: Record<string, number> = {};
+    for (const s of sessions) { if (s.kind === "private" && !s.mine) continue; const k = dayKey(s.start); map[k] = (map[k] || 0) + 1; }
+    return map;
+  }, [sessions]);
+  const base = new Date(todayKey + "T12:00:00+05:30");
+  const list = Array.from({ length: days }, (_, i) => new Date(+base + i * 86400000));
+  return (
+    <div role="tablist" aria-label="Pick a day" className="-mx-4 flex snap-x scroll-px-4 gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      {list.map((d) => {
+        const key = dayKey(d.toISOString());
+        const on = key === selected, n = count[key] ?? 0;
+        return (
+          <button key={key} role="tab" aria-selected={on} onClick={() => onSelect(key)} aria-label={`${fmtDate(d.toISOString(), { weekday: "long", day: "numeric", month: "long" })}, ${n} ${n === 1 ? "class" : "classes"}`}
+            className={cn("press flex w-[54px] shrink-0 snap-start flex-col items-center gap-1 rounded-2xl py-2.5 transition-colors",
+              on ? "bg-[var(--text-primary)] text-white" : "bg-white text-[var(--text-primary)] shadow-[0_0_0_1px_rgba(19,26,22,.06)]")}>
+            <span className={cn("text-[11px] font-semibold uppercase", on ? "text-white/70" : "text-[var(--text-muted)]")}>{key === todayKey ? "Today" : fmtDate(d.toISOString(), { weekday: "short" })}</span>
+            <span className="ty-mono text-[19px] font-bold leading-none">{fmtDate(d.toISOString(), { day: "numeric" })}</span>
+            <span className={cn("size-1.5 rounded-full", n ? (on ? "bg-white" : "bg-[var(--accent)]") : "bg-transparent")} />
+          </button>
+        );
+      })}
+    </div>
+  );
+}

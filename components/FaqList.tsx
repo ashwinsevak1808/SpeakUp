@@ -4,13 +4,13 @@ import { useMemo, useState } from "react";
 import { FAQS } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
-export function FaqList({ limit, searchable = true }: { limit?: number; searchable?: boolean }) {
+export function FaqList({ limit, searchable = true, hidePrices }: { limit?: number; searchable?: boolean; hidePrices?: boolean }) {
   const cats = useMemo(() => ["All", ...Array.from(new Set(FAQS.map((f) => f.cat)))], []);
   const [cat, setCat] = useState("All");
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState<number | null>(0);
 
-  let list = FAQS.filter((f) => (cat === "All" || f.cat === cat) && (f.q + f.a).toLowerCase().includes(query.toLowerCase()));
+  let list = FAQS.filter((f) => !(hidePrices && f.a.includes("₹")) && (cat === "All" || f.cat === cat) && (f.q + f.a).toLowerCase().includes(query.toLowerCase()));
   if (limit) list = list.slice(0, limit);
 
   return (

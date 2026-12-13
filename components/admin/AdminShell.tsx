@@ -6,6 +6,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import {
   Award, BookOpen, CalendarDays, ChevronRight, Grad, LayoutDashboard, LogOut, Menu, Search, ShieldCheck, SidebarToggle, Unfold,
   UserRound, Users, X, Zap, type IconType,
@@ -18,6 +19,7 @@ import { cn } from "@/lib/utils";
 import { AdminProvider, STATUS_LABEL, useAdmin } from "./data";
 import { CommandPalette, type PaletteItem } from "@/components/ui/CommandPalette";
 import { Spinner } from "@/components/ui/Spinner";
+import { TabBar } from "@/components/ui/TabBar";
 import { BrandMark, Wordmark } from "@/components/brand/BrandMark";
 
 type NavItem = { href: string; label: string; icon: IconType; badge?: "requests" | "leads"; owner?: boolean };
@@ -38,6 +40,14 @@ const GROUPS: { label: string; items: NavItem[] }[] = [
 ];
 const ALL = GROUPS.flatMap((g) => g.items);
 const isActive = (href: string, p: string) => (href === "/admin" ? p === "/admin" : p.startsWith(href));
+/** Phones: four tabs in a floating bar, the rest in the "More" sheet. */
+const TABS: NavItem[] = [
+  { href: "/admin", label: "Home", icon: LayoutDashboard },
+  { href: "/admin/students", label: "Students", icon: Grad },
+  { href: "/admin/classes", label: "Classes", icon: CalendarDays },
+  { href: "/admin/leads", label: "Leads", icon: Zap, badge: "leads" },
+];
+const MORE: NavItem[] = ALL.filter((n) => !TABS.some((t) => t.href === n.href));
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const { status, user } = useAuth();
@@ -46,7 +56,11 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const leaving = useRef(false);
   useEffect(() => { if (status === "anon" && !leaving.current) router.replace(`/login?next=${encodeURIComponent(pathname)}`); }, [status, pathname, router]);
 
-  if (status !== "auth" || !user) return <div className="app-theme grid min-h-screen place-items-center"><span role="status" className="ty-body ty-muted flex items-center gap-3"><Spinner className="h-5 w-5 text-[var(--accent)]" />Loading the admin panel…</span></div>;
+  if (status !== "auth" || !user) return (
+    <div className="app-theme grid min-h-[100dvh] place-items-center bg-white">
+      <div role="status" className="flex flex-col items-center gap-4"><BrandMark className="se-breathe size-16" /><span className="ty-note ty-muted flex items-center gap-2"><Spinner className="h-4 w-4 text-[var(--accent)]" />Opening the admin panel…</span></div>
+    </div>
+  );
   if (!isStaff(user.role)) {
     return (
       <div className="app-theme grid min-h-screen place-items-center p-6">
@@ -71,12 +85,18 @@ function Frame({ children, onLeave }: { children: React.ReactNode; onLeave: () =
   const { user } = useAuth();
   const { requests, newLeads } = useAdmin();
   const pathname = usePathname();
-  const [drawer, setDrawer] = useState(false);
+  const [more, setMore] = useState(false);
   const [rail, setRail] = useState(false);
   const [palette, setPalette] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [prev, setPrev] = useState(pathname);
-  if (prev !== pathname) { setPrev(pathname); setDrawer(false); setPalette(false); }
-  useEffect(() => { document.body.style.overflow = drawer ? "hidden" : ""; }, [drawer]);
+  if (prev !== pathname) { setPrev(pathname); setMore(false); setPalette(false); }
+  useEffect(() => { document.body.style.overflow = more ? "hidden" : ""; }, [more]);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 8);
+    on(); window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPalette((p) => !p); } };
     document.addEventListener("keydown", k); return () => document.removeEventListener("keydown", k);
@@ -119,7 +139,6 @@ function Frame({ children, onLeave }: { children: React.ReactNode; onLeave: () =
         ))}
       </nav>
       <div className={cn("shrink-0 border-t border-[var(--border)] p-3", collapsed && "px-2")}>
-        <Link href="/learn" title="Student view" className={cn("flex h-9 items-center gap-2.5 rounded-[var(--radius-md)] text-[13px] font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-hover)]", collapsed ? "justify-center" : "px-2.5")}><Grad className="h-[18px] w-[18px]" strokeWidth={1.7} />{!collapsed && "Open the student app"}</Link>
         <AccountMenu collapsed={collapsed} onLeave={onLeave} />
       </div>
     </div>
@@ -128,21 +147,13 @@ function Frame({ children, onLeave }: { children: React.ReactNode; onLeave: () =
   return (
     <div className="app-theme flex min-h-screen">
       <aside className={cn("sticky top-0 hidden h-screen shrink-0 border-r border-[var(--border)] bg-white transition-[width] duration-200 lg:block", rail ? "w-[64px]" : "w-[248px]")}>{sidebar(rail)}</aside>
-      {drawer && (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          <button aria-label="Close menu" onClick={() => setDrawer(false)} className="absolute inset-0 bg-[rgba(17,17,31,.32)]" />
-          <aside className="nx-pop absolute inset-y-0 left-0 w-[272px] max-w-[85vw] bg-white shadow-xl">
-            <button onClick={() => setDrawer(false)} aria-label="Close menu" className="absolute right-2 top-3 grid size-8 place-items-center rounded-md text-[var(--text-muted)] hover:bg-[var(--surface-hover)]"><X className="h-4 w-4" /></button>
-            {sidebar(false)}
-          </aside>
-        </div>
-      )}
+      <AnimatePresence>{more && <MoreSheet key="more" pending={pending} onClose={() => setMore(false)} onSearch={() => { setMore(false); setPalette(true); }} onLeave={onLeave} />}</AnimatePresence>
       <div className="ws-main-wash flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b border-[var(--border)] bg-[color-mix(in_srgb,#fff_82%,transparent)] px-3 backdrop-blur-xl sm:px-5">
-          <button onClick={() => setDrawer(true)} aria-label="Open menu" aria-expanded={drawer} className="grid size-8 place-items-center rounded-md text-[var(--text-muted)] hover:bg-[var(--surface-hover)] lg:hidden"><Menu className="h-[18px] w-[18px]" /></button>
+        <header className={cn("sticky top-0 z-30 flex h-[calc(56px+env(safe-area-inset-top))] shrink-0 items-center gap-2 border-b px-4 pt-[env(safe-area-inset-top)] transition-[background-color,border-color] duration-300 sm:px-5 lg:border-[var(--border)] lg:bg-[color-mix(in_srgb,#fff_82%,transparent)] lg:backdrop-blur-xl", scrolled ? "border-[var(--border)] bg-[color-mix(in_srgb,#fff_82%,transparent)] backdrop-blur-xl" : "border-transparent bg-transparent")}>
+          <span className={cn("truncate text-[17px] font-semibold tracking-[-0.01em] text-[var(--text-primary)] transition-opacity duration-200 lg:hidden", scrolled ? "opacity-100" : "opacity-0")}>{sub ?? (page && page.href !== "/admin" ? page.label : "Home")}</span>
           <button onClick={() => setRail((r) => !r)} aria-label={rail ? "Expand sidebar" : "Collapse sidebar"} className="hidden size-8 place-items-center rounded-md text-[var(--text-muted)] hover:bg-[var(--surface-hover)] lg:grid"><SidebarToggle className="h-[18px] w-[18px]" /></button>
-          <span aria-hidden className="mx-1 hidden h-5 w-px bg-[var(--border)] sm:block" />
-          <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1 text-[13px]">
+          <span aria-hidden className="mx-1 hidden h-5 w-px bg-[var(--border)] lg:block" />
+          <nav aria-label="Breadcrumb" className="hidden min-w-0 items-center gap-1 text-[13px] lg:flex">
             <Link href="/admin" className="hidden shrink-0 text-[var(--text-muted)] hover:text-[var(--text-primary)] sm:inline">Admin</Link>
             {page && <><ChevronRight className="hidden h-3.5 w-3.5 shrink-0 text-[var(--text-subtle)] sm:block" />{sub ? <Link href={page.href} className="truncate text-[var(--text-muted)] hover:text-[var(--text-primary)]">{page.label}</Link> : <span className="truncate font-medium text-[var(--text-primary)]">{page.label}</span>}</>}
             {sub && <><ChevronRight className="h-3.5 w-3.5 shrink-0 text-[var(--text-subtle)]" /><span className="truncate font-medium text-[var(--text-primary)]">{sub}</span></>}
@@ -150,12 +161,70 @@ function Frame({ children, onLeave }: { children: React.ReactNode; onLeave: () =
           <button onClick={() => setPalette(true)} className="ml-auto hidden h-8 w-[280px] items-center gap-2 whitespace-nowrap rounded-[var(--radius-md)] bg-white px-2.5 text-[13px] text-[var(--text-subtle)] shadow-[inset_0_0_0_1px_var(--border)] hover:shadow-[inset_0_0_0_1px_var(--border-strong)] md:flex">
             <Search className="h-4 w-4" />Search students, pages…<kbd className="ty-label ml-auto rounded border border-[var(--border)] bg-[var(--surface-subtle)] px-1.5 font-sans">⌘K</kbd>
           </button>
-          <button onClick={() => setPalette(true)} aria-label="Search" className="ml-auto grid size-8 place-items-center rounded-md text-[var(--text-muted)] hover:bg-[var(--surface-hover)] md:hidden"><Search className="h-[18px] w-[18px]" /></button>
+          <button onClick={() => setPalette(true)} aria-label="Search" className="press ml-auto grid size-10 place-items-center rounded-full bg-white text-[var(--text-secondary)] shadow-[var(--shadow-card)] md:hidden"><Search className="h-[18px] w-[18px]" /></button>
           <Badge tone="accent" className="hidden sm:inline-flex">{user.role === "owner" ? "Owner" : "Trainer"}</Badge>
         </header>
-        <main id="main" className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-6 sm:px-6 lg:px-8">{children}</main>
+        <main id="main" className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-6 max-lg:pb-[calc(88px+env(safe-area-inset-bottom))] max-lg:pt-1 sm:px-6 lg:px-8">{children}</main>
       </div>
+      <BottomNav onMore={() => setMore(true)} moreOpen={more} leads={newLeads} pending={pending} />
       {palette && <Palette onClose={() => setPalette(false)} />}
+    </div>
+  );
+}
+
+/* ---------- phones: native tab bar ---------- */
+function BottomNav({ onMore, moreOpen, leads, pending }: { onMore: () => void; moreOpen: boolean; leads: number; pending: number }) {
+  const pathname = usePathname();
+  const onMorePage = MORE.some((m) => isActive(m.href, pathname));
+  return (
+    <TabBar id="admin-tab" label="Admin" tabs={[
+      ...TABS.map((t) => ({ key: t.href, href: t.href, label: t.label, icon: t.icon, on: !moreOpen && isActive(t.href, pathname), count: t.badge === "leads" ? leads : 0 })),
+      { key: "more", label: "More", icon: Menu, on: moreOpen || onMorePage, onClick: onMore, count: pending },
+    ]} />
+  );
+}
+
+/* ---------- phones: "More" sheet (drag down to close) ---------- */
+function MoreSheet({ pending, onClose, onSearch, onLeave }: { pending: number; onClose: () => void; onSearch: () => void; onLeave: () => void }) {
+  const { user, profile } = useAuth();
+  const pathname = usePathname();
+  useEffect(() => { const k = (e: KeyboardEvent) => e.key === "Escape" && onClose(); document.addEventListener("keydown", k); return () => document.removeEventListener("keydown", k); }, [onClose]);
+  if (!user) return null;
+  const tile = "press relative flex min-h-[88px] flex-col items-center justify-center gap-2 rounded-[20px] bg-[var(--surface-subtle)] px-2 py-3 text-center text-[13px] font-semibold text-[var(--text-primary)] shadow-[inset_0_0_0_1px_var(--border)]";
+  return (
+    <div role="dialog" aria-modal="true" aria-label="More" className="fixed inset-0 z-50 lg:hidden">
+      <motion.button aria-label="Close" onClick={onClose} className="absolute inset-0 bg-[rgba(17,17,31,.42)]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} />
+      <motion.div
+        className="absolute inset-x-0 bottom-0 max-h-[88vh] overflow-y-auto rounded-t-[28px] bg-white px-4 pb-[calc(16px+env(safe-area-inset-bottom))] pt-2 shadow-2xl"
+        initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} transition={{ type: "spring", stiffness: 420, damping: 40 }}
+        drag="y" dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: 0, bottom: 0.6 }}
+        onDragEnd={(_: unknown, i: PanInfo) => { if (i.offset.y > 110 || i.velocity.y > 600) onClose(); }}
+      >
+        <div aria-hidden className="mx-auto mb-3 h-1.5 w-10 cursor-grab rounded-full bg-[var(--border-strong)]" />
+        <div className="flex items-center gap-3 px-1 pb-4">
+          <Avatar name={user.name} photo={profile.photo} avatar={profile.avatar} size={44} />
+          <div className="min-w-0 flex-1"><div className="truncate text-[16px] font-semibold text-[var(--text-primary)]">{user.name}</div><div className="ty-note ty-muted truncate">{user.role === "owner" ? "Owner" : "Trainer"} · {user.email}</div></div>
+          <button onClick={onClose} aria-label="Close" className="grid size-10 place-items-center rounded-full text-[var(--text-muted)] active:bg-[var(--surface-hover)]"><X className="h-5 w-5" /></button>
+        </div>
+        <ul className="grid grid-cols-3 gap-2.5">
+          {MORE.map((m) => {
+            const on = isActive(m.href, pathname);
+            return (
+              <li key={m.href}>
+                <Link href={m.href} onClick={onClose} aria-current={on ? "page" : undefined} className={cn(tile, on && "bg-[var(--accent-subtle)] text-[var(--accent-text)] shadow-[inset_0_0_0_1px_var(--border-accent)]")}>
+                  <m.icon className="h-6 w-6 text-[var(--accent)]" />{m.label}
+                  {m.badge === "requests" && pending > 0 && <span className="absolute right-2 top-2 grid h-5 min-w-5 place-items-center rounded-full bg-[var(--accent)] px-1 text-[11px] font-bold text-white">{pending}</span>}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="mt-4 divide-y divide-[var(--border)] overflow-hidden rounded-2xl shadow-[inset_0_0_0_1px_var(--border)]">
+          <button onClick={onSearch} className="flex h-14 w-full items-center gap-3 px-4 text-left text-[15px] font-medium text-[var(--text-primary)] active:bg-[var(--surface-hover)]"><Search className="h-5 w-5 text-[var(--text-muted)]" />Search students</button>
+          <Link href="/" className="flex h-14 items-center gap-3 px-4 text-[15px] font-medium text-[var(--text-primary)] active:bg-[var(--surface-hover)]"><BookOpen className="h-5 w-5 text-[var(--text-muted)]" />Visit the website</Link>
+          <button onClick={onLeave} className="flex h-14 w-full items-center gap-3 px-4 text-left text-[15px] font-medium text-[var(--text-primary)] active:bg-[var(--surface-hover)]"><LogOut className="h-5 w-5 text-[var(--text-muted)]" />Log out</button>
+        </div>
+      </motion.div>
     </div>
   );
 }
@@ -182,7 +251,6 @@ function AccountMenu({ collapsed, onLeave }: { collapsed: boolean; onLeave: () =
         <div role="menu" className="nx-pop absolute bottom-full left-0 z-40 mb-2 w-60 rounded-[var(--radius-lg)] bg-white p-1.5 shadow-[var(--shadow-pop)]">
           <div className="px-2.5 py-2"><div className="ty-subject ty-ink truncate">{user.name}</div><div className="ty-note ty-muted truncate">{user.email}</div><Badge tone="accent" className="mt-2">{user.role === "owner" ? "Owner" : "Trainer"}</Badge></div>
           <div className="my-1 h-px bg-[var(--border)]" />
-          <Link role="menuitem" href="/learn/settings" className="flex h-9 items-center gap-2 rounded-md px-2.5 text-[13px] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)]"><UserRound className="h-4 w-4" />My profile</Link>
           <button role="menuitem" onClick={onLeave} className="flex h-9 w-full items-center gap-2 rounded-md px-2.5 text-[13px] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)]"><LogOut className="h-4 w-4" />Log out</button>
         </div>
       )}
@@ -203,7 +271,6 @@ function Palette({ onClose }: { onClose: () => void }) {
       ...(pending ? [{ id: "a-req", group: "Actions", label: `Review ${pending} enrolment ${pending === 1 ? "request" : "requests"}`, icon: ShieldCheck, run: go("/admin/enrolments") }] : []),
       ...(newLeads ? [{ id: "a-leads", group: "Actions", label: `Follow up ${newLeads} new ${newLeads === 1 ? "lead" : "leads"}`, icon: Zap, run: go("/admin/leads") }] : []),
       ...(user?.role === "owner" ? [{ id: "a-team", group: "Actions", label: "Add a trainer", icon: Users, keywords: "invite staff team", run: go("/admin/team") }] : []),
-      { id: "a-app", group: "Actions", label: "Open the student app", icon: Grad, keywords: "learn preview", run: go("/learn") },
     ];
     const pages: PaletteItem[] = ALL.map((n) => ({ id: n.href, group: "Pages", label: n.label, icon: n.icon, run: go(n.href) }));
     const byActive = [...people].sort((a, b) => (b.lastActive ?? b.createdAt).localeCompare(a.lastActive ?? a.createdAt));

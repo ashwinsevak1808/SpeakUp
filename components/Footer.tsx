@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { MAIL_LINK, SITE } from "@/lib/data";
+import { INSTAGRAM_URL, MAIL_LINK, SITE } from "@/lib/data";
 import { Logo } from "./Navbar";
 import { Container } from "./Section";
 import { Year } from "./Year";
 import { CookieSettingsLink } from "./Analytics";
 
-const LINKS = [["/how-it-works", "How It Works"], ["/courses", "Course"], ["/pricing", "Pricing"], ["/about", "About"], ["/faq", "FAQ"]];
-const MORE = [["/level-test", "Free Level Test"], ["/free-ebook", "Free E-Book"], ["/verify", "Verify a Certificate"], ["/contact", "Contact"], ["/login", "Log in"]];
-const SOCIALS = [["Instagram", SITE.instagram], ["YouTube", SITE.youtube], ["LinkedIn", SITE.linkedin]].filter(([, h]) => h);
+const LINKS = [["/how-it-works", "How It Works"], ["/about", "About"], ["/faq", "FAQ"]];
+const MORE = [["/free-ebook", "Free E-Book"], ["/contact", "Contact"], ["/login", "Log in"]];
+const SOCIALS = [["Instagram", INSTAGRAM_URL], ["YouTube", SITE.youtube], ["LinkedIn", SITE.linkedin]].filter(([, h]) => h);
 
 export function Footer() {
   return (
